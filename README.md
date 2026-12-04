@@ -38,7 +38,6 @@ Les règles restent aussi éditables à la main : chaque compartiment a un `_bra
    ```bash
    claude plugin install second-brain@second-brain
    ```
-   Le dépôt est privé : il faut avoir été invité dessus sur GitHub, et être connecté (`gh auth login`).
    Dans Cowork, ajouter le même marketplace depuis l'interface des plugins.
 3. Lancer `/second-brain:onboarding` et se laisser guider.
 4. Ouvrir chaque dossier de compartiment comme vault dans Obsidian : « Ouvrir un dossier comme coffre », pas « Créer un coffre » (qui crée un dossier vide). La racine n'est pas un coffre.
