@@ -1,0 +1,31 @@
+---
+compartiment: <!-- Client-Acme -->
+preset: <!-- consultant -->
+version: 1
+---
+
+# Structure de la mémoire
+
+> Ce fichier dit à Claude comment organiser ce compartiment. Il évolue via les propositions de `propositions.md`, validées par l'utilisateur.
+
+## Objectif
+<!-- Ce que l'utilisateur veut pouvoir retrouver dans ce compartiment, en 2-3 phrases. -->
+
+## Dossiers et types de notes
+| Dossier | Type | Nommage | Modèle | Quand créer |
+|---|---|---|---|---|
+| Personnes/ | personne | `Prénom Nom` | personne.md | interlocuteur récurrent (2+ échanges) ou rôle clé |
+| Organisations/ | organisation | `Nom` | organisation.md | entreprise ou entité citée comme partie prenante |
+| Projets/ | projet | `Nom du projet` | projet.md | sujet suivi avec un objectif et des échéances |
+| Réunions/ | reunion | `AAAA-MM-JJ Titre` | reunion.md | chaque réunion avec du contenu |
+| Décisions/ | decision | `AAAA-MM-JJ Décision courte` | decision.md | décision qui engage (budget, périmètre, choix technique, date) |
+| Journal/ | journal | `AAAA-MM-JJ` | journal.md | une par jour d'activité |
+| Synthèses/ | synthese | `AAAA-Sxx` | – | chaque semaine (consolidation) |
+
+## Propriétés communes
+`type`, `cree`, `maj`, `sources`, `tags`, `aliases`
+
+## Conventions
+- Liens `[[...]]` vers les personnes, organisations et projets à chaque mention.
+- Actions : `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`.
+- Tags thématiques : <!-- #produit #pricing … -->

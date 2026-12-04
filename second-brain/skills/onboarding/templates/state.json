@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sources": {
+    "gmail":    { "curseur": null, "deja_traites": [] },
+    "calendar": { "curseur": null, "deja_traites": [] },
+    "drive":    { "curseur": null, "deja_traites": [] },
+    "slack":    { "curseur": null, "deja_traites": [] },
+    "gchat":    { "curseur": null, "deja_traites": [] },
+    "granola":  { "curseur": null, "deja_traites": [] },
+    "fathom":   { "curseur": null, "deja_traites": [] }
+  },
+  "dernier_run": null
+}

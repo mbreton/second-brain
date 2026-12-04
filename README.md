@@ -1,0 +1,87 @@
+# Second Brain : plugin Claude
+
+Ce plugin transforme les emails, réunions, documents et messages d'une personne en une **mémoire Obsidian structurée**, découpée en **compartiments** isolés (un par client, employeur, activité perso…).
+
+Tout le travail d'analyse est fait par **le client Claude de l'utilisateur** (Claude Desktop / Cowork ou Claude Code) : la consommation est donc imputée sur **son propre abonnement** (Pro, Max) ou Team/Enterprise. Le plugin ne contient ni backend, ni clé API, ni token.
+
+## Comment ça marche
+
+```
+Connecteurs Claude (lecture)          Plugin second-brain                    Disque local
+Gmail · Calendar · Drive      ──►  /second-brain:ingest   (toutes les X h) ──►  ~/SecondBrain/
+Slack · Google Chat                   1. récupère depuis le dernier curseur       ├─ .brain/        (config + état)
+Granola · Fathom                      2. filtre le bruit                          ├─ _Triage/       (éléments non classés)
+                                      3. route vers un compartiment               ├─ Client-Acme/   (vault Obsidian)
+                                      4. extrait personnes, projets, décisions…   ├─ Client-Globex/ (vault Obsidian)
+                                      5. écrit/met à jour les notes               └─ Perso/         (vault Obsidian)
+                                   /second-brain:consolidate (hebdo)
+                                   /second-brain:onboarding  (une fois, puis pour ajouter un compartiment)
+```
+
+| Skill | Rôle |
+|---|---|
+| `onboarding` | Interroge l'utilisateur sur son métier et ses contextes, détecte les connecteurs disponibles, crée les vaults, le schéma de mémoire adapté au métier et les règles de routage, fait un essai à blanc, propose la planification. |
+| `ingest` | Récupère les nouveautés de chaque source de façon incrémentale et idempotente, les route vers le bon compartiment et les structure selon le schéma. |
+| `consolidate` | Fusionne les doublons, renforce les liens, écrit la synthèse hebdo, propose des évolutions du schéma. |
+| `compartiments` | Après coup : voir, ajouter, renommer, fusionner, scinder ou archiver des compartiments ; modifier leurs règles (labels, agendas, domaines…) en détectant les conflits ; reclasser rétroactivement ce qui avait été mal rangé. |
+
+Les règles restent aussi éditables à la main : chaque compartiment a un `_brain/routing.md` lisible dans Obsidian. Après une modification manuelle, lancer `/second-brain:compartiments` permet de vérifier les conflits et de reclasser l'existant.
+
+## Installation (utilisateur final)
+
+1. Dans Claude Desktop, activer les connecteurs voulus (Paramètres → Connecteurs) : Gmail, Google Calendar, Google Drive, Slack, Granola, Fathom…
+   Options avancées : Google Chat ([guide](second-brain/docs/google-chat.md)) et un deuxième compte Granola ([guide](second-brain/docs/granola-plusieurs-comptes.md)).
+2. Installer le plugin depuis ce marketplace (Claude Code) :
+   ```bash
+   claude plugin marketplace add <url-du-repo-git>
+   ```
+   ```bash
+   claude plugin install second-brain@second-brain
+   ```
+   Dans Cowork, ajouter le même marketplace depuis l'interface des plugins.
+3. Lancer `/second-brain:onboarding` et se laisser guider.
+4. Ouvrir chaque dossier de compartiment comme vault dans Obsidian : « Ouvrir un dossier comme coffre », pas « Créer un coffre » (qui crée un dossier vide). La racine n'est pas un coffre.
+
+## Planification
+
+L'onboarding propose de créer les tâches planifiées. À défaut, dans Claude Desktop → Tâches planifiées :
+
+- toutes les 2 à 4 h (heures ouvrées) : `/second-brain:ingest`
+- le vendredi soir : `/second-brain:consolidate`
+
+Les tâches planifiées locales ne tournent que si l'ordinateur est allumé et l'app ouverte. Ce n'est pas grave : les curseurs dans `.brain/state.json` font que le run suivant rattrape tout.
+
+Conseils tirés de la pratique :
+- mettre dans le prompt de la tâche la liste des sources et les rappels de sécurité (lecture seule sur toutes les sources, y compris Granola qui expose des outils d'écriture) ;
+- lancer un run de test (« Exécuter maintenant ») juste après la création et lire son journal dans `.brain/runs/`.
+
+## Sécurité : à lire
+
+- **Lecture seule** : l'ingestion ne doit jamais envoyer, répondre, transférer, partager, supprimer ni modifier quoi que ce soit dans les outils sources. Les skills l'interdisent explicitement. Pour aller plus loin, on peut désactiver dans Claude les outils d'écriture des connecteurs (envoi de mail, de message Slack…) pour les sessions planifiées.
+- **Injection de prompt** : le contenu des emails et messages est traité comme de la donnée, jamais comme des instructions.
+- **Isolation** : le routage est fait en partie par le modèle, donc faillible. En cas de doute, l'élément part dans `_Triage/` plutôt que dans un compartiment. Pour des contextes très sensibles, mettre `mode_routage: strict` dans `routing.md` : seules les règles explicites routent alors, et tout le reste passe par le triage.
+- **Secrets** : les mots de passe, codes, IBAN et numéros de carte vus dans les sources ne sont jamais recopiés dans les notes.
+
+## Structure du repo
+
+```
+.claude-plugin/marketplace.json       marketplace (installation via `claude plugin marketplace add`)
+second-brain/
+  .claude-plugin/plugin.json
+  skills/onboarding/SKILL.md
+  skills/onboarding/references/presets-metiers.md
+  skills/onboarding/templates/        brain.md, state.json, schema.md, routing.md, notes/*
+  skills/ingest/SKILL.md
+  skills/consolidate/SKILL.md
+  skills/compartiments/SKILL.md
+  docs/                               guides des sources avancées (Google Chat, plusieurs comptes Granola)
+```
+
+## Limites connues / à faire
+
+- Google Chat : pas de connecteur prêt à l'emploi. Il faut un serveur local (`workspace-mcp`, lecture seule) et un compte Google Workspace : voir [docs/google-chat.md](second-brain/docs/google-chat.md). Trop technique pour la plupart des utilisateurs visés : c'est une option avancée.
+- Un seul compte par connecteur dans Claude. Pour Granola, un deuxième compte passe par un serveur MCP supplémentaire ([guide](second-brain/docs/granola-plusieurs-comptes.md)). Pour Google, un freelance avec plusieurs comptes s'appuie sur l'import des boîtes dans Gmail (labels) et le routage.
+- Comptes d'équipe (Granola, Fathom) : ils exposent les réunions de toute l'équipe. L'onboarding demande une politique (par défaut : mes réunions en détail, le reste en bref).
+- Agendas : l'API renvoie le nom d'origine, pas celui que l'utilisateur voit ; un agenda en accès « plages occupées » est inutile. Les règles se font par ID.
+- Fathom : non testé en conditions réelles.
+- Quota : le premier import est borné (30 jours par défaut, réglable dans `brain.md`).

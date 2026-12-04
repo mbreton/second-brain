@@ -1,0 +1,17 @@
+{
+  "name": "second-brain",
+  "version": "0.2.0",
+  "description": "Transforme emails, réunions, documents et messages en une mémoire Obsidian structurée, compartimentée par contexte (client, employeur, perso…).",
+  "keywords": [
+    "obsidian",
+    "second-brain",
+    "memory",
+    "gmail",
+    "calendar",
+    "drive",
+    "slack",
+    "google-chat",
+    "granola",
+    "fathom"
+  ]
+}
