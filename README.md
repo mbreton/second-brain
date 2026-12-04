@@ -85,3 +85,7 @@ second-brain/
 - Agendas : l'API renvoie le nom d'origine, pas celui que l'utilisateur voit ; un agenda en accès « plages occupées » est inutile. Les règles se font par ID.
 - Fathom : non testé en conditions réelles.
 - Quota : le premier import est borné (30 jours par défaut, réglable dans `brain.md`).
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).

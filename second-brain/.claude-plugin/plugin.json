@@ -14,5 +14,10 @@
     "granola",
     "fathom"
   ],
-  "repository": "https://github.com/mbreton/second-brain"
+  "repository": "https://github.com/mbreton/second-brain",
+  "author": {
+    "name": "Mathieu Breton",
+    "url": "https://github.com/mbreton"
+  },
+  "license": "MIT"
 }

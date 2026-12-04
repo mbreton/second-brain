@@ -1,7 +1,8 @@
 {
   "name": "second-brain",
   "owner": {
-    "name": "Second Brain"
+    "name": "Mathieu Breton",
+    "url": "https://github.com/mbreton"
   },
   "metadata": {
     "description": "Second brain Obsidian alimenté par Claude à partir de Gmail, Calendar, Drive, Slack, Granola, Fathom…"
