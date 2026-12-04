@@ -13,5 +13,6 @@
     "google-chat",
     "granola",
     "fathom"
-  ]
+  ],
+  "repository": "https://github.com/mbreton/second-brain"
 }
