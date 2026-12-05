@@ -20,6 +20,7 @@ description: Récupère les nouveautés de Gmail, Google Calendar, Google Drive,
 - **essai** (demandé par `onboarding` ou par l'utilisateur) : récupère et route, puis montre ce qui serait écrit, sans rien écrire ni avancer les curseurs.
 - **triage** (« range le triage ») : traite les notes de `_Triage/` avec l'utilisateur au lieu de récupérer de nouvelles données.
 - **annulation** (« annule l'ingestion de ce matin », « qu'est-ce qui a changé hier ? ») : voir « Historique et annulation ».
+- **contradictions** (« règle les contradictions », ou en fin de run quand l'utilisateur est présent) : voir « Régler les contradictions ».
 
 ## 1. Préparer
 
@@ -88,7 +89,15 @@ Principes :
 - **Ton factuel et concis.** Résume, ne recopie pas les emails. Les citations courtes sont acceptées pour une décision ou un engagement précis.
 - **Ne supprime jamais** de contenu existant, et ne modifie pas ce que l'utilisateur a écrit lui-même.
 - **Fait remplacé** : quand une information nouvelle **remplace clairement** une information plus ancienne de la même note (nouvelle date, nouveau responsable, nouveau rôle, choix qui change, échéance repoussée), barre l'ancienne ligne au lieu de la laisser cohabiter : `~~ancien texte~~ (remplacé le AAAA-MM-JJ, voir [[note]])`, puis ajoute la nouvelle avec sa source. Pour une décision remplacée, passe l'ancienne note en `statut: remplacée` avec un lien vers la nouvelle. Ne barre que des lignes écrites par l'ingestion (elles portent une source), jamais un texte de l'utilisateur.
-- **Contradiction** : si les deux informations peuvent être vraies, si elles ont la même date ou si tu doutes de laquelle est la bonne, ne barre rien : ajoute la nouvelle avec sa date et signale la contradiction (`> [!warning] Contradiction`).
+- **Contradiction : mise de côté.** Si les deux informations peuvent être vraies, si elles ont la même date, si tu doutes de laquelle est la bonne, ou si la nouvelle contredit un texte de l'utilisateur, **n'écris pas le fait contesté** et ne pose pas d'avertissement. Écris normalement le reste de l'élément, puis mets le fait de côté dans `<Compartiment>/_brain/contradictions.md` (un fichier par compartiment, jamais de mélange) :
+  ```
+  ## C-AAAAMMJJ-n · <sujet court> · en attente
+  - Note concernée : [[Note]] (section, ligne actuelle citée telle quelle)
+  - Déjà écrit : <ancienne version> (source : …, date)
+  - Nouveau : <nouvelle version> (source : <type>:<id>, date)
+  - Pourquoi c'est un doute : <une ligne>
+  ```
+  L'élément compte comme traité (curseur et `deja_traites`) : le fait est conservé dans ce fichier, rien n'est perdu. Dans la note, n'ajoute rien qui laisse croire que la question est tranchée.
 
 **Lire efficacement** :
 - Commence par une liste légère (sujet, expéditeur, date, labels). N'ouvre le fil complet que pour ce qui sera écrit.
@@ -106,7 +115,21 @@ Principes :
 2. Écris `.brain/runs/AAAA-MM-JJ-HHMM.md` : sources traitées, nombre d'éléments par compartiment, éléments mis au triage, erreurs, contenus suspects.
 3. Si la racine est un dépôt git, fais un commit « ingestion AAAA-MM-JJ HHMM : N éléments (Acme 18, Globex 9…) », avec seulement des nombres, jamais de contenu. Si le run s'est arrêté sur une erreur après avoir écrit, commite quand même ce qui a été écrit, avec « (incomplet) » dans le message : le run reste ainsi annulable d'un bloc.
 4. Supprime `.brain/lock`.
-5. Réponds par un résumé de 5 lignes maximum, sans aucun contenu confidentiel d'un compartiment, sauf si l'utilisateur est présent et l'a demandé. Par exemple : « 42 éléments traités : Acme 18, Globex 9, Perso 6, triage 3, bruit 6. Gmail OK, Slack en erreur (reconnexion nécessaire). »
+5. **Contradictions** : si l'utilisateur est présent (run lancé à la main), enchaîne avec « Régler les contradictions » pour celles de ce run, puis propose celles qui attendaient déjà. Sinon (tâche planifiée), indique seulement leur nombre par compartiment dans le résumé et le journal du run.
+6. Réponds par un résumé de 5 lignes maximum, sans aucun contenu confidentiel d'un compartiment, sauf si l'utilisateur est présent et l'a demandé. Par exemple : « 42 éléments traités : Acme 18, Globex 9, Perso 6, triage 3, bruit 6. Gmail OK, Slack en erreur (reconnexion nécessaire). »
+
+## Régler les contradictions
+
+Lis les `_brain/contradictions.md` des compartiments, entrées `en attente` seulement. Présente-les **compartiment par compartiment**, dans des sections séparées, jamais mélangées. D'abord le nombre (« 4 contradictions : 3 chez Acme, 1 dans Perso »), puis chacune en 3 lignes au plus : le sujet, ce qui est déjà écrit avec sa date et sa source, ce qui est nouveau avec sa date et sa source. Laisse l'utilisateur répondre pour toutes à la fois (« 1 nouveau, 2 ancien, 3 les deux »), avec ces choix :
+- **nouveau** : barre l'ancienne ligne (`~~…~~ (remplacé le AAAA-MM-JJ, voir [[…]])`) et écris la nouvelle avec sa source ; si l'ancienne était un texte de l'utilisateur, barre-la quand même, puisqu'il le demande ;
+- **ancien** : n'écris rien dans la note ;
+- **les deux** (vrais dans des contextes différents) : écris la nouvelle à côté, avec une précision qui les distingue si l'utilisateur en donne une ;
+- **je ne sais pas** : écris la nouvelle avec sa date et un avertissement `> [!warning] Contradiction` qui cite les deux versions, pour que la question reste visible dans Obsidian ;
+- **plus tard** : l'entrée reste en attente.
+
+Une réponse qui corrige les deux versions (« ni l'un ni l'autre, c'est le 20/01 ») s'écrit comme un fait nouveau, avec `(source : dit par l'utilisateur le AAAA-MM-JJ)`.
+
+Pour chaque entrée réglée, remplace `en attente` par `réglée le AAAA-MM-JJ : <choix>` (garde l'entrée : c'est la trace de la décision). Pose et retire le verrou, puis fais un commit « contradictions : N réglées ».
 
 ## Mode triage
 

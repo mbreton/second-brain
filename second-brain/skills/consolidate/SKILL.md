@@ -26,6 +26,7 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
    - les engagements de l'utilisateur et ceux des autres envers lui ;
    - les actions en retard ;
    - les déclassements en attente de validation (nombre par catégorie, avec un renvoi vers `_brain/propositions.md`) ;
+   - le nombre de contradictions en attente dans `_brain/contradictions.md`, sans leur contenu ;
    - les sujets qui montent (souvent mentionnés, sans note dédiée).
 7. **Évolution de la structure** : si un motif revient (par exemple « 12 notes parlent du sujet X sans note hub », « les réunions de type Y ont toujours les mêmes sections », « un dossier n'est jamais utilisé »), ajoute une proposition à `_brain/propositions.md` (date, constat, changement proposé, impact). **N'applique pas toi-même** de changement à `schema.md`.
 
@@ -34,6 +35,8 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
 Après le traitement, présente les propositions de structure en attente, une par une, en langage simple. Si l'utilisateur accepte :
 - applique-la en suivant entièrement le skill `structure` (plan chiffré, sauvegarde, migration des notes, vérification des liens) plutôt que de modifier `schema.md` toi-même ;
 - marque la proposition comme appliquée dans `propositions.md`.
+
+Présente d'abord les **contradictions en attente** (section « Régler les contradictions » du skill `ingest`).
 
 Présente ensuite les **déclassements en attente** (section « Déclassements en attente » de `_brain/propositions.md`), par lots de 10 maximum, groupés par catégorie : l'utilisateur valide tout le lot, en retire des éléments, ou le refuse. Applique seulement ce qui est validé, puis retire les éléments traités de la liste. Un élément refusé n'est plus proposé avant 90 jours (note la date du refus).
 
@@ -57,6 +60,8 @@ Précisions :
 - **Action déjà faite** : si une note plus récente montre qu'elle est faite, propose `- [x]` plutôt que « obsolète ».
 - Ne déclasse jamais une note ou une action que l'utilisateur a marquée `#garder`.
 - `Archives/` est un dossier normal du compartiment (visible dans Obsidian), distinct de `_brain/archive/`, qui ne contient que des doublons fusionnés et des fichiers techniques. Crée-le au premier besoin, avec un `README.md` d'une ligne, et ajoute-le dans le tableau de `schema.md` s'il n'y est pas.
+
+**Contradictions oubliées** : une contradiction en attente depuis plus de 30 jours est écrite dans sa note avec un avertissement `> [!warning] Contradiction` (comme le choix « je ne sais pas »), et marquée `réglée le AAAA-MM-JJ : avertissement après 30 jours`, pour que l'information ne reste pas indéfiniment hors des notes.
 
 **Sans l'utilisateur** (tâche planifiée) : n'applique aucun déclassement soumis à validation. Écris-les dans `_brain/propositions.md`, section « Déclassements en attente » (date, catégorie, note, raison en une ligne), sans doublon avec ceux déjà listés.
 
