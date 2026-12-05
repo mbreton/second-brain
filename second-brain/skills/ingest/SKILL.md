@@ -120,7 +120,11 @@ Principes :
 
 ## Régler les contradictions
 
-Lis les `_brain/contradictions.md` des compartiments, entrées `en attente` seulement. Présente-les **compartiment par compartiment**, dans des sections séparées, jamais mélangées. D'abord le nombre (« 4 contradictions : 3 chez Acme, 1 dans Perso »), puis chacune en 3 lignes au plus : le sujet, ce qui est déjà écrit avec sa date et sa source, ce qui est nouveau avec sa date et sa source. Laisse l'utilisateur répondre pour toutes à la fois (« 1 nouveau, 2 ancien, 3 les deux »), avec ces choix :
+Lis les `_brain/contradictions.md` des compartiments, entrées `en attente` seulement. Annonce d'abord le nombre (« 4 contradictions : 3 chez Acme, 1 dans Perso »), puis **pose-les une par une, avec des options à choisir**, compartiment après compartiment, jamais mélangés dans une même question. Si un outil de question à choix est disponible, utilise-le (une question par contradiction, plusieurs par appel si l'outil le permet). Sinon, pose une question à la fois en texte, avec les options numérotées.
+
+Chaque question se suffit à elle-même : le compartiment, le sujet, ce qui est déjà écrit (date, source) et ce qui est nouveau (date, source). Les options reprennent les versions concrètes (« .NET 11, déjà écrit » plutôt que « ancien ») ; mets en premier celle que les sources soutiennent le mieux, en le disant (« recommandé »). L'utilisateur peut toujours répondre librement : une autre version, une nuance, « plus tard ».
+
+Les choix possibles :
 - **nouveau** : barre l'ancienne ligne (`~~…~~ (remplacé le AAAA-MM-JJ, voir [[…]])`) et écris la nouvelle avec sa source ; si l'ancienne était un texte de l'utilisateur, barre-la quand même, puisqu'il le demande ;
 - **ancien** : n'écris rien dans la note ;
 - **les deux** (vrais dans des contextes différents) : écris la nouvelle à côté, avec une précision qui les distingue si l'utilisateur en donne une ;
