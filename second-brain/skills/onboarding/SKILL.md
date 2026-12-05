@@ -16,8 +16,25 @@ Les fichiers de référence de ce skill se trouvent à côté de ce SKILL.md :
 ## 0. Situation de départ
 
 1. Cherche un second brain existant : `~/SecondBrain/.brain/brain.md` (ou le chemin que l'utilisateur te donne).
-   - S'il existe, l'onboarding est déjà fait. Pour ajouter, modifier, renommer, fusionner ou archiver un compartiment, ou pour changer ses règles, suis le skill `compartiments`. Pour reconfigurer les sources, va directement à l'étape 3. Ne refais pas tout l'onboarding.
+   - S'il existe, l'onboarding est déjà fait. Pour ajouter, modifier, renommer, fusionner ou archiver un compartiment, ou pour changer ses règles, suis le skill `compartiments`. Pour reconfigurer les sources, va directement à l'étape 3. Pour installer Obsidian ou activer l'historique complet (« active l'historique complet », passage des sauvegardes à git), refais seulement l'étape 0 bis, puis suis « Historique et annulation » du skill `ingest`. Ne refais pas tout l'onboarding.
    - Sinon, demande où créer le second brain. Par défaut, `~/SecondBrain`. Si l'utilisateur utilise iCloud Drive ou Obsidian Sync pour ses vaults, propose un dossier synchronisé.
+
+## 0 bis. Vérifier l'ordinateur
+
+Deux outils rendent le second brain plus confortable, mais aucun n'est indispensable : **ne bloque jamais l'onboarding** sur l'un d'eux. Vérifie-les sans rien dire de technique, puis présente le résultat simplement :
+
+> Obsidian (pour lire tes notes) : installé ✓
+> Historique des modifications : à activer, un clic suffit
+
+**Obsidian** sert à lire et parcourir les notes. Sans lui, tout fonctionne, et l'utilisateur consulte son second brain en posant ses questions à Claude.
+- Cherche-le : sur Mac, `/Applications/Obsidian.app` ou `~/Applications/Obsidian.app` ; sur Windows, `%LOCALAPPDATA%\Programs\Obsidian\Obsidian.exe` ; sur Linux, la commande `obsidian` ou le paquet Flatpak `md.obsidian.Obsidian`. En cas de doute, demande-lui s'il l'a.
+- S'il manque, explique en une phrase à quoi il sert (une application gratuite pour lire ses notes comme un wiki personnel), puis propose d'ouvrir la page officielle de téléchargement, https://obsidian.md/download (sur Mac, `open <url>`). C'est **lui** qui télécharge et installe l'application, comme n'importe quelle application : tu ne télécharges et n'exécutes jamais d'installeur toi-même. Continue l'onboarding pendant ce temps.
+- S'il ne veut pas d'Obsidian, note `obsidian: non` dans `brain.md` et continue.
+
+**L'historique** permet de voir et d'annuler chaque passage. Il utilise git, un outil gratuit, s'il est là. Sinon, chaque passage garde une copie de ce qu'il modifie : c'est aussi sûr, mais limité aux 30 derniers jours et un peu plus lourd sur le disque.
+- **Sur Mac**, vérifie d'abord `xcode-select -p`. S'il échoue, les outils de développement d'Apple manquent : **n'appelle surtout pas `git`**, ce qui ouvrirait une fenêtre sans explication. Propose plutôt : « Pour garder un historique complet de tes notes, macOS peut installer un petit outil gratuit d'Apple. Une fenêtre va s'ouvrir : clique sur « Installer », cela prend quelques minutes. ». S'il accepte, lance `xcode-select --install` et poursuis l'onboarding pendant l'installation, puis revérifie (`xcode-select -p`, puis `git --version`) juste avant l'étape 5.
+- **Ailleurs** (Windows, Linux, ou environnement isolé de Cowork), vérifie `git --version`. Sur Windows, git est souvent présent (Git for Windows, que Claude Code utilise quand il est installé), mais pas toujours. Dans Cowork, les commandes tournent dans un environnement isolé qui a en général git. S'il manque, ne propose pas d'installation technique : passe aux sauvegardes.
+- Résultat : `historique: git` si git répond, `historique: sauvegardes` sinon (refus, échec, installation pas terminée), dans `brain.md`. Dis-lui qu'il pourra passer à git plus tard en le demandant (« active l'historique complet »).
 
 ## 1. Comprendre la personne
 
@@ -103,7 +120,7 @@ Pour chaque compartiment `<Racine>/<Nom>/` :
 - les dossiers du schéma, chacun avec un `README.md` d'une ligne ;
 - `Accueil.md` : page d'entrée du vault, avec des liens vers les dossiers principaux.
 
-**Historique** : à la racine, crée un dépôt git **local** (`git init -b main`) avec ce `.gitignore` :
+**Historique** : avec `historique: sauvegardes`, crée seulement le dossier `.brain/sauvegardes/` ; chaque passage y gardera ses copies (section « Historique et annulation » du skill `ingest`). Avec `historique: git`, crée à la racine un dépôt git **local** (`git init -b main`) avec ce `.gitignore` :
 ```
 .DS_Store
 .trash/
@@ -111,7 +128,7 @@ Pour chaque compartiment `<Racine>/<Nom>/` :
 .brain/sauvegardes/
 .obsidian/workspace*.json
 ```
-Ajoute un garde-fou `.git/hooks/pre-push` (exécutable) qui affiche « Ce dépôt contient un second brain confidentiel : il ne doit jamais être poussé. » et sort en erreur. N'ajoute jamais de dépôt distant. Fais un premier commit « Second brain : état initial ». Explique en une phrase à l'utilisateur que chaque passage pourra ainsi être vu et annulé. Si git n'est pas installé, propose de l'installer (sur Mac, `xcode-select --install`) ; sinon, continue sans : les skills fonctionnent aussi sans historique.
+Ajoute un garde-fou `.git/hooks/pre-push` (exécutable) qui affiche « Ce dépôt contient un second brain confidentiel : il ne doit jamais être poussé. » et sort en erreur. N'ajoute jamais de dépôt distant. Fais un premier commit « Second brain : état initial ». Dans les deux cas, explique en une phrase à l'utilisateur que chaque passage pourra être vu et annulé (« qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin »).
 
 Ne crée jamais un compartiment à l'intérieur d'un autre (les vaults Obsidian imbriqués posent problème). La racine elle-même n'est pas un coffre : on n'ouvre dans Obsidian que les dossiers de compartiment et `_Triage/`.
 
@@ -134,8 +151,15 @@ Crée-les seulement après l'accord de l'utilisateur. Si le plugin n'est pas ins
 
 Propose ensuite de **lancer tout de suite un run de test** de la tâche d'ingestion (« Exécuter maintenant »), puis lis son journal dans `.brain/runs/` : chaque source doit répondre, et les curseurs ne doivent pas créer de doublons. S'il n'y a pas d'outil disponible, explique en 3 lignes comment les créer à la main dans Claude Desktop.
 
+**Ouvrir dans Obsidian** : si `obsidian: oui`, accompagne l'ouverture du premier compartiment au lieu de seulement l'expliquer. Obsidian n'offre aucun moyen d'ajouter un coffre à sa place : l'utilisateur doit le faire lui-même, une fois par compartiment. Ne modifie jamais les fichiers de configuration d'Obsidian pour contourner cela.
+1. ouvre Obsidian (sur Mac, `open -a Obsidian`) et, à côté, le dossier du compartiment dans le Finder ou l'Explorateur (`open <dossier>` sur Mac), pour qu'il voie lequel choisir ;
+2. dis-lui de cliquer sur « Ouvrir un dossier comme coffre » (« Open folder as vault »), puis de choisir le dossier du compartiment, pas la racine. L'option « Créer un coffre » crée un **nouveau dossier vide** et donne un coffre vide ;
+3. vérifie avec lui : ouvre `obsidian://open?path=<chemin absolu de Accueil.md>` (encodé). Si la page d'accueil s'affiche, c'est bon ; sinon, le dossier n'a pas encore été ajouté ;
+4. pour les compartiments suivants et `_Triage/`, même chose depuis le sélecteur de coffres d'Obsidian (icône en bas à gauche, « Gérer les coffres »).
+
+Une fois les coffres ajoutés, tu peux ouvrir n'importe quelle note pour lui avec un lien `obsidian://open?path=…`. Si `obsidian: non`, rappelle qu'il peut l'installer plus tard et qu'en attendant il consulte tout en posant ses questions à Claude.
+
 Termine en expliquant :
-- comment ouvrir chaque compartiment dans Obsidian : « Ouvrir un dossier comme coffre », puis choisir le dossier du compartiment (pas la racine). L'option « Créer un coffre » crée un **nouveau dossier vide** au nom choisi et donne un coffre vide ;
 - que les tâches planifiées ne tournent que si l'ordinateur est allumé et Claude ouvert, et que le run suivant rattrape ce qui a été manqué ;
 - qu'il peut poser ses questions directement (« prépare mon point avec X », « qu'a-t-on décidé sur Y ? », « quelles actions m'attendent ? ») : `/second-brain:interroger` répond à partir des notes, compartiment par compartiment ;
 - que la structure n'est pas figée : « ajoute un dossier Clients », « fusionne ces deux dossiers », « les réunions devraient avoir une section Risques » (`/second-brain:structure`) ;

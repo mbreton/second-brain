@@ -15,7 +15,7 @@ Pour modifier la structure **interne** d'un compartiment (dossiers, types de not
 
 1. Lis `~/SecondBrain/.brain/brain.md` (ou la racine connue). S'il n'existe pas, propose `/second-brain:onboarding`.
 2. Lis le `_brain/routing.md` et le `_brain/schema.md` de chaque compartiment.
-3. Si `.brain/lock` existe et date de moins de 2 h, une ingestion est en cours : demande à l'utilisateur de réessayer dans quelques minutes avant toute modification. La simple consultation reste possible. Pendant une modification, crée toi-même le verrou et supprime-le à la fin. Si la racine est un dépôt git, fais un commit « modifications manuelles » s'il y a des changements non commités avant de commencer, et un commit « compartiments : <résumé> » à la fin (règle 6 et « Historique et annulation » du skill `ingest`).
+3. Si `.brain/lock` existe et date de moins de 2 h, une ingestion est en cours : demande à l'utilisateur de réessayer dans quelques minutes avant toute modification. La simple consultation reste possible. Pendant une modification, crée toi-même le verrou et supprime-le à la fin. Ouvre l'enregistrement du passage avant de commencer et clos-le sous « compartiments : <résumé> » à la fin (règle 6 et « Historique et annulation » du skill `ingest` : commit git ou sauvegarde selon `historique:` dans `brain.md`).
 
 ## Actions
 

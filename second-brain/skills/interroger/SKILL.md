@@ -84,7 +84,7 @@ Si l'utilisateur veut conserver une prep, une synthèse ou un fait (« garde ça
 - respecte le verrou `.brain/lock` (une ingestion en cours : demande de réessayer dans quelques minutes) ;
 - écris dans le compartiment interrogé, selon `schema.md` : nouvelle note ou ajout à une note existante, jamais d'écrasement ;
 - ajoute la date, et indique l'origine : `(source : synthèse du AAAA-MM-JJ)`, ou `(source : dit par l'utilisateur le AAAA-MM-JJ)` ;
-- si la racine est un dépôt git, fais un commit « ajout manuel : <note> » ;
+- enregistre le passage sous « ajout manuel : <note> » (commit git ou sauvegarde, voir « Historique et annulation » du skill `ingest`) ;
 - **dis toujours où tu as écrit**, avec le compartiment et le lien de la note : « Ajouté à [[Florian Chauviere]], section Historique, dans Lore. »
 
 Si l'utilisateur corrige un fait (« non, c'est Ory qui a été retenu »), propose de mettre la note à jour en gardant l'ancienne version barrée ou datée.

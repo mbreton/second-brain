@@ -4,6 +4,8 @@ racine: ~/SecondBrain
 langue: fr
 import_initial_jours: 30
 max_elements_par_source: 150
+historique: git  # git (si installé) ou sauvegardes ; choisi à l'onboarding
+obsidian: oui  # oui / non ; sans Obsidian, on consulte le second brain par Claude
 ---
 
 # Configuration du second brain

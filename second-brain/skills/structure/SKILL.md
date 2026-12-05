@@ -59,8 +59,8 @@ Une fois le plan validé seulement :
 1. **Verrou** : si `.brain/lock` existe et date de moins de 2 h, attends ou propose de réessayer plus tard (sauf si c'est la consolidation en cours dans cette même session qui l'a posé : continue alors sous son verrou). Sinon, crée-le avec l'heure courante ; pour une opération longue, réécris l'heure entre chaque étape. Supprime-le à la fin, même en cas d'erreur.
 2. Refais l'inventaire : s'il a changé depuis le plan (une ingestion est passée), montre l'écart avant de continuer.
 3. **Sauvegarde** :
-   - si la racine est un dépôt git, fais un commit « avant restructuration » (il inclut les modifications manuelles en attente). Le dépôt reste local : jamais de dépôt distant ni de réécriture de l'historique ;
-   - sinon, copie le dossier du compartiment dans `.brain/sauvegardes/<Compartiment>-AAAA-MM-JJ-HHMM/` (Obsidian ignore `.brain/`). Garde les 5 dernières sauvegardes par compartiment. Propose une fois de versionner le second brain avec git (voir « Historique et annulation » dans le skill `ingest`).
+   - `historique: git` dans `brain.md` : fais un commit « avant restructuration » (il inclut les modifications manuelles en attente). Le dépôt reste local : jamais de dépôt distant ni de réécriture de l'historique ;
+   - `historique: sauvegardes` : ouvre une sauvegarde de passage comme décrit dans « Historique et annulation » du skill `ingest` (copie de chaque fichier avant de le toucher, manifeste des déplacements). Une restructuration touche beaucoup de notes : copie d'emblée tout le dossier du compartiment dans `avant/`, c'est plus sûr et plus simple.
 
 Puis :
 1. Mets à jour `schema.md` (pas `brain.md`) : structure, et `version:` augmentée de 1. Crée si besoin une section `## Historique` en bas, et ajoute-y une ligne : date, changement, raison.
@@ -74,8 +74,8 @@ Puis :
 - **Rien de perdu** : le nombre total de notes du compartiment est inchangé (hors notes fusionnées, que tu comptes à part) ; aucun fichier n'a disparu sans avoir été déplacé.
 - **Aucun lien cassé** : compare les liens cassés avec le relevé de l'étape 0. Corrige ceux que tu as cassés ; signale les autres, déjà présents, sans les corriger.
 - **Isolation** : aucun fichier n'est sorti du compartiment.
-- Si la racine est un dépôt git, fais un commit « restructuration : <résumé> ».
+- Clos l'enregistrement du passage sous « restructuration : <résumé> » (commit git ou manifeste de la sauvegarde).
 - Écris le détail dans `.brain/runs/AAAA-MM-JJ-HHMM-structure.md` : changements, notes déplacées, liens corrigés, emplacement de la sauvegarde.
 - Supprime le verrou.
 
-Résume en 3 lignes, en langage courant : ce qui a changé, ce que l'utilisateur verra dans Obsidian, et comment annuler (restauration de la sauvegarde ou retour au commit précédent, que tu peux faire toi-même s'il le demande).
+Résume en 3 lignes, en langage courant : ce qui a changé, ce que l'utilisateur verra dans Obsidian, et comment annuler (« annule la restructuration », que tu fais toi-même s'il le demande).

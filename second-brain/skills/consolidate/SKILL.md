@@ -9,7 +9,7 @@ Les règles absolues du skill `ingest` s'appliquent ici aussi : lecture seule su
 
 **Verrou** : comme `ingest`, si `.brain/lock` existe et date de moins de 2 h, arrête-toi ; sinon crée-le, et supprime-le à la fin, même en cas d'erreur.
 
-**Historique** : si la racine est un dépôt git, fais un commit « modifications manuelles » au départ s'il y a des changements non commités, puis un commit « consolidation AAAA-Sxx » en fin de passage (avant de présenter les propositions de structure). Mêmes règles que le skill `ingest` : local seulement, historique jamais réécrit.
+**Historique** : ouvre l'enregistrement du passage au départ et clos-le sous « consolidation AAAA-Sxx » en fin de passage, avant de présenter les propositions de structure (section « Historique et annulation » du skill `ingest` : commit git ou sauvegarde, selon `historique:` dans `brain.md`). Mêmes règles : local seulement, historique jamais réécrit.
 
 Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termine-en un complètement avant de passer au suivant, et ne transporte aucune information d'un compartiment à l'autre.
 
@@ -44,7 +44,7 @@ Présente aussi le contenu de `_Triage/` s'il n'est pas vide, et propose de le r
 
 ## Politique d'éviction
 
-Le second brain **déclasse, il n'efface pas** : rien ne disparaît (l'historique git garde tout), mais ce qui est périmé ne doit plus se présenter comme actuel. Un effacement réel ne se fait qu'à la demande explicite de l'utilisateur (« Effacer pour de bon », skill `ingest`).
+Le second brain **déclasse, il n'efface pas** : rien ne disparaît (une note est barrée ou déplacée, jamais supprimée), mais ce qui est périmé ne doit plus se présenter comme actuel. Un effacement réel ne se fait qu'à la demande explicite de l'utilisateur (« Effacer pour de bon », skill `ingest`).
 
 | Ce qui vieillit | Seuil | Déclassement | Validation |
 |---|---|---|---|
@@ -67,4 +67,4 @@ Précisions :
 
 ## Clore
 
-Écris `.brain/runs/AAAA-MM-JJ-HHMM-consolidation.md` (fusions, liens ajoutés, propositions, déclassements proposés et appliqués), et commite-le si la racine est un dépôt git. Réponds par un résumé court qui ne contient aucun contenu confidentiel.
+Écris `.brain/runs/AAAA-MM-JJ-HHMM-consolidation.md` (fusions, liens ajoutés, propositions, déclassements proposés et appliqués), et inclus-le dans l'enregistrement du passage. Réponds par un résumé court qui ne contient aucun contenu confidentiel.

@@ -12,7 +12,7 @@ description: Récupère les nouveautés de Gmail, Google Calendar, Google Drive,
 3. **Isolation des compartiments.** Une information issue d'un élément routé vers le compartiment A n'est écrite que dans A. Aucun lien, aucune mention, aucun résumé croisé entre compartiments. Si une même personne apparaît dans deux compartiments, elle a une note distincte dans chacun.
 4. **Pas de secrets dans les notes.** Ne recopie jamais un mot de passe, un code de vérification, un lien de connexion, un IBAN, un numéro de carte ou de pièce d'identité. Écris « [information sensible omise] » à la place.
 5. **N'écris qu'à l'intérieur de la racine du second brain.**
-6. **Historique local seulement.** Si la racine est un dépôt git, il reste local : n'ajoute jamais de dépôt distant, ne pousse jamais, ne réécris jamais l'historique (pas de `reset --hard`, `rebase`, `push --force`, `commit --amend`), sauf purge demandée explicitement par l'utilisateur (voir « Effacer pour de bon »).
+6. **Historique local seulement.** Chaque passage qui écrit est enregistré pour pouvoir être annulé, selon `historique:` dans `brain.md` (voir « Historique et annulation »). Avec git, le dépôt reste local : n'ajoute jamais de dépôt distant, ne pousse jamais, ne réécris jamais l'historique (pas de `reset --hard`, `rebase`, `push --force`, `commit --amend`), sauf purge demandée explicitement par l'utilisateur (voir « Effacer pour de bon »). Si `historique: sauvegardes`, n'appelle jamais git : sur un Mac sans outils de développement, la commande ouvre une fenêtre d'installation, ce qu'une tâche planifiée ne doit pas faire.
 
 ## Modes
 
@@ -27,7 +27,7 @@ description: Récupère les nouveautés de Gmail, Google Calendar, Google Drive,
 1. Trouve la racine : `~/SecondBrain/.brain/brain.md`, ou le chemin connu. S'il n'existe pas, arrête-toi et propose `/second-brain:onboarding`.
 2. Lis `.brain/brain.md`, `.brain/state.json`, puis pour chaque compartiment `_brain/routing.md` et `_brain/schema.md`.
 3. **Verrou** : si `.brain/lock` existe et date de moins de 2 h, arrête-toi (un autre run est en cours). Sinon, crée-le avec l'heure courante. Supprime-le à la fin, même en cas d'erreur.
-4. **Point de départ** : si la racine est un dépôt git et que des fichiers ont changé depuis le dernier commit (modifications faites à la main dans Obsidian), fais un commit « modifications manuelles ». Ainsi, le commit de fin de run ne contiendra que ce run.
+4. **Point de départ** : ouvre l'enregistrement du passage (voir « Historique et annulation »). Avec git, si des fichiers ont changé depuis le dernier commit (modifications faites à la main dans Obsidian), fais d'abord un commit « modifications manuelles » : le commit de fin de run ne contiendra ainsi que ce run.
 
 ## 2. Récupérer (par source, indépendamment)
 
@@ -125,7 +125,7 @@ Principes :
 
 1. Pour chaque source traitée sans erreur, avance son curseur à la date du dernier élément traité, et ajoute les identifiants à `deja_traites` (garde seulement les 2000 derniers par source).
 2. Écris `.brain/runs/AAAA-MM-JJ-HHMM.md` : sources traitées, nombre d'éléments par compartiment, éléments mis au triage, erreurs, contenus suspects.
-3. Si la racine est un dépôt git, fais un commit « ingestion AAAA-MM-JJ HHMM : N éléments (Acme 18, Globex 9…) », avec seulement des nombres, jamais de contenu. Si le run s'est arrêté sur une erreur après avoir écrit, commite quand même ce qui a été écrit, avec « (incomplet) » dans le message : le run reste ainsi annulable d'un bloc.
+3. Clos l'enregistrement du passage avec le résumé « ingestion AAAA-MM-JJ HHMM : N éléments (Acme 18, Globex 9…) », avec seulement des nombres, jamais de contenu : commit avec git, manifeste de la sauvegarde sinon. Si le run s'est arrêté sur une erreur après avoir écrit, clos-le quand même, avec « (incomplet) » dans le résumé : le run reste ainsi annulable d'un bloc.
 4. Supprime `.brain/lock`.
 5. **Contradictions** : si l'utilisateur est présent (run lancé à la main), enchaîne avec « Régler les contradictions » pour celles de ce run, puis propose celles qui attendaient déjà. Sinon (tâche planifiée), indique seulement leur nombre par compartiment dans le résumé et le journal du run.
 6. Réponds par un résumé de 5 lignes maximum, sans aucun contenu confidentiel d'un compartiment, sauf si l'utilisateur est présent et l'a demandé. Par exemple : « 42 éléments traités : Acme 18, Globex 9, Perso 6, triage 3, bruit 6. Gmail OK, Slack en erreur (reconnexion nécessaire). »
@@ -145,7 +145,7 @@ Les choix possibles :
 
 Une réponse qui corrige les deux versions (« ni l'un ni l'autre, c'est le 20/01 ») s'écrit comme un fait nouveau, avec `(source : dit par l'utilisateur le AAAA-MM-JJ)`.
 
-Pour chaque entrée réglée, remplace `en attente` par `réglée le AAAA-MM-JJ : <choix>` (garde l'entrée : c'est la trace de la décision). Pose et retire le verrou, puis fais un commit « contradictions : N réglées ».
+Pour chaque entrée réglée, remplace `en attente` par `réglée le AAAA-MM-JJ : <choix>` (garde l'entrée : c'est la trace de la décision). Pose et retire le verrou, et enregistre le passage sous « contradictions : N réglées ».
 
 ## Mode triage
 
@@ -157,10 +157,38 @@ Pour toute autre modification des compartiments ou de leurs règles, ou pour rec
 
 ## Historique et annulation
 
-Si la racine est un dépôt git, chaque run d'ingestion, de consolidation, de reclassement ou de restructuration y laisse un commit. Avec l'utilisateur :
-- **voir ce qui a changé** : liste les commits de la période (`git log`), puis résume en langage courant les notes créées et les ajouts d'un commit (`git show --stat`, puis le détail) ;
-- **annuler un run** : montre d'abord ce qui sera retiré, fais valider, puis pose le verrou et annule avec `git revert` (un nouveau commit qui défait le précédent, l'historique reste intact). Si un run plus récent a modifié les mêmes lignes et que l'annulation bloque, abandonne-la (`git revert --abort`) et explique ce qui coince plutôt que de forcer ;
-- **retrouver une ancienne version d'une note** : montre-la (`git show <commit>:<chemin>`), et ne la restaure qu'après accord, par un nouveau commit.
+Chaque passage qui écrit (ingestion, consolidation, reclassement, restructuration, contradictions, ajout manuel) est **enregistré** pour pouvoir être vu et annulé. La façon dépend de `historique:` dans `brain.md`, choisie à l'onboarding. Ne redétecte pas à chaque passage : lis ce réglage. S'il est absent, considère `git` si la racine contient un dossier `.git`, `sauvegardes` sinon.
+
+Si `historique: git` mais que git ne répond pas dans cette session (autre ordinateur, autre environnement ; sur Mac, vérifie `xcode-select -p` avant d'appeler git), n'essaie pas de l'installer : enregistre ce passage en sauvegarde et signale-le dans le journal du run.
+
+### Avec git (`historique: git`)
+
+- **Ouvrir** : commit « modifications manuelles » s'il y a des changements non commités.
+- **Clore** : un commit avec le résumé du passage (nombres seulement).
+- **Voir ce qui a changé** : liste les commits de la période (`git log`), puis résume en langage courant les notes créées et les ajouts d'un commit (`git show --stat`, puis le détail).
+- **Annuler un passage** : montre d'abord ce qui sera retiré, fais valider, puis pose le verrou et annule avec `git revert` (un nouveau commit qui défait le précédent, l'historique reste intact). Si un passage plus récent a modifié les mêmes lignes et que l'annulation bloque, abandonne-la (`git revert --abort`) et explique ce qui coince plutôt que de forcer.
+- **Retrouver une ancienne version d'une note** : montre-la (`git show <commit>:<chemin>`), et ne la restaure qu'après accord, par un nouveau commit.
+
+### Sans git (`historique: sauvegardes`)
+
+Rien à installer : le passage garde lui-même de quoi se défaire.
+- **Ouvrir** : crée `.brain/sauvegardes/AAAA-MM-JJ-HHMM-<type>/` (Obsidian ignore `.brain/`) avec un fichier `manifeste.md`.
+- **Pendant le passage** : avant de modifier, déplacer ou renommer un fichier existant **pour la première fois dans ce passage**, copie-le dans `avant/<chemin relatif à la racine>` de la sauvegarde. Note dans le manifeste chaque fichier créé, modifié ou déplacé (ancien et nouveau chemin). Les fichiers de `.brain/` (état, journaux) n'y figurent pas, sauf `state.json`, que tu copies aussi.
+- **Clore** : écris en tête du manifeste le résumé du passage (nombres seulement) et, pour chaque fichier créé ou modifié, son empreinte après le passage (`shasum` ou `Get-FileHash`, ou à défaut sa taille et son heure de modification). Puis supprime les sauvegardes de plus de 30 jours, en gardant toujours les 10 plus récentes.
+- **Voir ce qui a changé** : lis les manifestes de la période et résume en langage courant ; pour le détail d'une note, compare sa copie `avant/` à la version actuelle.
+- **Annuler un passage** : montre d'abord ce qui sera retiré, fais valider, pose le verrou, puis :
+  - fichier modifié : remets la copie `avant/` en place ;
+  - fichier créé : déplace-le dans `annule/` de la sauvegarde (pas de suppression) ;
+  - fichier déplacé ou renommé : remets-le à son ancien chemin.
+
+  Si l'empreinte actuelle d'un fichier ne correspond plus à celle du manifeste (modifié depuis, à la main ou par un passage plus récent), ne l'écrase pas : montre la différence et propose de retirer seulement les ajouts du passage annulé, ou de le laisser tel quel. Annule les passages du plus récent au plus ancien. Écris enfin « annulé le AAAA-MM-JJ » en tête du manifeste.
+- **Retrouver une ancienne version d'une note** : cherche ses copies dans les `avant/` des sauvegardes ; préviens que l'historique ne remonte qu'à 30 jours.
+
+Les sauvegardes contiennent des copies de notes : elles restent dans `.brain/`, sur l'ordinateur, comme les notes elles-mêmes. Ne les copie jamais ailleurs.
+
+Si git devient disponible plus tard (l'utilisateur l'a installé), propose de passer à `historique: git` : crée le dépôt comme décrit à l'onboarding, fais le premier commit et mets `brain.md` à jour. Les sauvegardes existantes restent consultables jusqu'à leur expiration.
+
+### Dans les deux cas
 
 Après l'annulation d'une ingestion, les éléments concernés restent dans `deja_traites` et ne seront pas réimportés, sauf si l'utilisateur le demande : retire-les alors de `state.json`.
 
@@ -168,7 +196,7 @@ Après l'annulation d'une ingestion, les éléments concernés restent dans `dej
 
 Le second brain déclasse plutôt qu'il n'efface (voir la politique d'éviction du skill `consolidate`). Un effacement réel se fait **seulement à la demande explicite** de l'utilisateur (information erronée et gênante, droit à l'oubli d'un tiers) :
 1. montre ce qui sera effacé et fais valider ;
-2. retire le contenu des notes concernées et commite « effacement demandé par l'utilisateur » ;
-3. préviens que le contenu reste dans l'historique git. S'il veut aussi l'en retirer, explique que cela réécrit l'historique et ne peut pas être défait, puis fais-le seulement après une seconde confirmation (`git filter-repo` s'il est installé).
-
-Si la racine n'est pas un dépôt git, dis-le et propose de l'activer (`git init` à la racine, avec le `.gitignore` décrit dans le skill `onboarding`), sans jamais la pousser nulle part.
+2. retire le contenu des notes concernées et enregistre le passage sous « effacement demandé par l'utilisateur » ;
+3. retire-le aussi de l'historique :
+   - **sauvegardes** : retire-le des copies de `.brain/sauvegardes/` qui le contiennent, et dis-le ;
+   - **git** : préviens que le contenu reste dans l'historique git. S'il veut aussi l'en retirer, explique que cela réécrit l'historique et ne peut pas être défait, puis fais-le seulement après une seconde confirmation (`git filter-repo` s'il est installé).

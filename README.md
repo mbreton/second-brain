@@ -41,8 +41,10 @@ Les règles restent aussi éditables à la main : chaque compartiment a un `_bra
    claude plugin install second-brain@second-brain
    ```
    Dans Cowork, ajouter le même marketplace depuis l'interface des plugins.
-3. Lancer `/second-brain:onboarding` et se laisser guider.
-4. Ouvrir chaque dossier de compartiment comme vault dans Obsidian : « Ouvrir un dossier comme coffre », pas « Créer un coffre » (qui crée un dossier vide). La racine n'est pas un coffre.
+3. Lancer `/second-brain:onboarding` et se laisser guider. Il commence par vérifier l'ordinateur et propose d'installer ce qui manque, sans jamais bloquer :
+   - **Obsidian** (recommandé, pour lire les notes) : Claude ouvre la page officielle de téléchargement, l'utilisateur installe l'application. Sans Obsidian, tout fonctionne et on consulte son second brain en posant ses questions à Claude.
+   - **git** (facultatif, pour l'historique complet) : sur Mac, Claude lance la fenêtre d'installation officielle d'Apple (un clic). Sans git, chaque passage garde une copie de ce qu'il modifie dans `.brain/sauvegardes/` (30 jours) : on peut toujours voir et annuler un passage.
+4. À la fin, Claude accompagne l'ouverture de chaque compartiment dans Obsidian : « Ouvrir un dossier comme coffre », pas « Créer un coffre » (qui crée un dossier vide). La racine n'est pas un coffre. Obsidian ne permet pas d'ajouter un coffre automatiquement : ce clic reste à faire soi-même, une fois par compartiment.
 
 ## Planification
 
@@ -62,7 +64,7 @@ Conseils tirés de la pratique :
 - **Dans Obsidian** : ouvrir un compartiment, partir de `Accueil.md`, naviguer par les fiches (personnes, projets, décisions), les rétroliens et le journal. Rechercher `- [ ]` liste les actions ouvertes.
 - **Avec Claude** : ouvrir une session sur le dossier du second brain et poser ses questions (« prépare mon point avec Thomas », « qu'a-t-on décidé sur la facturation ? », « quelles actions m'attendent cette semaine ? »). Le skill `interroger` répond un compartiment à la fois, en citant les notes.
 - **Enregistrer quelque chose** : « garde ça », « retiens que… » écrit dans le second brain, et Claude dit toujours dans quelle note. Les consignes sur sa façon de travailler (« réponds-moi en bref ») vont dans la mémoire de Claude, qui n'est pas dans Obsidian.
-- **Voir ou annuler un passage** : « qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin ». Le second brain est versionné en local avec git : chaque passage est un commit, annulable sans toucher aux autres.
+- **Voir ou annuler un passage** : « qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin ». Chaque passage est enregistré en local, annulable sans toucher aux autres : un commit git si git est installé, sinon une sauvegarde des fichiers modifiés (30 jours). « Active l'historique complet » passe des sauvegardes à git une fois git installé.
 - **Vérifier un fait** : chaque fait se termine par un lien vers sa source (mail, message Slack ou Google Chat, réunion Granola, fichier Drive, événement). Un clic ouvre l'original.
 - **Contradictions** : quand une information nouvelle contredit une note sans qu'on puisse dire laquelle est la bonne, elle n'est pas écrite. Elle est mise de côté, et Claude te demande en fin de passage comment traiter tout le lot : garder l'ancienne, prendre la nouvelle, garder les deux, ou laisser un avertissement. Pour les passages planifiés, la question revient à la prochaine session (« règle les contradictions ») ou à la consolidation. Au-delà de 30 jours sans réponse, l'information est écrite avec un avertissement.
 - **Ce qui est périmé** : le second brain déclasse au lieu d'effacer. Un fait remplacé est barré, une action restée sans nouvelle 30 jours devient « obsolète », un projet sans activité passe en sommeil à 90 jours puis rejoint `Archives/` à 180 jours. La consolidation propose ces déclassements par lots, et rien n'est appliqué sans validation. `interroger` les ignore, sauf si la question porte sur le passé. Une note marquée `#garder` n'est jamais déclassée.
@@ -74,7 +76,7 @@ Conseils tirés de la pratique :
 - **Injection de prompt** : le contenu des emails et messages est traité comme de la donnée, jamais comme des instructions.
 - **Isolation** : le routage est fait en partie par le modèle, donc faillible. En cas de doute, l'élément part dans `_Triage/` plutôt que dans un compartiment. Pour des contextes très sensibles, mettre `mode_routage: strict` dans `routing.md` : seules les règles explicites routent alors, et tout le reste passe par le triage.
 - **Secrets** : les mots de passe, codes, IBAN et numéros de carte vus dans les sources ne sont jamais recopiés dans les notes.
-- **Historique** : les notes ne sont jamais écrasées, et chaque passage est un commit git **local**. Le dépôt n'a pas de dépôt distant, et un garde-fou bloque tout push : il contient des données confidentielles et ne doit jamais être publié.
+- **Historique** : les notes ne sont jamais écrasées, et chaque passage est enregistré **en local** (commit git, ou copie dans `.brain/sauvegardes/`). Le dépôt git n'a pas de dépôt distant, et un garde-fou bloque tout push : il contient des données confidentielles et ne doit jamais être publié. Les sauvegardes restent sur l'ordinateur, à côté des notes.
 
 ## Structure du repo
 
