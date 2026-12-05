@@ -1,6 +1,6 @@
 ---
 type: projet
-statut: actif   # actif | en pause | terminé
+statut: actif   # actif | en pause | dormant | terminé
 cree: {{date}}
 maj: {{date}}
 organisation: <!-- [[Nom]] seulement si une note Organisation existe dans ce compartiment, sinon le nom en texte -->

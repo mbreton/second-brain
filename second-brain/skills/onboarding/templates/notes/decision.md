@@ -2,8 +2,8 @@
 type: decision
 date: {{date}}
 decideurs: []
-projet: "[[ ]]"
-statut: actée   # actée | remise en cause | annulée
+projet: <!-- [[Nom du projet]] s'il existe dans ce compartiment, sinon vide -->
+statut: actée   # actée | remise en cause | remplacée | annulée
 sources: []
 ---
 

@@ -23,7 +23,7 @@ Ce skill ne gère pas les compartiments eux-mêmes (ajout, fusion de compartimen
 1. Trouve la racine (`.brain/brain.md` dans le dossier courant ou ses parents, puis dans les dossiers voisins, sinon `~/SecondBrain`, sinon demande).
 2. Si `.brain/lock` existe et date de moins de 2 h, une ingestion tourne : tu peux discuter et préparer le plan, mais tu appliqueras seulement une fois le verrou libéré.
 3. Lis `_brain/schema.md`, les modèles de `_brain/templates/`, `Accueil.md` et `_brain/propositions.md` s'il existe.
-4. Fais l'inventaire réel : pour chaque dossier, le nombre de notes et 2 ou 3 exemples de noms. Repère les écarts entre le schéma et la réalité (dossier vide, notes hors schéma). Relève aussi les **liens déjà cassés** (en ignorant `_brain/`, les liens vides `[[ ]]`, et en retirant `|alias` et `#titre` avant de comparer) : ils serviront de référence à l'étape 5.
+4. Fais l'inventaire réel (`Archives/` compris) : pour chaque dossier, le nombre de notes et 2 ou 3 exemples de noms. Repère les écarts entre le schéma et la réalité (dossier vide, notes hors schéma). Relève aussi les **liens déjà cassés** (en ignorant `_brain/`, les liens vides `[[ ]]`, et en retirant `|alias` et `#titre` avant de comparer) : ils serviront de référence à l'étape 5.
 
 ## 1. Comprendre le besoin
 
@@ -39,7 +39,7 @@ Reste sobre : 5 à 8 types de notes par compartiment. Une demande peut aussi êt
 | **Renommer** un dossier ou un type | ligne mise à jour | déplacement des notes ; propriété `type:` mise à jour ; liens qui contiennent un chemin (`[[Ancien/Note]]`, `[[Ancien/README\|…]]`) corrigés |
 | **Fusionner** A dans B | ligne A retirée, ligne B élargie (un dossier peut accueillir plusieurs types : précise-les dans la colonne Type) | notes de A déplacées dans B ; `type:` conservé si B garde les deux types, sinon mis à jour ; notes de même nom fusionnées (procédure de doublons du skill `consolidate`). Les `README.md` ne sont jamais traités comme des doublons : le texte utile de celui de A rejoint celui de B, l'original va dans `_brain/archive/`, le dossier vide est retiré |
 | **Scinder** A en A et C | ligne C ajoutée, critère de répartition écrit dans « Quand créer » | chaque note de A classée selon le critère ; **liste de répartition** montrée avant de déplacer ; en cas de doute, la note reste dans A |
-| **Retirer** un type | ligne retirée | notes déplacées vers le type le plus proche, ou dans `_brain/archive/` du compartiment ; jamais supprimées |
+| **Retirer** un type | ligne retirée | notes déplacées vers le type le plus proche, ou dans `Archives/` du compartiment ; jamais supprimées |
 | **Changer les sections d'un modèle** | modèle mis à jour, et une ligne dans les conventions de `schema.md` qui dit ce que contient la nouvelle section et ce qui la distingue des sections voisines (sinon l'ingestion ne saura pas quoi y mettre). Précise si elle vaut aussi pour les notes sans modèle (réunions récurrentes : sous-liste dans la section de chaque séance) | par défaut, seules les nouvelles notes suivent le nouveau modèle. Sur demande, les notes existantes sont réorganisées sous les nouvelles sections, sans rien retirer ; une section ajoutée reste absente plutôt que vide |
 | **Changer une convention de nommage** | colonne « Nommage » mise à jour | notes renommées et **tous** les liens du compartiment qui pointent vers elles mis à jour |
 

@@ -12,7 +12,7 @@ description: Récupère les nouveautés de Gmail, Google Calendar, Google Drive,
 3. **Isolation des compartiments.** Une information issue d'un élément routé vers le compartiment A n'est écrite que dans A. Aucun lien, aucune mention, aucun résumé croisé entre compartiments. Si une même personne apparaît dans deux compartiments, elle a une note distincte dans chacun.
 4. **Pas de secrets dans les notes.** Ne recopie jamais un mot de passe, un code de vérification, un lien de connexion, un IBAN, un numéro de carte ou de pièce d'identité. Écris « [information sensible omise] » à la place.
 5. **N'écris qu'à l'intérieur de la racine du second brain.**
-6. **Historique local seulement.** Si la racine est un dépôt git, il reste local : n'ajoute jamais de dépôt distant, ne pousse jamais, ne réécris jamais l'historique (pas de `reset --hard`, `rebase`, `push --force`, `commit --amend`).
+6. **Historique local seulement.** Si la racine est un dépôt git, il reste local : n'ajoute jamais de dépôt distant, ne pousse jamais, ne réécris jamais l'historique (pas de `reset --hard`, `rebase`, `push --force`, `commit --amend`), sauf purge demandée explicitement par l'utilisateur (voir « Effacer pour de bon »).
 
 ## Modes
 
@@ -79,13 +79,16 @@ Pour chaque élément ou groupe :
 Pour chaque compartiment, suis **strictement** son `_brain/schema.md` : types de notes, dossiers, nommage, propriétés et modèles de `_brain/templates/`.
 
 Principes :
-- **Mettre à jour plutôt que créer.** Avant de créer une note (personne, organisation, projet, sujet…), cherche-la dans le compartiment par nom, alias et email (jamais dans `_brain/`, qui contient modèles et archives). Si elle existe, ajoute l'information dans la bonne section, datée et avec sa source.
+- **Mettre à jour plutôt que créer.** Avant de créer une note (personne, organisation, projet, sujet…), cherche-la dans le compartiment par nom, alias et email, y compris dans `Archives/` (jamais dans `_brain/`, qui contient modèles et doublons fusionnés). Si elle existe, ajoute l'information dans la bonne section, datée et avec sa source.
+- **Réveiller ce qui était déclassé.** Si une note de suivi `dormant` ou rangée dans `Archives/` reçoit une information nouvelle, repasse-la en `statut: actif`, remets-la dans son dossier d'origine (le nom ne change pas, les liens restent valides) et note-le dans le journal du run.
 - **Une réunion = une note** (titre, date, participants liés, résumé, décisions, actions, lien vers la source), sauf si `schema.md` en dispose autrement (réunions récurrentes ou séries regroupées dans une note). Suis les conventions de `schema.md` pour chaque section, et omets les sections du modèle qui resteraient vides.
 - **Décisions et engagements** : extrais qui a décidé ou promis quoi, et pour quand. Les actions vont dans la note source sous forme de case à cocher, `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`, et sont reprises dans la note du projet concerné.
 - **Liens** : utilise `[[wikilinks]]` vers les personnes, organisations et projets **du même compartiment uniquement**.
 - **Traçabilité** : chaque note créée porte dans ses propriétés `sources:` (liste de `source:id`) ; chaque ajout dans une note existante se termine par `(source : <type>, <date>)`.
 - **Ton factuel et concis.** Résume, ne recopie pas les emails. Les citations courtes sont acceptées pour une décision ou un engagement précis.
-- **Ne supprime jamais** de contenu existant, et ne modifie pas ce que l'utilisateur a écrit lui-même. Si une information contredit une note, ajoute-la avec la date et signale la contradiction (`> [!warning] Contradiction`).
+- **Ne supprime jamais** de contenu existant, et ne modifie pas ce que l'utilisateur a écrit lui-même.
+- **Fait remplacé** : quand une information nouvelle **remplace clairement** une information plus ancienne de la même note (nouvelle date, nouveau responsable, nouveau rôle, choix qui change, échéance repoussée), barre l'ancienne ligne au lieu de la laisser cohabiter : `~~ancien texte~~ (remplacé le AAAA-MM-JJ, voir [[note]])`, puis ajoute la nouvelle avec sa source. Pour une décision remplacée, passe l'ancienne note en `statut: remplacée` avec un lien vers la nouvelle. Ne barre que des lignes écrites par l'ingestion (elles portent une source), jamais un texte de l'utilisateur.
+- **Contradiction** : si les deux informations peuvent être vraies, si elles ont la même date ou si tu doutes de laquelle est la bonne, ne barre rien : ajoute la nouvelle avec sa date et signale la contradiction (`> [!warning] Contradiction`).
 
 **Lire efficacement** :
 - Commence par une liste légère (sujet, expéditeur, date, labels). N'ouvre le fil complet que pour ce qui sera écrit.
@@ -121,5 +124,12 @@ Si la racine est un dépôt git, chaque run d'ingestion, de consolidation, de re
 - **retrouver une ancienne version d'une note** : montre-la (`git show <commit>:<chemin>`), et ne la restaure qu'après accord, par un nouveau commit.
 
 Après l'annulation d'une ingestion, les éléments concernés restent dans `deja_traites` et ne seront pas réimportés, sauf si l'utilisateur le demande : retire-les alors de `state.json`.
+
+### Effacer pour de bon
+
+Le second brain déclasse plutôt qu'il n'efface (voir la politique d'éviction du skill `consolidate`). Un effacement réel se fait **seulement à la demande explicite** de l'utilisateur (information erronée et gênante, droit à l'oubli d'un tiers) :
+1. montre ce qui sera effacé et fais valider ;
+2. retire le contenu des notes concernées et commite « effacement demandé par l'utilisateur » ;
+3. préviens que le contenu reste dans l'historique git. S'il veut aussi l'en retirer, explique que cela réécrit l'historique et ne peut pas être défait, puis fais-le seulement après une seconde confirmation (`git filter-repo` s'il est installé).
 
 Si la racine n'est pas un dépôt git, dis-le et propose de l'activer (`git init` à la racine, avec le `.gitignore` décrit dans le skill `onboarding`), sans jamais la pousser nulle part.

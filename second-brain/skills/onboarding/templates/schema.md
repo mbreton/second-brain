@@ -21,13 +21,16 @@ version: 1
 | Décisions/ | decision | `AAAA-MM-JJ Décision courte` | decision.md | décision qui engage (budget, périmètre, choix technique, date) |
 | Journal/ | journal | `AAAA-MM-JJ` | journal.md | une par jour d'activité |
 | Synthèses/ | synthese | `AAAA-Sxx` | – | chaque semaine (consolidation) |
+| Archives/ | (inchangé) | (inchangé) | – | notes de suivi rangées par la consolidation après 180 jours sans activité ; créé au premier besoin |
 
 ## Propriétés communes
 `type`, `cree`, `maj`, `sources`, `tags`, `aliases`
 
 ## Conventions
 - Liens `[[...]]` vers les personnes, organisations et projets à chaque mention.
-- Actions : `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`.
+- Actions : `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`. Faite : `- [x]`. Obsolète (abandonnée sans être faite) : `- [-] … (obsolète le AAAA-MM-JJ)`.
+- Fait remplacé : `~~ancien texte~~ (remplacé le AAAA-MM-JJ, voir [[note]])`.
+- Notes de suivi (projets et équivalents) : `statut: dormant` après 90 jours sans activité, rangées dans `Archives/` après 180 jours.
 - Tags thématiques : <!-- #produit #pricing … -->
 
 ## Historique

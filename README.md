@@ -63,6 +63,7 @@ Conseils tirés de la pratique :
 - **Avec Claude** : ouvrir une session sur le dossier du second brain et poser ses questions (« prépare mon point avec Thomas », « qu'a-t-on décidé sur la facturation ? », « quelles actions m'attendent cette semaine ? »). Le skill `interroger` répond un compartiment à la fois, en citant les notes.
 - **Enregistrer quelque chose** : « garde ça », « retiens que… » écrit dans le second brain, et Claude dit toujours dans quelle note. Les consignes sur sa façon de travailler (« réponds-moi en bref ») vont dans la mémoire de Claude, qui n'est pas dans Obsidian.
 - **Voir ou annuler un passage** : « qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin ». Le second brain est versionné en local avec git : chaque passage est un commit, annulable sans toucher aux autres.
+- **Ce qui est périmé** : le second brain déclasse au lieu d'effacer. Un fait remplacé est barré, une action restée sans nouvelle 30 jours devient « obsolète », un projet sans activité passe en sommeil à 90 jours puis rejoint `Archives/` à 180 jours. La consolidation propose ces déclassements par lots, et rien n'est appliqué sans validation. `interroger` les ignore, sauf si la question porte sur le passé. Une note marquée `#garder` n'est jamais déclassée.
 - **Faire évoluer la structure** : la consolidation hebdomadaire propose des changements ; on peut aussi les demander directement (« ajoute un dossier Clients ») avec le skill `structure`, qui migre les notes existantes.
 
 ## Sécurité : à lire

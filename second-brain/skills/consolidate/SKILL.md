@@ -1,6 +1,6 @@
 ---
 name: consolidate
-description: Entretien hebdomadaire du second brain. Fusionne les doublons, renforce les liens, met à jour les fiches projets et personnes, écrit la synthèse de la semaine par compartiment et propose des évolutions de la structure de mémoire. À lancer chaque semaine (tâche planifiée) ou quand l'utilisateur dit « fais le ménage dans mon second brain », « synthèse de la semaine ».
+description: Entretien hebdomadaire du second brain. Fusionne les doublons, renforce les liens, met à jour les fiches projets et personnes, écrit la synthèse de la semaine par compartiment et propose des évolutions de la structure de mémoire et le déclassement de ce qui est périmé (actions obsolètes, projets dormants). À lancer chaque semaine (tâche planifiée) ou quand l'utilisateur dit « fais le ménage dans mon second brain », « synthèse de la semaine ».
 ---
 
 # Consolidation du second brain
@@ -19,13 +19,15 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
 2. **Liens manquants** : quand une note mentionne en texte brut une personne, une organisation ou un projet qui a sa propre note, transforme la mention en `[[lien]]`.
 3. **Fiches vivantes** : pour chaque projet et chaque personne-clé modifiés cette semaine, mets à jour la section « État actuel » en 3 à 5 lignes (où on en est, prochaines étapes, points ouverts), à partir des notes datées.
 4. **Actions** : liste les actions ouvertes (`- [ ]`) dont l'échéance est passée ou qui ont plus de 14 jours.
-5. **Synthèse hebdo** : écris `Synthèses/AAAA-Sxx.md` avec :
+5. **Déclassement** : applique la politique d'éviction (plus bas) : prépare la liste des déclassements à valider, avant la synthèse qui les compte.
+6. **Synthèse hebdo** : écris `Synthèses/AAAA-Sxx.md` avec :
    - les faits marquants ;
    - les décisions prises ;
    - les engagements de l'utilisateur et ceux des autres envers lui ;
    - les actions en retard ;
+   - les déclassements en attente de validation (nombre par catégorie, avec un renvoi vers `_brain/propositions.md`) ;
    - les sujets qui montent (souvent mentionnés, sans note dédiée).
-6. **Évolution de la structure** : si un motif revient (par exemple « 12 notes parlent du sujet X sans note hub », « les réunions de type Y ont toujours les mêmes sections », « un dossier n'est jamais utilisé »), ajoute une proposition à `_brain/propositions.md` (date, constat, changement proposé, impact). **N'applique pas toi-même** de changement à `schema.md`.
+7. **Évolution de la structure** : si un motif revient (par exemple « 12 notes parlent du sujet X sans note hub », « les réunions de type Y ont toujours les mêmes sections », « un dossier n'est jamais utilisé »), ajoute une proposition à `_brain/propositions.md` (date, constat, changement proposé, impact). **N'applique pas toi-même** de changement à `schema.md`.
 
 ## Si l'utilisateur est présent
 
@@ -33,8 +35,31 @@ Après le traitement, présente les propositions de structure en attente, une pa
 - applique-la en suivant entièrement le skill `structure` (plan chiffré, sauvegarde, migration des notes, vérification des liens) plutôt que de modifier `schema.md` toi-même ;
 - marque la proposition comme appliquée dans `propositions.md`.
 
+Présente ensuite les **déclassements en attente** (section « Déclassements en attente » de `_brain/propositions.md`), par lots de 10 maximum, groupés par catégorie : l'utilisateur valide tout le lot, en retire des éléments, ou le refuse. Applique seulement ce qui est validé, puis retire les éléments traités de la liste. Un élément refusé n'est plus proposé avant 90 jours (note la date du refus).
+
 Présente aussi le contenu de `_Triage/` s'il n'est pas vide, et propose de le ranger (mode triage du skill `ingest`).
+
+## Politique d'éviction
+
+Le second brain **déclasse, il n'efface pas** : rien ne disparaît (l'historique git garde tout), mais ce qui est périmé ne doit plus se présenter comme actuel. Un effacement réel ne se fait qu'à la demande explicite de l'utilisateur (« Effacer pour de bon », skill `ingest`).
+
+| Ce qui vieillit | Seuil | Déclassement | Validation |
+|---|---|---|---|
+| Fait remplacé par un plus récent | immédiat | ligne barrée, `(remplacé le …, voir [[…]])` | aucune : fait par `ingest` à l'écriture. Ici, rattrape les cas manqués seulement s'ils sont évidents, sinon propose-les |
+| Action ouverte sans nouvelle | 30 jours sans mention plus récente de l'action ou de son sujet, et échéance (s'il y en a une) dépassée de 30 jours | `- [-] … (obsolète le AAAA-MM-JJ)`, sur toutes ses copies (réunion, projet, fiche) | oui, par lot |
+| Note de suivi sans activité | 90 jours | `statut: dormant` | oui, par lot |
+| Note de suivi dormante | 180 jours sans activité | déplacée dans `Archives/` du compartiment, même nom | oui, par lot |
+| Journal, réunions, synthèses, décisions, personnes | jamais | — | — |
+
+Précisions :
+- **Note de suivi** : un projet, une initiative, une mission ou un investissement, c'est-à-dire un type de note avec un `statut:` qui décrit une activité (voir `schema.md`). Les statuts `terminé`, `décliné` ou `annulé` ne passent pas en dormant, mais rejoignent `Archives/` après 180 jours.
+- **Dernière activité** : la date la plus récente entre la propriété `maj:`, le dernier ajout daté de la note et les notes datées (réunions, journal) qui la citent.
+- **Action déjà faite** : si une note plus récente montre qu'elle est faite, propose `- [x]` plutôt que « obsolète ».
+- Ne déclasse jamais une note ou une action que l'utilisateur a marquée `#garder`.
+- `Archives/` est un dossier normal du compartiment (visible dans Obsidian), distinct de `_brain/archive/`, qui ne contient que des doublons fusionnés et des fichiers techniques. Crée-le au premier besoin, avec un `README.md` d'une ligne, et ajoute-le dans le tableau de `schema.md` s'il n'y est pas.
+
+**Sans l'utilisateur** (tâche planifiée) : n'applique aucun déclassement soumis à validation. Écris-les dans `_brain/propositions.md`, section « Déclassements en attente » (date, catégorie, note, raison en une ligne), sans doublon avec ceux déjà listés.
 
 ## Clore
 
-Écris `.brain/runs/AAAA-MM-JJ-HHMM-consolidation.md` (fusions, liens ajoutés, propositions), et commite-le si la racine est un dépôt git. Réponds par un résumé court qui ne contient aucun contenu confidentiel.
+Écris `.brain/runs/AAAA-MM-JJ-HHMM-consolidation.md` (fusions, liens ajoutés, propositions, déclassements proposés et appliqués), et commite-le si la racine est un dépôt git. Réponds par un résumé court qui ne contient aucun contenu confidentiel.

@@ -37,13 +37,20 @@ Commence par les notes les plus structurées, puis élargis :
 - **fiches** : Personnes, Organisations, Projets ou Initiatives, Décisions (noms de fichiers et alias) ;
 - **liens** : suis les `[[liens]]` et les rétroliens (cherche `[[Nom]]` dans le compartiment), jamais vers un autre compartiment ;
 - **dates** : Journal et Réunions pour une période (`AAAA-MM-JJ` dans le nom ou la propriété `date:`) ; Synthèses pour une vue hebdomadaire ;
-- **actions** : lignes `- [ ]` (ouvertes) et `- [x]` (faites). Pour les lire :
+- **actions** : lignes `- [ ]` (ouvertes), `- [x]` (faites) et `- [-]` (obsolètes, abandonnées sans être faites). Pour les lire :
   - **responsable** : `@Personne`, ou une ligne qui commence par « Prénom : » ou « Organisation : ». Seules les lignes `@Moi`, ou sans aucun responsable, sont à l'utilisateur ;
   - **échéance** : la date après « échéance », ou une date seule entre parenthèses en fin de ligne, sauf si elle suit « demandé le » (c'est alors une date de demande). « Semaine du X » va du X au X+6 ;
   - **doublons** : la même action est souvent recopiée dans la réunion, le projet et la fiche personne. Fusionne-les en une ligne avec plusieurs liens ;
 - **texte libre** : recherche par mots-clés (et leurs variantes) sur tout le compartiment, en dernier recours.
 
-Ne cherche jamais dans `_brain/` (modèles et archives). Lis les notes trouvées avant de répondre ; un nom de fichier ne suffit pas.
+Ne cherche jamais dans `_brain/` (modèles et doublons fusionnés). Lis les notes trouvées avant de répondre ; un nom de fichier ne suffit pas.
+
+**Ce qui est déclassé** (politique d'éviction du skill `consolidate`) n'est pas l'état actuel. Par défaut, ne t'en sers pas pour répondre :
+- texte barré `~~…~~ (remplacé le …)` : seule la version qui le remplace compte ;
+- actions `- [-]` obsolètes ;
+- notes de suivi en `statut: dormant` ou rangées dans `Archives/`, décisions en `statut: remplacée` ou `annulée`.
+
+Utilise-les quand la question porte sur le passé (« qu'avait-on décidé avant ? », « que s'est-il passé sur X l'an dernier ? »), ou quand rien d'actuel ne répond. Dis-le alors : « Ce projet est en sommeil depuis le 12/03 », « décision remplacée le 4/12 par [[…]] ». Si l'utilisateur relance un sujet dormant, propose de le réactiver.
 
 ## 4. Répondre
 
