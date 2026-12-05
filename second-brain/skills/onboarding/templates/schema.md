@@ -29,3 +29,6 @@ version: 1
 - Liens `[[...]]` vers les personnes, organisations et projets à chaque mention.
 - Actions : `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`.
 - Tags thématiques : <!-- #produit #pricing … -->
+
+## Historique
+<!-- Une ligne par changement de structure : date – changement – raison. -->

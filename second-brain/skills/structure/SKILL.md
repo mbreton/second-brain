@@ -20,19 +20,16 @@ Ce skill ne gère pas les compartiments eux-mêmes (ajout, fusion de compartimen
 
 ## 0. Charger et sécuriser
 
-1. Trouve la racine (`.brain/brain.md` dans le dossier courant ou ses parents, sinon `~/SecondBrain`, sinon demande).
-2. **Verrou** : si `.brain/lock` existe et date de moins de 2 h, une ingestion tourne : demande de réessayer dans quelques minutes. Sinon, crée le verrou pour la durée de la modification et supprime-le à la fin, même en cas d'erreur.
+1. Trouve la racine (`.brain/brain.md` dans le dossier courant ou ses parents, puis dans les dossiers voisins, sinon `~/SecondBrain`, sinon demande).
+2. Si `.brain/lock` existe et date de moins de 2 h, une ingestion tourne : tu peux discuter et préparer le plan, mais tu appliqueras seulement une fois le verrou libéré.
 3. Lis `_brain/schema.md`, les modèles de `_brain/templates/`, `Accueil.md` et `_brain/propositions.md` s'il existe.
-4. Fais l'inventaire réel : pour chaque dossier, le nombre de notes et 2 ou 3 exemples de noms. Repère les écarts entre le schéma et la réalité (dossier vide, notes hors schéma).
-5. **Sauvegarde** avant toute modification :
-   - si la racine est un dépôt git, fais un commit « avant restructuration » ;
-   - sinon, copie le dossier du compartiment dans `.brain/sauvegardes/<Compartiment>-AAAA-MM-JJ-HHMM/`, et propose une fois à l'utilisateur de versionner son second brain avec git pour pouvoir annuler plus facilement.
+4. Fais l'inventaire réel : pour chaque dossier, le nombre de notes et 2 ou 3 exemples de noms. Repère les écarts entre le schéma et la réalité (dossier vide, notes hors schéma). Relève aussi les **liens déjà cassés** (en ignorant `_brain/`, les liens vides `[[ ]]`, et en retirant `|alias` et `#titre` avant de comparer) : ils serviront de référence à l'étape 5.
 
 ## 1. Comprendre le besoin
 
 Si l'utilisateur décrit une gêne plutôt qu'un changement (« je ne retrouve rien », « trop de dossiers »), montre la structure actuelle en arborescence courte, avec le nombre de notes par dossier, puis demande ce qu'il cherche le plus souvent. Propose une ou deux options, pas plus, avec leur effet concret.
 
-Reste sobre : 5 à 8 types de notes par compartiment. Un dossier qui contient moins de 3 notes après plusieurs semaines est rarement utile.
+Reste sobre : 5 à 8 types de notes par compartiment. Une demande peut aussi être mieux servie sans rien restructurer (par exemple, chaque projet liste déjà ses réunions) : dis-le. Un dossier qui contient moins de 3 notes après plusieurs semaines est rarement utile.
 
 ## 2. Types de changements
 
@@ -40,11 +37,13 @@ Reste sobre : 5 à 8 types de notes par compartiment. Un dossier qui contient mo
 |---|---|---|
 | **Ajouter** un dossier ou un type de note | nouvelle ligne du tableau (dossier, type, nommage, modèle, quand créer) ; nouveau modèle si utile ; `README.md` d'une ligne ; lien dans `Accueil.md` | propose de reclasser les notes existantes qui relèvent du nouveau type (liste-les) |
 | **Renommer** un dossier ou un type | ligne mise à jour | déplacement des notes ; propriété `type:` mise à jour ; liens qui contiennent un chemin (`[[Ancien/Note]]`, `[[Ancien/README\|…]]`) corrigés |
-| **Fusionner** A dans B | ligne A retirée, ligne B élargie | notes de A déplacées dans B ; notes de même nom fusionnées (procédure de doublons du skill `consolidate`) |
+| **Fusionner** A dans B | ligne A retirée, ligne B élargie (un dossier peut accueillir plusieurs types : précise-les dans la colonne Type) | notes de A déplacées dans B ; `type:` conservé si B garde les deux types, sinon mis à jour ; notes de même nom fusionnées (procédure de doublons du skill `consolidate`). Les `README.md` ne sont jamais traités comme des doublons : le texte utile de celui de A rejoint celui de B, l'original va dans `_brain/archive/`, le dossier vide est retiré |
 | **Scinder** A en A et C | ligne C ajoutée, critère de répartition écrit dans « Quand créer » | chaque note de A classée selon le critère ; **liste de répartition** montrée avant de déplacer ; en cas de doute, la note reste dans A |
-| **Retirer** un type | ligne retirée | notes déplacées vers le type le plus proche, ou dans `_Archive/` du compartiment ; jamais supprimées |
-| **Changer les sections d'un modèle** | modèle mis à jour | par défaut, seules les nouvelles notes suivent le nouveau modèle. Sur demande, les notes existantes sont réorganisées sous les nouvelles sections, sans rien retirer ; une section ajoutée reste absente plutôt que vide |
+| **Retirer** un type | ligne retirée | notes déplacées vers le type le plus proche, ou dans `_brain/archive/` du compartiment ; jamais supprimées |
+| **Changer les sections d'un modèle** | modèle mis à jour, et une ligne dans les conventions de `schema.md` qui dit ce que contient la nouvelle section et ce qui la distingue des sections voisines (sinon l'ingestion ne saura pas quoi y mettre). Précise si elle vaut aussi pour les notes sans modèle (réunions récurrentes : sous-liste dans la section de chaque séance) | par défaut, seules les nouvelles notes suivent le nouveau modèle. Sur demande, les notes existantes sont réorganisées sous les nouvelles sections, sans rien retirer ; une section ajoutée reste absente plutôt que vide |
 | **Changer une convention de nommage** | colonne « Nommage » mise à jour | notes renommées et **tous** les liens du compartiment qui pointent vers elles mis à jour |
+
+**Cohérence avec l'ingestion** : si le changement contredit une règle d'`ingest` (par exemple « une réunion = une note ») ou un nom de dossier cité dans `brain.md` (politique Granola), écris la nouvelle règle dans `schema.md`, mets `brain.md` à jour et signale-le dans le plan : `ingest` suit `schema.md` en priorité, mais sans règle écrite les prochaines ingestions déferaient le changement.
 
 Les liens Obsidian du type `[[Nom de la note]]` continuent de fonctionner après un déplacement si le nom ne change pas. Ce sont les renommages et les liens avec chemin qui demandent des corrections.
 
@@ -56,7 +55,15 @@ Pour une scission ou un reclassement, montre la liste note par note (ou par grou
 
 ## 4. Appliquer
 
-1. Mets à jour `schema.md` : structure, et `version:` augmentée de 1. Ajoute en bas une ligne d'historique : date, changement, raison.
+Une fois le plan validé seulement :
+1. **Verrou** : si `.brain/lock` existe et date de moins de 2 h, attends ou propose de réessayer plus tard (sauf si c'est la consolidation en cours dans cette même session qui l'a posé : continue alors sous son verrou). Sinon, crée-le avec l'heure courante ; pour une opération longue, réécris l'heure entre chaque étape. Supprime-le à la fin, même en cas d'erreur.
+2. Refais l'inventaire : s'il a changé depuis le plan (une ingestion est passée), montre l'écart avant de continuer.
+3. **Sauvegarde** :
+   - si la racine est un dépôt git, fais un commit « avant restructuration » ;
+   - sinon, copie le dossier du compartiment dans `.brain/sauvegardes/<Compartiment>-AAAA-MM-JJ-HHMM/` (Obsidian ignore `.brain/`). Garde les 5 dernières sauvegardes par compartiment. Propose une fois de versionner le second brain avec git, pour annuler plus facilement.
+
+Puis :
+1. Mets à jour `schema.md` (pas `brain.md`) : structure, et `version:` augmentée de 1. Crée si besoin une section `## Historique` en bas, et ajoute-y une ligne : date, changement, raison.
 2. Mets à jour les modèles de `_brain/templates/`, les `README.md` des dossiers et `Accueil.md`.
 3. Déplace et renomme les notes ; mets à jour `type:` et `maj:` dans leurs propriétés, sans toucher à `sources:`.
 4. Corrige les liens dans tout le compartiment (et seulement dans celui-ci).
@@ -65,7 +72,7 @@ Pour une scission ou un reclassement, montre la liste note par note (ou par grou
 ## 5. Vérifier et clore
 
 - **Rien de perdu** : le nombre total de notes du compartiment est inchangé (hors notes fusionnées, que tu comptes à part) ; aucun fichier n'a disparu sans avoir été déplacé.
-- **Aucun lien cassé** : chaque `[[lien]]` du compartiment pointe vers une note existante. Corrige ceux que tu as cassés ; signale les autres sans les corriger.
+- **Aucun lien cassé** : compare les liens cassés avec le relevé de l'étape 0. Corrige ceux que tu as cassés ; signale les autres, déjà présents, sans les corriger.
 - **Isolation** : aucun fichier n'est sorti du compartiment.
 - Si la racine est un dépôt git, fais un commit « restructuration : <résumé> ».
 - Écris le détail dans `.brain/runs/AAAA-MM-JJ-HHMM-structure.md` : changements, notes déplacées, liens corrigés, emplacement de la sauvegarde.
