@@ -38,6 +38,11 @@ Un élément va dans ce compartiment s'il correspond à **au moins une** règle 
 - Dossiers Granola : <!-- facultatif -->
 - Sinon, routées selon les participants (règles Email) ou le titre.
 
+## CRM (HubSpot)
+- Portail : <!-- 12345678 → ce compartiment (un portail appartient en général à un seul employeur) -->
+- Pipelines : <!-- facultatif, si un portail sert plusieurs compartiments -->
+- Sinon, routé selon le domaine de l'entreprise associée (règles Email).
+
 ## Personnes clés
 - <!-- Jane Doe – jane@acme.com – sponsor -->
 

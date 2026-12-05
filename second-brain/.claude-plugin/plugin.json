@@ -1,6 +1,6 @@
 {
   "name": "second-brain",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Transforme emails, réunions, documents et messages en une mémoire Obsidian structurée, compartimentée par contexte (client, employeur, perso…).",
   "keywords": [
     "obsidian",
@@ -12,7 +12,8 @@
     "slack",
     "google-chat",
     "granola",
-    "fathom"
+    "fathom",
+    "hubspot"
   ],
   "repository": "https://github.com/mbreton/second-brain",
   "author": {

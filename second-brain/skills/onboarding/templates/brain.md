@@ -35,6 +35,7 @@ Le dossier `_Triage/` reçoit tout ce qui n'a pas pu être classé avec certitud
 | Google Chat | non | <!-- compte Workspace -->, espaces : <!-- liste ou « tous » --> (serveur local `google-chat`, voir docs/google-chat.md) | messages purement sociaux |
 | Granola | oui | compte <!-- adresse -->, espace <!-- nom -->. Politique : **mes réunions** → note complète ; **réunions d'équipe sans moi** → <!-- en bref (décisions et actions) / ignorées / en détail --> | doublons d'enregistrement |
 | Fathom | oui | toutes les réunions (même politique que Granola pour un compte d'équipe) | |
+| HubSpot | non | portail <!-- numéro, sert aux liens -->, propriétaire <!-- identifiant de l'utilisateur, trouvé par search_owners -->. Périmètre : <!-- mes affaires et ce qui leur est associé / tout le portail --> | engagements automatiques (ouvertures de mail, séquences, visites) |
 
 <!-- Pour un 2e compte Granola : ligne « Granola (2e compte) », serveur `granola-perso`, source `granola_2` dans state.json (voir docs/granola-plusieurs-comptes.md). -->
 

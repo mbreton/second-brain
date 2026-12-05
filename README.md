@@ -10,7 +10,7 @@ Tout le travail d'analyse est fait par **le client Claude de l'utilisateur** (Cl
 Connecteurs Claude (lecture)          Plugin second-brain                    Disque local
 Gmail · Calendar · Drive      ──►  /second-brain:ingest   (toutes les X h) ──►  ~/SecondBrain/
 Slack · Google Chat                   1. récupère depuis le dernier curseur       ├─ .brain/        (config + état)
-Granola · Fathom                      2. filtre le bruit                          ├─ _Triage/       (éléments non classés)
+Granola · Fathom · HubSpot            2. filtre le bruit                          ├─ _Triage/       (éléments non classés)
                                       3. route vers un compartiment               ├─ Client-Acme/   (vault Obsidian)
                                       4. extrait personnes, projets, décisions…   ├─ Client-Globex/ (vault Obsidian)
                                       5. écrit/met à jour les notes               └─ Perso/         (vault Obsidian)
@@ -31,7 +31,7 @@ Les règles restent aussi éditables à la main : chaque compartiment a un `_bra
 
 ## Installation (utilisateur final)
 
-1. Dans Claude Desktop, activer les connecteurs voulus (Paramètres → Connecteurs) : Gmail, Google Calendar, Google Drive, Slack, Granola, Fathom…
+1. Dans Claude Desktop, activer les connecteurs voulus (Paramètres → Connecteurs) : Gmail, Google Calendar, Google Drive, Slack, Granola, Fathom, HubSpot…
    Options avancées : Google Chat ([guide](second-brain/docs/google-chat.md)) et un deuxième compte Granola ([guide](second-brain/docs/granola-plusieurs-comptes.md)).
 2. Installer le plugin depuis ce marketplace (Claude Code) :
    ```bash
@@ -104,6 +104,7 @@ second-brain/
 - Comptes d'équipe (Granola, Fathom) : ils exposent les réunions de toute l'équipe. L'onboarding demande une politique (par défaut : mes réunions en détail, le reste en bref).
 - Agendas : l'API renvoie le nom d'origine, pas celui que l'utilisateur voit ; un agenda en accès « plages occupées » est inutile. Les règles se font par ID.
 - Fathom : non testé en conditions réelles.
+- HubSpot (connecteur officiel) : non testé en conditions réelles. Lecture seule : affaires, notes, appels, réunions et tâches, plus les contacts et entreprises associés. Par défaut, seulement les affaires de l'utilisateur ; les mails et réunions enregistrés dans HubSpot sont fusionnés avec ceux de Gmail et de l'agenda.
 - Quota : le premier import est borné (30 jours par défaut, réglable dans `brain.md`).
 
 ## Licence

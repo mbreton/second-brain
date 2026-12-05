@@ -85,14 +85,15 @@ Deux outils rendent le second brain plus confortable, mais aucun n'est indispens
 
 ### 1.1 Repérer les sources
 
-Regarde quels connecteurs sont disponibles dans ta session (Gmail, Google Calendar, Google Drive, Slack, Google Chat, Granola, Fathom) et fais pour chacun un appel de lecture minimal pour vérifier qu'il répond. Le réglage détaillé des sources vient à l'étape 3. Si aucun connecteur ne répond, explique comment activer Gmail et Google Agenda dans les paramètres de Claude (Connecteurs), puis passe directement aux questions de 1.3 sans hypothèse.
+Regarde quels connecteurs sont disponibles dans ta session (Gmail, Google Calendar, Google Drive, Slack, Google Chat, Granola, Fathom, HubSpot) et fais pour chacun un appel de lecture minimal pour vérifier qu'il répond. Le réglage détaillé des sources vient à l'étape 3. Si aucun connecteur ne répond, explique comment activer Gmail et Google Agenda dans les paramètres de Claude (Connecteurs), puis passe directement aux questions de 1.3 sans hypothèse.
 
 ### 1.2 Premier aperçu (lecture seule, rien n'est écrit)
 
 Annonce-le en une phrase : « Je regarde rapidement tes 30 derniers jours (sujets de mails, rendez-vous, réunions), sans rien enregistrer, pour te proposer une organisation adaptée. ». Puis parcours, sur 30 jours, **les métadonnées seulement** :
 - mails : expéditeurs, domaines, sujets (hors promotions, réseaux sociaux, notifications automatiques ; mais note quels outils envoient des notifications : CRM, outil de recrutement, logiciel métier) ;
 - agenda : titres, récurrence, nombre de participants, domaines des participants ;
-- réunions Granola ou Fathom, canaux Slack, espaces Chat, fichiers Drive récents : titres et noms.
+- réunions Granola ou Fathom, canaux Slack, espaces Chat, fichiers Drive récents : titres et noms ;
+- HubSpot : pipelines et leurs étapes, nombre d'affaires ouvertes dont l'utilisateur est propriétaire, entreprises les plus actives (noms seulement). Un CRM bien rempli est un signal fort du métier commercial ou de dirigeant.
 
 Dégage-en un **portrait** :
 - les **contextes** : entreprises, clients, associations, vie perso (souvent un domaine email ou un label par contexte) ;
@@ -175,6 +176,8 @@ Pour chaque label ou agenda qui ne correspond à aucun compartiment, demande s'i
 Pour **Slack**, note dans `brain.md` le domaine de l'espace et son identifiant (`T…`), qui permet des liens ouvrant directement le message dans l'application Slack (un lien web passe par le navigateur, qui n'y est souvent pas connecté, et s'arrête sur l'accueil). Le connecteur ne donne pas cet identifiant. Sur Mac, lis-le dans les réglages de l'application Slack, en lecture seule : dans `~/Library/Application Support/Slack/storage/root-state.json`, la clé `workspaces` associe chaque identifiant à son `domain` ; ne lis rien d'autre de ce fichier. Sinon, demande à l'utilisateur d'ouvrir Slack dans son navigateur : l'adresse `app.slack.com/client/T…/…` le contient. À défaut, laisse-le vide : les liens resteront au format web.
 
 Pour Granola et Fathom, vérifie **à qui appartiennent les réunions visibles** : un compte d'entreprise donne souvent accès à toutes les réunions de l'équipe. Compte celles où l'utilisateur est participant, puis demande s'il veut seulement les siennes, les siennes plus les décisions de l'équipe en bref, ou tout l'espace en détail. Écris le choix dans `brain.md`. Si le compte Granola correspond à un seul employeur, ajoute dans le `routing.md` de ce compartiment une règle « espace Granola X → ce compartiment ». Appelle `get_account_info` pour noter dans `brain.md` l'adresse du compte connecté. Si l'utilisateur a un **deuxième compte** Granola (perso et pro, par exemple), suis `docs/granola-plusieurs-comptes.md` : un serveur par compte, une source par compte dans `state.json`.
+
+Pour **HubSpot**, appelle `search_owners` avec l'adresse de l'utilisateur et note dans `brain.md` son identifiant de propriétaire et le numéro du portail (il sert aux liens). Montre ce qu'il voit : « 12 affaires ouvertes à ton nom, 340 dans tout le portail ». Propose par défaut **ses affaires et ce qui leur est associé** ; « tout le portail » seulement pour un dirigeant qui veut suivre l'activité commerciale. Le portail appartient presque toujours à un seul employeur : ajoute la règle « portail HubSpot X → ce compartiment » dans son `routing.md`. Si le métier le justifie, propose un dossier Opportunités (ou Affaires) dans ce compartiment (voir le preset commercial).
 
 **Google Chat** n'a pas de connecteur prêt à l'emploi : il faut un serveur local et un compte Google Workspace. Ne le propose que si l'utilisateur en a vraiment besoin, et présente-le comme une option avancée (20 à 30 minutes, avec une console Google Cloud). Suis alors `docs/google-chat.md` étape par étape. Ne demande jamais de coller le contenu d'un fichier d'identifiants dans la conversation.
 

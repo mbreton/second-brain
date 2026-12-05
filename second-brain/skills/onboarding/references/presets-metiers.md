@@ -49,9 +49,9 @@ Pour chaque métier : les **signaux** qui le trahissent dans les mails, l'agenda
 - Structure : Projets → **Sujets produit** (problème, options, statut). Ajouts : **Retours utilisateurs** (qui, quoi, quel sujet), **Rituels** (revue produit, sprint).
 
 ### Commercial / account manager
-- Signaux : CRM en notifications (Salesforce, HubSpot), « devis », « offre », « relance », « closing », beaucoup de premiers rendez-vous externes.
+- Signaux : CRM connecté ou en notifications (HubSpot, Salesforce), « devis », « offre », « relance », « closing », beaucoup de premiers rendez-vous externes.
 - Besoins : historique de chaque compte ; suivre les opportunités ; ne pas rater une relance ; préparer mes rendez-vous.
-- Structure : compartiment par portefeuille ou par employeur. Organisations → **Comptes** (taille, enjeux, historique d'achat). Projets → **Opportunités** (étape, montant, prochaine action, date de closing). Personnes : rôle dans la décision (décideur, prescripteur, utilisateur).
+- Structure : compartiment par portefeuille ou par employeur. Organisations → **Comptes** (taille, enjeux, historique d'achat). Projets → **Opportunités** (étape, montant, prochaine action, date de closing). Personnes : rôle dans la décision (décideur, prescripteur, utilisateur). Avec le connecteur HubSpot, les affaires alimentent directement les Opportunités (étape, montant, date de clôture) et les tâches deviennent des actions.
 
 ### Avocat / juriste
 - Signaux : « dossier », « audience », « conclusions », « assignation », greffes et juridictions, confrères.

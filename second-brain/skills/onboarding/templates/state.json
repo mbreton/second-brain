@@ -7,7 +7,8 @@
     "slack":    { "curseur": null, "deja_traites": [] },
     "gchat":    { "curseur": null, "deja_traites": [] },
     "granola":  { "curseur": null, "deja_traites": [] },
-    "fathom":   { "curseur": null, "deja_traites": [] }
+    "fathom":   { "curseur": null, "deja_traites": [] },
+    "hubspot":  { "curseur": null, "deja_traites": [] }
   },
   "dernier_run": null
 }
