@@ -18,9 +18,49 @@ Les fichiers de référence de ce skill se trouvent à côté de ce SKILL.md :
 
 ## 0. Situation de départ
 
-1. Cherche un second brain existant : `~/SecondBrain/.brain/brain.md` (ou le chemin que l'utilisateur te donne).
+1. Cherche un onboarding interrompu : `.brain/onboarding-en-cours.md` dans `~/SecondBrain` (ou le chemin que l'utilisateur te donne). S'il existe, **reprends** (voir « Reprise après une interruption ») au lieu de recommencer.
+2. Cherche un second brain existant : `~/SecondBrain/.brain/brain.md` (ou le chemin que l'utilisateur te donne).
    - S'il existe, l'onboarding est déjà fait. Pour ajouter, modifier, renommer, fusionner ou archiver un compartiment, ou pour changer ses règles, suis le skill `compartiments`. Pour reconfigurer les sources, va directement à l'étape 3. Pour installer Obsidian ou activer l'historique complet (« active l'historique complet », passage des sauvegardes à git), refais seulement l'étape 0 bis, puis suis « Historique et annulation » du skill `ingest`. Ne refais pas tout l'onboarding.
-   - Sinon, demande où créer le second brain. Par défaut, `~/SecondBrain`. Si l'utilisateur utilise iCloud Drive ou Obsidian Sync pour ses vaults, propose un dossier synchronisé.
+   - Sinon, c'est un premier onboarding : commence par **annoncer le déroulé** (ci-dessous), puis demande où créer le second brain. Par défaut, `~/SecondBrain`. Si l'utilisateur utilise iCloud Drive ou Obsidian Sync pour ses vaults, propose un dossier synchronisé. Crée aussitôt `<racine>/.brain/onboarding-en-cours.md` (voir « Reprise après une interruption »).
+
+### Annoncer le déroulé
+
+Avant la première question, envoie ce message d'accueil (adapte-le à la langue de l'utilisateur, garde-le court) :
+
+> Je vais t'aider à mettre en place ton second brain. Compte 20 à 30 minutes. Voici comment ça va se passer :
+> 1. Je vérifie ton ordinateur (Obsidian, historique).
+> 2. Je regarde tes 30 derniers jours, sans rien enregistrer, et je te dis ce que j'en comprends.
+> 3. Tu coches ce que tu veux retrouver facilement.
+> 4. Je te propose tes espaces et leur organisation, avec tes propres exemples.
+> 5. Je crée tout et je fais un essai sans rien écrire, pour que tu vérifies le classement.
+> 6. On règle les mises à jour automatiques, et je te montre comment t'en servir.
+>
+> Tu n'as rien à préparer, et tout pourra être changé ensuite.
+
+Puis, au début de chaque étape, donne un repère d'une ligne : « **Étape 3 sur 6** : ce que tu veux retrouver. ». Correspondance avec les sections de ce skill :
+
+| Étape annoncée | Sections |
+|---|---|
+| 1. Ton ordinateur | 0 bis |
+| 2. Ce que je comprends de ton activité | 1.1 à 1.3 |
+| 3. Ce que tu veux retrouver | 1.4 |
+| 4. Tes espaces et leur organisation | 2, 3 et 4 |
+| 5. Création et essai | 5 et 6 |
+| 6. Mises à jour automatiques et prise en main | 7 |
+
+Si une étape s'allonge (plusieurs compartiments à régler, connecteur à activer), dis où il en est dans l'étape (« deuxième compartiment sur trois »). Pour un ajout de compartiment depuis le skill `compartiments`, n'envoie pas ce message : annonce seulement les étapes concernées.
+
+### Reprise après une interruption
+
+L'onboarding peut s'arrêter en route : fenêtre fermée, quota atteint, connecteur à activer dans les paramètres. Pour ne pas tout reprendre, tiens à jour `<racine>/.brain/onboarding-en-cours.md` (Obsidian ignore `.brain/`) à la fin de chaque étape annoncée :
+- l'étape terminée et la date ;
+- les réponses validées : résultats de l'ordinateur, métier et contextes confirmés, besoins cochés, compartiments et leurs signaux, réglages des sources, organisation validée.
+
+N'y mets jamais le portrait de l'aperçu ni le contenu des données : seulement ce que l'utilisateur a validé.
+
+Pour reprendre, lis ce fichier, résume en 2 ou 3 lignes ce qui est déjà fait (« On s'était arrêtés après l'étape 3 : tu as confirmé ton métier et coché 4 besoins. »), et propose de continuer à l'étape suivante. Refais seulement ce qui ne se garde pas : l'aperçu (1.2) si l'étape 4 reste à faire, car l'organisation s'illustre avec les données. Si l'utilisateur préfère recommencer, renomme le fichier en `onboarding-abandonne-AAAA-MM-JJ.md` et repars du début.
+
+Supprime `onboarding-en-cours.md` à la toute fin de l'étape 7, une fois les explications données.
 
 ## 0 bis. Vérifier l'ordinateur
 
@@ -214,4 +254,7 @@ Termine en expliquant :
 - que les tâches planifiées ne tournent que si l'ordinateur est allumé et Claude ouvert, et que le run suivant rattrape ce qui a été manqué ;
 - qu'il peut poser ses questions directement (« prépare mon point avec X », « qu'a-t-on décidé sur Y ? », « quelles actions m'attendent ? ») : `/second-brain:interroger` répond à partir des notes, compartiment par compartiment ;
 - que la structure n'est pas figée : « ajoute un dossier Clients », « fusionne ces deux dossiers », « les réunions devraient avoir une section Risques » (`/second-brain:structure`) ;
-- qu'il peut à tout moment dire « montre-moi mes compartiments », « ajoute une règle », « ajoute un compartiment », « range le triage » ou « ce mail aurait dû aller dans X » pour corriger (`/second-brain:compartiments`).
+- qu'il peut à tout moment dire « montre-moi mes compartiments », « ajoute une règle », « ajoute un compartiment », « range le triage » ou « ce mail aurait dû aller dans X » pour corriger (`/second-brain:compartiments`) ;
+- que dans environ deux semaines, la revue hebdomadaire fera un premier bilan et lui proposera des ajustements.
+
+Supprime enfin `.brain/onboarding-en-cours.md` : l'onboarding est terminé.
