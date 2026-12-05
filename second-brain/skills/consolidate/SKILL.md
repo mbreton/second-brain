@@ -27,7 +27,7 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
 
 Après le traitement, présente les propositions de structure en attente, une par une, en langage simple. Si l'utilisateur accepte :
 - mets à jour `_brain/schema.md` et, si nécessaire, les modèles de `_brain/templates/` ;
-- réorganise les notes concernées (déplacements et liens), sans perdre de contenu ;
+- réorganise les notes concernées (déplacements et liens), sans perdre de contenu, en suivant la procédure du skill `structure` (sauvegarde, plan, vérification des liens) ;
 - marque la proposition comme appliquée dans `propositions.md`.
 
 Présente aussi le contenu de `_Triage/` s'il n'est pas vide, et propose de le ranger (mode triage du skill `ingest`).

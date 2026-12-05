@@ -23,6 +23,8 @@ Granola · Fathom                      2. filtre le bruit                       
 | `onboarding` | Interroge l'utilisateur sur son métier et ses contextes, détecte les connecteurs disponibles, crée les vaults, le schéma de mémoire adapté au métier et les règles de routage, fait un essai à blanc, propose la planification. |
 | `ingest` | Récupère les nouveautés de chaque source de façon incrémentale et idempotente, les route vers le bon compartiment et les structure selon le schéma. |
 | `consolidate` | Fusionne les doublons, renforce les liens, écrit la synthèse hebdo, propose des évolutions du schéma. |
+| `interroger` | Répond aux questions à partir des notes (prep de réunion, historique d'une décision, point sur un projet, actions ouvertes), un compartiment à la fois, en citant ses sources. |
+| `structure` | Change la structure d'un compartiment à la demande (ajouter, renommer, fusionner, scinder un dossier ou un type de note, modifier un modèle) et migre les notes existantes, avec sauvegarde et vérification des liens. |
 | `compartiments` | Après coup : voir, ajouter, renommer, fusionner, scinder ou archiver des compartiments ; modifier leurs règles (labels, agendas, domaines…) en détectant les conflits ; reclasser rétroactivement ce qui avait été mal rangé. |
 
 Les règles restent aussi éditables à la main : chaque compartiment a un `_brain/routing.md` lisible dans Obsidian. Après une modification manuelle, lancer `/second-brain:compartiments` permet de vérifier les conflits et de reclasser l'existant.
@@ -55,6 +57,12 @@ Conseils tirés de la pratique :
 - mettre dans le prompt de la tâche la liste des sources et les rappels de sécurité (lecture seule sur toutes les sources, y compris Granola qui expose des outils d'écriture) ;
 - lancer un run de test (« Exécuter maintenant ») juste après la création et lire son journal dans `.brain/runs/`.
 
+## Utiliser son second brain
+
+- **Dans Obsidian** : ouvrir un compartiment, partir de `Accueil.md`, naviguer par les fiches (personnes, projets, décisions), les rétroliens et le journal. Rechercher `- [ ]` liste les actions ouvertes.
+- **Avec Claude** : ouvrir une session sur le dossier du second brain et poser ses questions (« prépare mon point avec Thomas », « qu'a-t-on décidé sur la facturation ? », « quelles actions m'attendent cette semaine ? »). Le skill `interroger` répond un compartiment à la fois, en citant les notes.
+- **Faire évoluer la structure** : la consolidation hebdomadaire propose des changements ; on peut aussi les demander directement (« ajoute un dossier Clients ») avec le skill `structure`, qui migre les notes existantes.
+
 ## Sécurité : à lire
 
 - **Lecture seule** : l'ingestion ne doit jamais envoyer, répondre, transférer, partager, supprimer ni modifier quoi que ce soit dans les outils sources. Les skills l'interdisent explicitement. Pour aller plus loin, on peut désactiver dans Claude les outils d'écriture des connecteurs (envoi de mail, de message Slack…) pour les sessions planifiées.
@@ -74,6 +82,8 @@ second-brain/
   skills/ingest/SKILL.md
   skills/consolidate/SKILL.md
   skills/compartiments/SKILL.md
+  skills/interroger/SKILL.md
+  skills/structure/SKILL.md
   docs/                               guides des sources avancées (Google Chat, plusieurs comptes Granola)
 ```
 

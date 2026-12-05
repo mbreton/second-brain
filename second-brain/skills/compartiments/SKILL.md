@@ -9,6 +9,8 @@ Tu parles à une personne **non technique**. Ne montre pas de syntaxe brute : re
 
 Les règles absolues du skill `ingest` s'appliquent ici aussi : isolation des compartiments, lecture seule sur les sources, pas de secrets.
 
+Pour modifier la structure **interne** d'un compartiment (dossiers, types de notes, modèles), utilise le skill `structure`.
+
 ## 0. Charger l'existant
 
 1. Lis `~/SecondBrain/.brain/brain.md` (ou la racine connue). S'il n'existe pas, propose `/second-brain:onboarding`.

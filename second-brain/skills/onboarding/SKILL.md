@@ -127,4 +127,6 @@ Propose ensuite de **lancer tout de suite un run de test** de la tâche d'ingest
 Termine en expliquant :
 - comment ouvrir chaque compartiment dans Obsidian : « Ouvrir un dossier comme coffre », puis choisir le dossier du compartiment (pas la racine). L'option « Créer un coffre » crée un **nouveau dossier vide** au nom choisi et donne un coffre vide ;
 - que les tâches planifiées ne tournent que si l'ordinateur est allumé et Claude ouvert, et que le run suivant rattrape ce qui a été manqué ;
+- qu'il peut poser ses questions directement (« prépare mon point avec X », « qu'a-t-on décidé sur Y ? », « quelles actions m'attendent ? ») : `/second-brain:interroger` répond à partir des notes, compartiment par compartiment ;
+- que la structure n'est pas figée : « ajoute un dossier Clients », « fusionne ces deux dossiers », « les réunions devraient avoir une section Risques » (`/second-brain:structure`) ;
 - qu'il peut à tout moment dire « montre-moi mes compartiments », « ajoute une règle », « ajoute un compartiment », « range le triage » ou « ce mail aurait dû aller dans X » pour corriger (`/second-brain:compartiments`).
