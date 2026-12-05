@@ -31,7 +31,7 @@ Le dossier `_Triage/` reçoit tout ce qui n'a pas pu être classé avec certitud
 | Gmail | oui | compte <!-- adresse, sert aussi aux liens vers les mails --> ; tous les mails hors spam et corbeille, y compris archivés et importés d'autres boîtes (identifiés par label) | catégories Promotions, Réseaux sociaux, Notifications ; expéditeurs no-reply |
 | Google Calendar | oui | tous les agendas affichés : principal, partagés, abonnés ou importés (ex. Acme, Acme - Présence, Globex) | agendas de jours fériés et d'anniversaires ; événements sans participant ni description |
 | Google Drive | oui | dossiers suivis : <!-- liste --> | fichiers > 20 Mo, images, vidéos |
-| Slack | oui | canaux suivis : <!-- liste -->, DMs : non | canaux de bots |
+| Slack | oui | espace <!-- domaine, ex. acme.slack.com -->, identifiant <!-- T…, pour les liens qui ouvrent l'application -->, canaux suivis : <!-- liste -->, DMs : non | canaux de bots |
 | Google Chat | non | <!-- compte Workspace -->, espaces : <!-- liste ou « tous » --> (serveur local `google-chat`, voir docs/google-chat.md) | messages purement sociaux |
 | Granola | oui | compte <!-- adresse -->, espace <!-- nom -->. Politique : **mes réunions** → note complète ; **réunions d'équipe sans moi** → <!-- en bref (décisions et actions) / ignorées / en détail --> | doublons d'enregistrement |
 | Fathom | oui | toutes les réunions (même politique que Granola pour un compte d'équipe) | |
