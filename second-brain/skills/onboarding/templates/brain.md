@@ -24,7 +24,7 @@ Le dossier `_Triage/` reçoit tout ce qui n'a pas pu être classé avec certitud
 ## Sources
 | Source | Activée | Périmètre | Exclusions |
 |---|---|---|---|
-| Gmail | oui | tous les mails hors spam et corbeille, y compris archivés et importés d'autres boîtes (identifiés par label) | catégories Promotions, Réseaux sociaux, Notifications ; expéditeurs no-reply |
+| Gmail | oui | compte <!-- adresse, sert aussi aux liens vers les mails --> ; tous les mails hors spam et corbeille, y compris archivés et importés d'autres boîtes (identifiés par label) | catégories Promotions, Réseaux sociaux, Notifications ; expéditeurs no-reply |
 | Google Calendar | oui | tous les agendas affichés : principal, partagés, abonnés ou importés (ex. Acme, Acme - Présence, Globex) | agendas de jours fériés et d'anniversaires ; événements sans participant ni description |
 | Google Drive | oui | dossiers suivis : <!-- liste --> | fichiers > 20 Mo, images, vidéos |
 | Slack | oui | canaux suivis : <!-- liste -->, DMs : non | canaux de bots |

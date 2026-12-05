@@ -28,6 +28,7 @@ version: 1
 
 ## Conventions
 - Liens `[[...]]` vers les personnes, organisations et projets à chaque mention.
+- Source : chaque fait se termine par `(source : [<type>, <date>](<url>))`, un lien vers le mail, le message, la réunion ou le fichier d'origine.
 - Actions : `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`. Faite : `- [x]`. Obsolète (abandonnée sans être faite) : `- [-] … (obsolète le AAAA-MM-JJ)`.
 - Fait remplacé : `~~ancien texte~~ (remplacé le AAAA-MM-JJ, voir [[note]])`.
 - Notes de suivi (projets et équivalents) : `statut: dormant` après 90 jours sans activité, rangées dans `Archives/` après 180 jours.

@@ -85,7 +85,19 @@ Principes :
 - **Une réunion = une note** (titre, date, participants liés, résumé, décisions, actions, lien vers la source), sauf si `schema.md` en dispose autrement (réunions récurrentes ou séries regroupées dans une note). Suis les conventions de `schema.md` pour chaque section, et omets les sections du modèle qui resteraient vides.
 - **Décisions et engagements** : extrais qui a décidé ou promis quoi, et pour quand. Les actions vont dans la note source sous forme de case à cocher, `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`, et sont reprises dans la note du projet concerné.
 - **Liens** : utilise `[[wikilinks]]` vers les personnes, organisations et projets **du même compartiment uniquement**.
-- **Traçabilité** : chaque note créée porte dans ses propriétés `sources:` (liste de `source:id`) ; chaque ajout dans une note existante se termine par `(source : <type>, <date>)`.
+- **Traçabilité : chaque fait mène à sa source.** Chaque note créée porte dans ses propriétés `sources:` la liste des `source:id` (jamais un type seul comme `gchat`). Chaque fait ou ajout se termine par un lien cliquable vers la ressource d'origine : `(source : [<type>, <date>](<url>))`, par exemple `(source : [gchat, 2026-12-03](https://chat.google.com/room/AAAA…/khAn…))`. Dans une note de réunion, une ligne `Source : [<type>](<url>)` sous le titre couvre le résumé ; les ajouts venant d'une autre source portent leur propre lien. Construis l'URL ainsi (préfère toujours celle que l'outil renvoie, s'il en donne une) :
+
+  | Source | Identifiant gardé | URL |
+  |---|---|---|
+  | Gmail | `gmail:<threadId>` | `https://mail.google.com/mail/?authuser=<adresse du compte>#all/<threadId>` |
+  | Agenda | `calendar:<eventId>` | le `htmlLink` de l'événement |
+  | Drive | `drive:<fileId>` | `https://drive.google.com/open?id=<fileId>` |
+  | Slack | `slack:<canal>/<ts>` | le permalien renvoyé par la recherche (`https://<espace>.slack.com/archives/<canal>/p<ts sans point>`) |
+  | Google Chat | `gchat:<espace>/<fil>` | `https://chat.google.com/room/<espace>/<fil>` (identifiants sans `spaces/` ni `threads/`) |
+  | Granola (tous comptes) | `granola:<id>` ou `granola2:<id>` | `https://notes.granola.ai/d/<id>` |
+  | Fathom | `fathom:<id>` | l'URL de partage de l'enregistrement |
+
+  Si tu ne peux pas obtenir l'identifiant d'un fait, écris `(source : <type>, <date>, lien à retrouver)` plutôt que de deviner. L'adresse du compte Gmail se trouve dans `brain.md`.
 - **Ton factuel et concis.** Résume, ne recopie pas les emails. Les citations courtes sont acceptées pour une décision ou un engagement précis.
 - **Ne supprime jamais** de contenu existant, et ne modifie pas ce que l'utilisateur a écrit lui-même.
 - **Fait remplacé** : quand une information nouvelle **remplace clairement** une information plus ancienne de la même note (nouvelle date, nouveau responsable, nouveau rôle, choix qui change, échéance repoussée), barre l'ancienne ligne au lieu de la laisser cohabiter : `~~ancien texte~~ (remplacé le AAAA-MM-JJ, voir [[note]])`, puis ajoute la nouvelle avec sa source. Pour une décision remplacée, passe l'ancienne note en `statut: remplacée` avec un lien vers la nouvelle. Ne barre que des lignes écrites par l'ingestion (elles portent une source), jamais un texte de l'utilisateur.

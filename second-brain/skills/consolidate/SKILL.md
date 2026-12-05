@@ -15,7 +15,7 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
 
 ## Pour chaque compartiment
 
-1. **Doublons** : repère les notes qui décrivent la même entité (même email, nom proche, alias). Fusionne-les dans la plus ancienne (les `README.md` et `Accueil.md` ne sont jamais des doublons ; l'ancienne note va dans `_brain/archive/`), ajoute l'autre nom en alias, remplace les liens vers la note fusionnée, puis déplace celle-ci dans `_brain/archive/` (ne la supprime pas).
+1. **Doublons** : repère les notes qui décrivent la même entité (même email, nom proche, alias). Fusionne-les dans la plus ancienne (les `README.md` et `Accueil.md` ne sont jamais des doublons ; l'ancienne note va dans `_brain/archive/`), ajoute l'autre nom en alias, garde tous les liens de source (`sources:` et liens `(source : …)`) des deux notes, remplace les liens vers la note fusionnée, puis déplace celle-ci dans `_brain/archive/` (ne la supprime pas).
 2. **Liens manquants** : quand une note mentionne en texte brut une personne, une organisation ou un projet qui a sa propre note, transforme la mention en `[[lien]]`.
 3. **Fiches vivantes** : pour chaque projet et chaque personne-clé modifiés cette semaine, mets à jour la section « État actuel » en 3 à 5 lignes (où on en est, prochaines étapes, points ouverts), à partir des notes datées.
 4. **Actions** : liste les actions ouvertes (`- [ ]`) dont l'échéance est passée ou qui ont plus de 14 jours.
