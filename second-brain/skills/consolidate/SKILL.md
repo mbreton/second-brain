@@ -9,6 +9,8 @@ Les règles absolues du skill `ingest` s'appliquent ici aussi : lecture seule su
 
 **Verrou** : comme `ingest`, si `.brain/lock` existe et date de moins de 2 h, arrête-toi ; sinon crée-le, et supprime-le à la fin, même en cas d'erreur.
 
+**Historique** : si la racine est un dépôt git, fais un commit « modifications manuelles » au départ s'il y a des changements non commités, puis un commit « consolidation AAAA-Sxx » en fin de passage (avant de présenter les propositions de structure). Mêmes règles que le skill `ingest` : local seulement, historique jamais réécrit.
+
 Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termine-en un complètement avant de passer au suivant, et ne transporte aucune information d'un compartiment à l'autre.
 
 ## Pour chaque compartiment
@@ -35,4 +37,4 @@ Présente aussi le contenu de `_Triage/` s'il n'est pas vide, et propose de le r
 
 ## Clore
 
-Écris `.brain/runs/AAAA-MM-JJ-HHMM-consolidation.md` (fusions, liens ajoutés, propositions). Réponds par un résumé court qui ne contient aucun contenu confidentiel.
+Écris `.brain/runs/AAAA-MM-JJ-HHMM-consolidation.md` (fusions, liens ajoutés, propositions), et commite-le si la racine est un dépôt git. Réponds par un résumé court qui ne contient aucun contenu confidentiel.

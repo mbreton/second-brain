@@ -12,18 +12,21 @@ description: Récupère les nouveautés de Gmail, Google Calendar, Google Drive,
 3. **Isolation des compartiments.** Une information issue d'un élément routé vers le compartiment A n'est écrite que dans A. Aucun lien, aucune mention, aucun résumé croisé entre compartiments. Si une même personne apparaît dans deux compartiments, elle a une note distincte dans chacun.
 4. **Pas de secrets dans les notes.** Ne recopie jamais un mot de passe, un code de vérification, un lien de connexion, un IBAN, un numéro de carte ou de pièce d'identité. Écris « [information sensible omise] » à la place.
 5. **N'écris qu'à l'intérieur de la racine du second brain.**
+6. **Historique local seulement.** Si la racine est un dépôt git, il reste local : n'ajoute jamais de dépôt distant, ne pousse jamais, ne réécris jamais l'historique (pas de `reset --hard`, `rebase`, `push --force`, `commit --amend`).
 
 ## Modes
 
 - **normal** (par défaut) : récupère, route, écrit, avance les curseurs.
 - **essai** (demandé par `onboarding` ou par l'utilisateur) : récupère et route, puis montre ce qui serait écrit, sans rien écrire ni avancer les curseurs.
 - **triage** (« range le triage ») : traite les notes de `_Triage/` avec l'utilisateur au lieu de récupérer de nouvelles données.
+- **annulation** (« annule l'ingestion de ce matin », « qu'est-ce qui a changé hier ? ») : voir « Historique et annulation ».
 
 ## 1. Préparer
 
 1. Trouve la racine : `~/SecondBrain/.brain/brain.md`, ou le chemin connu. S'il n'existe pas, arrête-toi et propose `/second-brain:onboarding`.
 2. Lis `.brain/brain.md`, `.brain/state.json`, puis pour chaque compartiment `_brain/routing.md` et `_brain/schema.md`.
 3. **Verrou** : si `.brain/lock` existe et date de moins de 2 h, arrête-toi (un autre run est en cours). Sinon, crée-le avec l'heure courante. Supprime-le à la fin, même en cas d'erreur.
+4. **Point de départ** : si la racine est un dépôt git et que des fichiers ont changé depuis le dernier commit (modifications faites à la main dans Obsidian), fais un commit « modifications manuelles ». Ainsi, le commit de fin de run ne contiendra que ce run.
 
 ## 2. Récupérer (par source, indépendamment)
 
@@ -98,8 +101,9 @@ Principes :
 
 1. Pour chaque source traitée sans erreur, avance son curseur à la date du dernier élément traité, et ajoute les identifiants à `deja_traites` (garde seulement les 2000 derniers par source).
 2. Écris `.brain/runs/AAAA-MM-JJ-HHMM.md` : sources traitées, nombre d'éléments par compartiment, éléments mis au triage, erreurs, contenus suspects.
-3. Supprime `.brain/lock`.
-4. Réponds par un résumé de 5 lignes maximum, sans aucun contenu confidentiel d'un compartiment, sauf si l'utilisateur est présent et l'a demandé. Par exemple : « 42 éléments traités : Acme 18, Globex 9, Perso 6, triage 3, bruit 6. Gmail OK, Slack en erreur (reconnexion nécessaire). »
+3. Si la racine est un dépôt git, fais un commit « ingestion AAAA-MM-JJ HHMM : N éléments (Acme 18, Globex 9…) », avec seulement des nombres, jamais de contenu. Si le run s'est arrêté sur une erreur après avoir écrit, commite quand même ce qui a été écrit, avec « (incomplet) » dans le message : le run reste ainsi annulable d'un bloc.
+4. Supprime `.brain/lock`.
+5. Réponds par un résumé de 5 lignes maximum, sans aucun contenu confidentiel d'un compartiment, sauf si l'utilisateur est présent et l'a demandé. Par exemple : « 42 éléments traités : Acme 18, Globex 9, Perso 6, triage 3, bruit 6. Gmail OK, Slack en erreur (reconnexion nécessaire). »
 
 ## Mode triage
 
@@ -108,3 +112,14 @@ Liste les notes de `_Triage/`. Pour chacune, propose un compartiment, ou « igno
 - si l'utilisateur corrige un routage, propose d'ajouter la règle correspondante (« Désormais, les mails de @xyz.com iront dans Acme ? ») et, s'il accepte, ajoute-la en suivant le skill `compartiments`, qui vérifie les conflits entre compartiments.
 
 Pour toute autre modification des compartiments ou de leurs règles, ou pour reclasser des éléments déjà rangés, utilise le skill `compartiments`.
+
+## Historique et annulation
+
+Si la racine est un dépôt git, chaque run d'ingestion, de consolidation, de reclassement ou de restructuration y laisse un commit. Avec l'utilisateur :
+- **voir ce qui a changé** : liste les commits de la période (`git log`), puis résume en langage courant les notes créées et les ajouts d'un commit (`git show --stat`, puis le détail) ;
+- **annuler un run** : montre d'abord ce qui sera retiré, fais valider, puis pose le verrou et annule avec `git revert` (un nouveau commit qui défait le précédent, l'historique reste intact). Si un run plus récent a modifié les mêmes lignes et que l'annulation bloque, abandonne-la (`git revert --abort`) et explique ce qui coince plutôt que de forcer ;
+- **retrouver une ancienne version d'une note** : montre-la (`git show <commit>:<chemin>`), et ne la restaure qu'après accord, par un nouveau commit.
+
+Après l'annulation d'une ingestion, les éléments concernés restent dans `deja_traites` et ne seront pas réimportés, sauf si l'utilisateur le demande : retire-les alors de `state.json`.
+
+Si la racine n'est pas un dépôt git, dis-le et propose de l'activer (`git init` à la racine, avec le `.gitignore` décrit dans le skill `onboarding`), sans jamais la pousser nulle part.

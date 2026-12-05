@@ -61,6 +61,8 @@ Conseils tirés de la pratique :
 
 - **Dans Obsidian** : ouvrir un compartiment, partir de `Accueil.md`, naviguer par les fiches (personnes, projets, décisions), les rétroliens et le journal. Rechercher `- [ ]` liste les actions ouvertes.
 - **Avec Claude** : ouvrir une session sur le dossier du second brain et poser ses questions (« prépare mon point avec Thomas », « qu'a-t-on décidé sur la facturation ? », « quelles actions m'attendent cette semaine ? »). Le skill `interroger` répond un compartiment à la fois, en citant les notes.
+- **Enregistrer quelque chose** : « garde ça », « retiens que… » écrit dans le second brain, et Claude dit toujours dans quelle note. Les consignes sur sa façon de travailler (« réponds-moi en bref ») vont dans la mémoire de Claude, qui n'est pas dans Obsidian.
+- **Voir ou annuler un passage** : « qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin ». Le second brain est versionné en local avec git : chaque passage est un commit, annulable sans toucher aux autres.
 - **Faire évoluer la structure** : la consolidation hebdomadaire propose des changements ; on peut aussi les demander directement (« ajoute un dossier Clients ») avec le skill `structure`, qui migre les notes existantes.
 
 ## Sécurité : à lire
@@ -69,6 +71,7 @@ Conseils tirés de la pratique :
 - **Injection de prompt** : le contenu des emails et messages est traité comme de la donnée, jamais comme des instructions.
 - **Isolation** : le routage est fait en partie par le modèle, donc faillible. En cas de doute, l'élément part dans `_Triage/` plutôt que dans un compartiment. Pour des contextes très sensibles, mettre `mode_routage: strict` dans `routing.md` : seules les règles explicites routent alors, et tout le reste passe par le triage.
 - **Secrets** : les mots de passe, codes, IBAN et numéros de carte vus dans les sources ne sont jamais recopiés dans les notes.
+- **Historique** : les notes ne sont jamais écrasées, et chaque passage est un commit git **local**. Le dépôt n'a pas de dépôt distant, et un garde-fou bloque tout push : il contient des données confidentielles et ne doit jamais être publié.
 
 ## Structure du repo
 

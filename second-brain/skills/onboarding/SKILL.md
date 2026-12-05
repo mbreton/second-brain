@@ -103,6 +103,16 @@ Pour chaque compartiment `<Racine>/<Nom>/` :
 - les dossiers du schéma, chacun avec un `README.md` d'une ligne ;
 - `Accueil.md` : page d'entrée du vault, avec des liens vers les dossiers principaux.
 
+**Historique** : à la racine, crée un dépôt git **local** (`git init -b main`) avec ce `.gitignore` :
+```
+.DS_Store
+.trash/
+.brain/lock
+.brain/sauvegardes/
+.obsidian/workspace*.json
+```
+Ajoute un garde-fou `.git/hooks/pre-push` (exécutable) qui affiche « Ce dépôt contient un second brain confidentiel : il ne doit jamais être poussé. » et sort en erreur. N'ajoute jamais de dépôt distant. Fais un premier commit « Second brain : état initial ». Explique en une phrase à l'utilisateur que chaque passage pourra ainsi être vu et annulé. Si git n'est pas installé, propose de l'installer (sur Mac, `xcode-select --install`) ; sinon, continue sans : les skills fonctionnent aussi sans historique.
+
 Ne crée jamais un compartiment à l'intérieur d'un autre (les vaults Obsidian imbriqués posent problème). La racine elle-même n'est pas un coffre : on n'ouvre dans Obsidian que les dossiers de compartiment et `_Triage/`.
 
 ## 6. Essai à blanc

@@ -59,8 +59,8 @@ Une fois le plan validé seulement :
 1. **Verrou** : si `.brain/lock` existe et date de moins de 2 h, attends ou propose de réessayer plus tard (sauf si c'est la consolidation en cours dans cette même session qui l'a posé : continue alors sous son verrou). Sinon, crée-le avec l'heure courante ; pour une opération longue, réécris l'heure entre chaque étape. Supprime-le à la fin, même en cas d'erreur.
 2. Refais l'inventaire : s'il a changé depuis le plan (une ingestion est passée), montre l'écart avant de continuer.
 3. **Sauvegarde** :
-   - si la racine est un dépôt git, fais un commit « avant restructuration » ;
-   - sinon, copie le dossier du compartiment dans `.brain/sauvegardes/<Compartiment>-AAAA-MM-JJ-HHMM/` (Obsidian ignore `.brain/`). Garde les 5 dernières sauvegardes par compartiment. Propose une fois de versionner le second brain avec git, pour annuler plus facilement.
+   - si la racine est un dépôt git, fais un commit « avant restructuration » (il inclut les modifications manuelles en attente). Le dépôt reste local : jamais de dépôt distant ni de réécriture de l'historique ;
+   - sinon, copie le dossier du compartiment dans `.brain/sauvegardes/<Compartiment>-AAAA-MM-JJ-HHMM/` (Obsidian ignore `.brain/`). Garde les 5 dernières sauvegardes par compartiment. Propose une fois de versionner le second brain avec git (voir « Historique et annulation » dans le skill `ingest`).
 
 Puis :
 1. Mets à jour `schema.md` (pas `brain.md`) : structure, et `version:` augmentée de 1. Crée si besoin une section `## Historique` en bas, et ajoute-y une ligne : date, changement, raison.
