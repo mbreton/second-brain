@@ -84,7 +84,8 @@ Principes :
 - **Réveiller ce qui était déclassé.** Si une note de suivi `dormant` ou rangée dans `Archives/` reçoit une information nouvelle, repasse-la en `statut: actif`, remets-la dans son dossier d'origine (le nom ne change pas, les liens restent valides) et note-le dans le journal du run.
 - **Une réunion = une note** (titre, date, participants liés, résumé, décisions, actions, lien vers la source), sauf si `schema.md` en dispose autrement (réunions récurrentes ou séries regroupées dans une note). Suis les conventions de `schema.md` pour chaque section, et omets les sections du modèle qui resteraient vides.
 - **Décisions et engagements** : extrais qui a décidé ou promis quoi, et pour quand. Les actions vont dans la note source sous forme de case à cocher, `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`, et sont reprises dans la note du projet concerné.
-- **Liens** : utilise `[[wikilinks]]` vers les personnes, organisations et projets **du même compartiment uniquement**.
+- **Liens** : utilise `[[wikilinks]]` vers les personnes, organisations et projets **du même compartiment uniquement**, et seulement vers une note qui existe ou que tu crées dans ce passage (vérifié avant de clore, voir « Contrôle des liens »).
+- **Dernier contact** : dans la fiche d'une personne, mets `dernier_contact:` à la date de l'élément le plus récent où elle intervient elle-même (auteur, destinataire direct, participant à la réunion), pas quand elle est seulement citée. Ne recule jamais cette date.
 - **Traçabilité : chaque fait mène à sa source.** Chaque note créée porte dans ses propriétés `sources:` la liste des **liens** vers ses sources, ceux de la colonne URL ci-dessous, entre apostrophes (`sources: ['https://…', 'slack://…']`) : jamais un identifiant interne comme `slack:C0C8…/1796…` ni un type seul comme `gchat`, que l'utilisateur ne peut pas ouvrir. Les identifiants `source:id` servent seulement dans `state.json` (`deja_traites`). Chaque fait ou ajout se termine par un lien cliquable vers la ressource d'origine : `(source : [<type>, <date>](<url>))`, par exemple `(source : [gchat, 2026-12-03](https://chat.google.com/room/AAAA…/khAn…))`. Dans une note de réunion, une ligne `Source : [<type>](<url>)` sous le titre couvre le résumé ; les ajouts venant d'une autre source portent leur propre lien. Construis l'URL ainsi (préfère celle que l'outil renvoie, s'il en donne une, sauf pour Slack ; retire les paramètres de suivi comme `?utm_source=…`) :
 
   | Source | Identifiant gardé | URL |
@@ -119,12 +120,21 @@ Principes :
 
 **Contrôle d'isolation avant de clore** : pour chaque compartiment, cherche dans les notes créées ou modifiées pendant ce run les noms, domaines et mots-clés des **autres** compartiments (pris dans leurs `routing.md`). Chaque occurrence trouvée est soit légitime (le même mot a un autre sens), soit une fuite à déplacer.
 
+**Contrôle des liens avant de clore** : dans les notes créées ou modifiées pendant ce run, relève chaque `[[lien]]` (retire `|alias` et `#titre` avant de comparer ; ignore les liens vides). Un lien est valide s'il désigne une note du compartiment par son nom ou par un de ses `aliases`. Pour chaque lien invalide, dans cet ordre :
+1. c'est une variante d'une note existante (accent, casse, prénom seul, ancien nom) : pointe vers elle, en gardant le texte affiché (`[[Nom exact|texte d'origine]]`) ;
+2. c'est une entité du schéma sur laquelle ce run apporte de quoi remplir une fiche (rôle, contexte, source) : crée la note selon son modèle ;
+3. sinon : retire les crochets et laisse le texte.
+
+Ne crée jamais de lien vers un autre compartiment pour en réparer un. Note le nombre de liens corrigés dans le journal du run. Ce contrôle se fait aussi sur tout le compartiment chaque semaine (skill `consolidate`).
+
+**Index, tableau de bord et actions** (format dans `references/index-et-tableaux.md` du skill `onboarding`) : dans `Index.md`, ajoute ou réécris la ligne de chaque note créée ou modifiée ; puis régénère entièrement `Actions ouvertes.md`. Si l'un de ces fichiers manque dans un compartiment créé avant leur apparition, crée-le, avec `Tableau de bord.base`, et ajoute leurs liens en tête d'`Accueil.md`.
+
 Écris ensuite dans `Journal/AAAA-MM-JJ.md` du compartiment une section `## Ingestion HH:MM` qui liste les notes créées et modifiées, avec un lien vers chacune.
 
 ## 6. Clore
 
 1. Pour chaque source traitée sans erreur, avance son curseur à la date du dernier élément traité, et ajoute les identifiants à `deja_traites` (garde seulement les 2000 derniers par source).
-2. Écris `.brain/runs/AAAA-MM-JJ-HHMM.md` : sources traitées, nombre d'éléments par compartiment, éléments mis au triage, erreurs, contenus suspects.
+2. Écris `.brain/runs/AAAA-MM-JJ-HHMM.md` : sources traitées, nombre d'éléments par compartiment, éléments mis au triage, liens corrigés, erreurs, contenus suspects.
 3. Clos l'enregistrement du passage avec le résumé « ingestion AAAA-MM-JJ HHMM : N éléments (Acme 18, Globex 9…) », avec seulement des nombres, jamais de contenu : commit avec git, manifeste de la sauvegarde sinon. Si le run s'est arrêté sur une erreur après avoir écrit, clos-le quand même, avec « (incomplet) » dans le résumé : le run reste ainsi annulable d'un bloc.
 4. Supprime `.brain/lock`.
 5. **Contradictions** : si l'utilisateur est présent (run lancé à la main), enchaîne avec « Régler les contradictions » pour celles de ce run, puis propose celles qui attendaient déjà. Sinon (tâche planifiée), indique seulement leur nombre par compartiment dans le résumé et le journal du run.

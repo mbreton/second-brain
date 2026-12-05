@@ -16,7 +16,10 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
 ## Pour chaque compartiment
 
 1. **Doublons** : repère les notes qui décrivent la même entité (même email, nom proche, alias). Fusionne-les dans la plus ancienne (les `README.md` et `Accueil.md` ne sont jamais des doublons ; l'ancienne note va dans `_brain/archive/`), ajoute l'autre nom en alias, garde tous les liens de source (`sources:` et liens `(source : …)`) des deux notes, remplace les liens vers la note fusionnée, puis déplace celle-ci dans `_brain/archive/` (ne la supprime pas).
-2. **Liens manquants** : quand une note mentionne en texte brut une personne, une organisation ou un projet qui a sa propre note, transforme la mention en `[[lien]]`.
+2. **Liens** :
+   - manquants : quand une note mentionne en texte brut une personne, une organisation ou un projet qui a sa propre note, transforme la mention en `[[lien]]` ;
+   - cassés : applique à tout le compartiment le « Contrôle des liens » du skill `ingest` ;
+   - index : vérifie qu'`Index.md` a une ligne par note (hors Journal et Synthèses) et aucune ligne vers une note disparue, et que les résumés reflètent l'état actuel. Régénère `Actions ouvertes.md`.
 3. **Fiches vivantes** : pour chaque projet et chaque personne-clé modifiés cette semaine, mets à jour la section « État actuel » en 3 à 5 lignes (où on en est, prochaines étapes, points ouverts), à partir des notes datées.
 4. **Actions** : liste les actions ouvertes (`- [ ]`) dont l'échéance est passée ou qui ont plus de 14 jours.
 5. **Déclassement** : applique la politique d'éviction (plus bas) : prépare la liste des déclassements à valider, avant la synthèse qui les compte.
@@ -27,8 +30,17 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
    - les actions en retard ;
    - les déclassements en attente de validation (nombre par catégorie, avec un renvoi vers `_brain/propositions.md`) ;
    - le nombre de contradictions en attente dans `_brain/contradictions.md`, sans leur contenu ;
-   - les sujets qui montent (souvent mentionnés, sans note dédiée).
-7. **Évolution de la structure** : si un motif revient (par exemple « 12 notes parlent du sujet X sans note hub », « les réunions de type Y ont toujours les mêmes sections », « un dossier n'est jamais utilisé »), ajoute une proposition à `_brain/propositions.md` (date, constat, changement proposé, impact). **N'applique pas toi-même** de changement à `schema.md`.
+   - les sujets qui montent (souvent mentionnés, sans note dédiée) ;
+   - le **bilan de santé**, en une ligne de chiffres, comparés à la semaine précédente : notes isolées (aucun lien entrant hors Index, Accueil et Journal), liens cassés trouvés et corrigés, notes sans les propriétés communes de `schema.md`, sujets cités dans 5 notes ou plus sans note dédiée, éléments en attente dans `_Triage/` (et l'ancienneté du plus vieux), mes actions en retard. Par exemple : « Santé : 3 notes isolées (−2), 0 lien cassé, 1 note incomplète, 2 sujets sans note, triage 4 (le plus ancien : 9 jours), 6 actions en retard. ». Ce qui se corrige sans risque l'est à l'étape 2 ; le reste devient une proposition.
+7. **Synthèse mensuelle** : à la première consolidation d'un mois, si `Synthèses/AAAA-MM.md` du mois écoulé n'existe pas, écris-la à partir des synthèses hebdo et des notes du mois :
+   - faits marquants et décisions du mois ;
+   - suivi : ce qui a avancé, ce qui a démarré, ce qui s'est terminé, ce qui s'est endormi ;
+   - personnes : nouvelles rencontres, interlocuteurs les plus présents, ceux qu'on n'a plus vus ;
+   - engagements : tenus, en retard, abandonnés ;
+   - propositions : archivages, ajustements de structure (renvoi vers `_brain/propositions.md`).
+
+   Lie-la depuis la synthèse hebdo de la semaine.
+8. **Évolution de la structure** : si un motif revient (par exemple « 12 notes parlent du sujet X sans note hub », « les réunions de type Y ont toujours les mêmes sections », « un dossier n'est jamais utilisé »), ajoute une proposition à `_brain/propositions.md` (date, constat, changement proposé, impact). **N'applique pas toi-même** de changement à `schema.md`.
 
 ## Bilan de démarrage
 
@@ -37,7 +49,7 @@ L'organisation proposée à l'onboarding est une hypothèse : on la vérifie à 
 - **ce qui manque** : sujets, organisations ou objets mentionnés dans 5 notes ou plus sans note dédiée, notes rangées hors du schéma, réunions récurrentes sans Rituel → proposer un type ou une note hub ;
 - **les besoins non servis** : pour chaque besoin coché à l'onboarding (section « Profil » de `brain.md`), vérifie qu'il se remplit (par exemple « ce que j'ai promis » sans aucune action `@Moi`) → proposer l'ajustement qui le servirait.
 
-Écris chaque constat dans `_brain/propositions.md`, comme les propositions de structure (étape 7), avec la mention « bilan de démarrage ». Mentionne le bilan dans la synthèse (« Bilan de démarrage : 3 ajustements proposés »), puis note `bilan_demarrage: fait le AAAA-MM-JJ` dans `brain.md`. Si rien n'est à changer, dis-le : c'est aussi une bonne nouvelle.
+Écris chaque constat dans `_brain/propositions.md`, comme les propositions de structure (étape 8), avec la mention « bilan de démarrage ». Mentionne le bilan dans la synthèse (« Bilan de démarrage : 3 ajustements proposés »), puis note `bilan_demarrage: fait le AAAA-MM-JJ` dans `brain.md`. Si rien n'est à changer, dis-le : c'est aussi une bonne nouvelle.
 
 ## Si l'utilisateur est présent
 

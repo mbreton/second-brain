@@ -21,9 +21,9 @@ Granola · Fathom                      2. filtre le bruit                       
 | Skill | Rôle |
 |---|---|
 | `onboarding` | Regarde les 30 derniers jours de mails, d'agenda et de réunions (sans rien enregistrer) pour proposer une hypothèse sur le métier et les contextes, fait cocher les besoins, recommande une organisation illustrée par les propres exemples de l'utilisateur, puis crée les vaults, les règles de routage, fait un essai à blanc et propose la planification. |
-| `ingest` | Récupère les nouveautés de chaque source de façon incrémentale et idempotente, les route vers le bon compartiment et les structure selon le schéma. |
-| `consolidate` | Fusionne les doublons, renforce les liens, écrit la synthèse hebdo, propose des évolutions du schéma. Environ deux semaines après la création, fait un bilan de démarrage : ce qui ne sert pas, ce qui manque, les besoins pas encore servis. |
-| `interroger` | Répond aux questions à partir des notes (prep de réunion, historique d'une décision, point sur un projet, actions ouvertes), un compartiment à la fois, en citant ses sources. |
+| `ingest` | Récupère les nouveautés de chaque source de façon incrémentale et idempotente, les route vers le bon compartiment et les structure selon le schéma. Vérifie chaque lien avant de clore, met à jour l'index, la date de dernier contact des personnes et la liste des actions ouvertes. |
+| `consolidate` | Fusionne les doublons, renforce les liens, écrit la synthèse hebdo avec un bilan de santé (notes orphelines, liens cassés, actions en retard, triage en attente), une synthèse mensuelle, propose des évolutions du schéma. Environ deux semaines après la création, fait un bilan de démarrage : ce qui ne sert pas, ce qui manque, les besoins pas encore servis. |
+| `interroger` | Répond aux questions à partir des notes (prep de réunion, historique d'une décision, point sur un projet, actions ouvertes), un compartiment à la fois, en citant ses sources. Part de l'index du compartiment, et propose de garder une préparation ou une synthèse dans les notes. |
 | `structure` | Change la structure d'un compartiment à la demande (ajouter, renommer, fusionner, scinder un dossier ou un type de note, modifier un modèle) et migre les notes existantes, avec sauvegarde et vérification des liens. |
 | `compartiments` | Après coup : voir, ajouter, renommer, fusionner, scinder ou archiver des compartiments ; modifier leurs règles (labels, agendas, domaines…) en détectant les conflits ; reclasser rétroactivement ce qui avait été mal rangé. |
 
@@ -61,8 +61,8 @@ Conseils tirés de la pratique :
 
 ## Utiliser son second brain
 
-- **Dans Obsidian** : ouvrir un compartiment, partir de `Accueil.md`, naviguer par les fiches (personnes, projets, décisions), les rétroliens et le journal. Rechercher `- [ ]` liste les actions ouvertes. Dans la vue graphe, chaque type de note a sa couleur (personnes en bleu, projets et initiatives en vert, décisions en orange, réunions en violet, journal en gris…), et ce qui est en sommeil ou archivé apparaît en gris pâle.
-- **Avec Claude** : ouvrir une session sur le dossier du second brain et poser ses questions (« prépare mon point avec Thomas », « qu'a-t-on décidé sur la facturation ? », « quelles actions m'attendent cette semaine ? »). Le skill `interroger` répond un compartiment à la fois, en citant les notes.
+- **Dans Obsidian** : ouvrir un compartiment, partir de `Accueil.md`, qui mène à trois notes tenues à jour par le second brain : l'**Index** (une ligne par note), le **Tableau de bord** (projets en cours, décisions récentes, personnes à relancer, avec le module Bases intégré à Obsidian) et les **Actions ouvertes** (les miennes par échéance, celles attendues des autres). On navigue ensuite par les fiches, les rétroliens et le journal. Dans la vue graphe, chaque type de note a sa couleur (personnes en bleu, projets et initiatives en vert, décisions en orange, réunions en violet, journal en gris…), et ce qui est en sommeil ou archivé apparaît en gris pâle.
+- **Avec Claude** : ouvrir une session sur le dossier du second brain et poser ses questions (« prépare mon point avec Thomas », « qu'a-t-on décidé sur la facturation ? », « quelles actions m'attendent cette semaine ? »). Le skill `interroger` répond un compartiment à la fois, en citant les notes, et propose de garder une préparation utile (« garde ça »). Un fichier `CLAUDE.md` à la racine rappelle les règles du second brain à toute session Claude ouverte sur le dossier.
 - **Enregistrer quelque chose** : « garde ça », « retiens que… » écrit dans le second brain, et Claude dit toujours dans quelle note. Les consignes sur sa façon de travailler (« réponds-moi en bref ») vont dans la mémoire de Claude, qui n'est pas dans Obsidian.
 - **Voir ou annuler un passage** : « qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin ». Chaque passage est enregistré en local, annulable sans toucher aux autres : un commit git si git est installé, sinon une sauvegarde des fichiers modifiés (30 jours). « Active l'historique complet » passe des sauvegardes à git une fois git installé.
 - **Vérifier un fait** : chaque fait se termine par un lien vers sa source (mail, message Slack ou Google Chat, réunion Granola, fichier Drive, événement). Un clic ouvre l'original.
@@ -87,7 +87,8 @@ second-brain/
   skills/onboarding/SKILL.md
   skills/onboarding/references/presets-metiers.md
   skills/onboarding/references/couleurs-graphe.md
-  skills/onboarding/templates/        brain.md, state.json, schema.md, routing.md, notes/*
+  skills/onboarding/references/index-et-tableaux.md
+  skills/onboarding/templates/        brain.md, state.json, schema.md, routing.md, CLAUDE.md, notes/*
   skills/ingest/SKILL.md
   skills/consolidate/SKILL.md
   skills/compartiments/SKILL.md

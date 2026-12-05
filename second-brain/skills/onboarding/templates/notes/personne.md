@@ -6,6 +6,7 @@ aliases: []
 email:
 organisation: <!-- [[Nom]] seulement si une note Organisation existe dans ce compartiment, sinon le nom en texte -->
 role:
+dernier_contact:   # date du dernier échange direct, tenue à jour par l'ingestion
 sources: []
 tags: []
 ---

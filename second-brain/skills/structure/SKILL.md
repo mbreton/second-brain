@@ -64,9 +64,9 @@ Une fois le plan validé seulement :
 
 Puis :
 1. Mets à jour `schema.md` (pas `brain.md`) : structure, et `version:` augmentée de 1. Crée si besoin une section `## Historique` en bas, et ajoute-y une ligne : date, changement, raison.
-2. Mets à jour les modèles de `_brain/templates/`, les `README.md` des dossiers et `Accueil.md`. Si un type est ajouté, renommé ou retiré, mets aussi à jour les couleurs de la vue graphe (`.obsidian/graph.json` du compartiment, et de la racine si elle est ouverte comme coffre), selon `references/couleurs-graphe.md` du skill `onboarding`.
+2. Mets à jour les modèles de `_brain/templates/`, les `README.md` des dossiers et `Accueil.md`. Si un type est ajouté, renommé ou retiré, mets aussi à jour les sections d'`Index.md`, les vues de `Tableau de bord.base` (`references/index-et-tableaux.md` du skill `onboarding`) et les couleurs de la vue graphe (`.obsidian/graph.json` du compartiment, et de la racine si elle est ouverte comme coffre), selon `references/couleurs-graphe.md` du skill `onboarding`.
 3. Déplace et renomme les notes ; mets à jour `type:` et `maj:` dans leurs propriétés, sans toucher à `sources:`.
-4. Corrige les liens dans tout le compartiment (et seulement dans celui-ci).
+4. Corrige les liens dans tout le compartiment (et seulement dans celui-ci), ainsi que les lignes d'`Index.md` des notes déplacées ou renommées. Régénère `Actions ouvertes.md`.
 5. Si le changement vient d'une proposition de `_brain/propositions.md`, marque-la comme appliquée avec la date.
 
 ## 5. Vérifier et clore

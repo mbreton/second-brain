@@ -33,7 +33,7 @@ Dis toujours, en une ligne au début de la réponse, dans quel compartiment tu a
 
 ## 3. Chercher
 
-Commence par les notes les plus structurées, puis élargis :
+Commence par `Index.md` du compartiment : une ligne par note avec son état actuel. Il dit quelles notes ouvrir, sans tout parcourir. `Actions ouvertes.md` donne directement les actions, déjà triées. Ces deux notes sont régénérées à chaque passage : vérifie dans les notes d'origine ce que tu cites. Puis, des plus structurées aux plus libres :
 - **fiches** : Personnes, Organisations, Projets ou Initiatives, Décisions (noms de fichiers et alias) ;
 - **liens** : suis les `[[liens]]` et les rétroliens (cherche `[[Nom]]` dans le compartiment), jamais vers un autre compartiment ;
 - **dates** : Journal et Réunions pour une période (`AAAA-MM-JJ` dans le nom ou la propriété `date:`) ; Synthèses pour une vue hebdomadaire ;
@@ -80,10 +80,13 @@ Utilise-les quand la question porte sur le passé (« qu'avait-on décidé avant
 
 Une demande comme « retiens que Florian part en mars » est un fait : elle va dans le second brain. Si tu ne sais pas lequel des deux il vise, demande-le en une phrase. N'écris jamais un fait du second brain dans la mémoire de Claude, même en résumé : il échapperait à l'isolation des compartiments.
 
+**Proposer de garder.** Ce que tu viens de construire (prep de réunion, retracé d'une décision, point sur un projet, synthèse d'une période) a de la valeur au-delà de la conversation : le second brain s'enrichit des questions qu'on lui pose. À la fin d'une telle réponse, si l'utilisateur est présent, propose une fois, en une ligne et avec l'endroit précis : « Je la garde dans [[Thomas Durand]], section Préparations ? ». Ne le propose pas pour une réponse courte ou une simple liste, ni de nouveau dans la session s'il a refusé. Écris seulement s'il accepte.
+
 Si l'utilisateur veut conserver une prep, une synthèse ou un fait (« garde ça », « ajoute-le à la fiche », « retiens que… ») :
 - respecte le verrou `.brain/lock` (une ingestion en cours : demande de réessayer dans quelques minutes) ;
 - écris dans le compartiment interrogé, selon `schema.md` : nouvelle note ou ajout à une note existante, jamais d'écrasement ;
-- ajoute la date, et indique l'origine : `(source : synthèse du AAAA-MM-JJ)`, ou `(source : dit par l'utilisateur le AAAA-MM-JJ)` ;
+- ajoute la date, et indique l'origine : `(source : synthèse du AAAA-MM-JJ)`, ou `(source : dit par l'utilisateur le AAAA-MM-JJ)`. Une synthèse reprend les liens de source des faits qu'elle utilise ;
+- mets à jour la ligne de la note dans `Index.md` ;
 - enregistre le passage sous « ajout manuel : <note> » (commit git ou sauvegarde, voir « Historique et annulation » du skill `ingest`) ;
 - **dis toujours où tu as écrit**, avec le compartiment et le lien de la note : « Ajouté à [[Florian Chauviere]], section Historique, dans Lore. »
 
