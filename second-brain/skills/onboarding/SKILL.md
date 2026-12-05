@@ -9,6 +9,7 @@ Tu configures un second brain pour une personne **non technique**. Parle simplem
 
 Les fichiers de référence de ce skill se trouvent à côté de ce SKILL.md :
 - `references/presets-metiers.md` : structures de mémoire selon le métier
+- `references/couleurs-graphe.md` : couleurs de la vue graphe, une par famille de types
 - `templates/brain.md`, `templates/state.json`, `templates/schema.md`, `templates/routing.md`
 - `templates/notes/*.md` : modèles de notes
 - `../../docs/` : guides pas à pas pour les sources avancées (`google-chat.md`, `granola-plusieurs-comptes.md`)
@@ -118,7 +119,8 @@ Pour chaque compartiment `<Racine>/<Nom>/` :
 - `_brain/routing.md` depuis `templates/routing.md`, rempli avec les signaux ;
 - `_brain/templates/` : copie des modèles de `templates/notes/` utiles à ce schéma, adaptés ;
 - les dossiers du schéma, chacun avec un `README.md` d'une ligne ;
-- `Accueil.md` : page d'entrée du vault, avec des liens vers les dossiers principaux.
+- `Accueil.md` : page d'entrée du vault, avec des liens vers les dossiers principaux ;
+- `.obsidian/graph.json` : une couleur par type de note dans la vue graphe, selon `references/couleurs-graphe.md`, à partir des types du schéma validé. Même sans Obsidian installé : les couleurs seront prêtes le jour où il l'ouvrira.
 
 **Historique** : avec `historique: sauvegardes`, crée seulement le dossier `.brain/sauvegardes/` ; chaque passage y gardera ses copies (section « Historique et annulation » du skill `ingest`). Avec `historique: git`, crée à la racine un dépôt git **local** (`git init -b main`) avec ce `.gitignore` :
 ```
@@ -157,7 +159,7 @@ Propose ensuite de **lancer tout de suite un run de test** de la tâche d'ingest
 3. vérifie avec lui : ouvre `obsidian://open?path=<chemin absolu de Accueil.md>` (encodé). Si la page d'accueil s'affiche, c'est bon ; sinon, le dossier n'a pas encore été ajouté ;
 4. pour les compartiments suivants et `_Triage/`, même chose depuis le sélecteur de coffres d'Obsidian (icône en bas à gauche, « Gérer les coffres »).
 
-Une fois les coffres ajoutés, tu peux ouvrir n'importe quelle note pour lui avec un lien `obsidian://open?path=…`. Si `obsidian: non`, rappelle qu'il peut l'installer plus tard et qu'en attendant il consulte tout en posant ses questions à Claude.
+Une fois les coffres ajoutés, montre-lui la vue graphe (`Cmd+G` ou `Ctrl+G`) et la légende des couleurs en une ligne. Tu peux aussi ouvrir n'importe quelle note pour lui avec un lien `obsidian://open?path=…`. Si `obsidian: non`, rappelle qu'il peut l'installer plus tard et qu'en attendant il consulte tout en posant ses questions à Claude.
 
 Termine en expliquant :
 - que les tâches planifiées ne tournent que si l'ordinateur est allumé et Claude ouvert, et que le run suivant rattrape ce qui a été manqué ;

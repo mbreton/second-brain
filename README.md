@@ -61,7 +61,7 @@ Conseils tirés de la pratique :
 
 ## Utiliser son second brain
 
-- **Dans Obsidian** : ouvrir un compartiment, partir de `Accueil.md`, naviguer par les fiches (personnes, projets, décisions), les rétroliens et le journal. Rechercher `- [ ]` liste les actions ouvertes.
+- **Dans Obsidian** : ouvrir un compartiment, partir de `Accueil.md`, naviguer par les fiches (personnes, projets, décisions), les rétroliens et le journal. Rechercher `- [ ]` liste les actions ouvertes. Dans la vue graphe, chaque type de note a sa couleur (personnes en bleu, projets et initiatives en vert, décisions en orange, réunions en violet, journal en gris…), et ce qui est en sommeil ou archivé apparaît en gris pâle.
 - **Avec Claude** : ouvrir une session sur le dossier du second brain et poser ses questions (« prépare mon point avec Thomas », « qu'a-t-on décidé sur la facturation ? », « quelles actions m'attendent cette semaine ? »). Le skill `interroger` répond un compartiment à la fois, en citant les notes.
 - **Enregistrer quelque chose** : « garde ça », « retiens que… » écrit dans le second brain, et Claude dit toujours dans quelle note. Les consignes sur sa façon de travailler (« réponds-moi en bref ») vont dans la mémoire de Claude, qui n'est pas dans Obsidian.
 - **Voir ou annuler un passage** : « qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin ». Chaque passage est enregistré en local, annulable sans toucher aux autres : un commit git si git est installé, sinon une sauvegarde des fichiers modifiés (30 jours). « Active l'historique complet » passe des sauvegardes à git une fois git installé.
@@ -86,6 +86,7 @@ second-brain/
   .claude-plugin/plugin.json
   skills/onboarding/SKILL.md
   skills/onboarding/references/presets-metiers.md
+  skills/onboarding/references/couleurs-graphe.md
   skills/onboarding/templates/        brain.md, state.json, schema.md, routing.md, notes/*
   skills/ingest/SKILL.md
   skills/consolidate/SKILL.md
