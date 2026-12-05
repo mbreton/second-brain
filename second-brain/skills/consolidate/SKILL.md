@@ -30,7 +30,18 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
    - les sujets qui montent (souvent mentionnés, sans note dédiée).
 7. **Évolution de la structure** : si un motif revient (par exemple « 12 notes parlent du sujet X sans note hub », « les réunions de type Y ont toujours les mêmes sections », « un dossier n'est jamais utilisé »), ajoute une proposition à `_brain/propositions.md` (date, constat, changement proposé, impact). **N'applique pas toi-même** de changement à `schema.md`.
 
+## Bilan de démarrage
+
+L'organisation proposée à l'onboarding est une hypothèse : on la vérifie à l'usage. Une seule fois, à la première consolidation qui a lieu **au moins 14 jours** après la création (`cree_le:` dans `brain.md`, sinon le plus ancien journal de `.brain/runs/`), et tant que `bilan_demarrage:` n'est pas rempli dans `brain.md`, fais pour chaque compartiment :
+- **ce qui ne sert pas** : dossiers vides ou avec 1 ou 2 notes, sections de modèle toujours vides → proposer de les retirer ou de les fusionner ;
+- **ce qui manque** : sujets, organisations ou objets mentionnés dans 5 notes ou plus sans note dédiée, notes rangées hors du schéma, réunions récurrentes sans Rituel → proposer un type ou une note hub ;
+- **les besoins non servis** : pour chaque besoin coché à l'onboarding (section « Profil » de `brain.md`), vérifie qu'il se remplit (par exemple « ce que j'ai promis » sans aucune action `@Moi`) → proposer l'ajustement qui le servirait.
+
+Écris chaque constat dans `_brain/propositions.md`, comme les propositions de structure (étape 7), avec la mention « bilan de démarrage ». Mentionne le bilan dans la synthèse (« Bilan de démarrage : 3 ajustements proposés »), puis note `bilan_demarrage: fait le AAAA-MM-JJ` dans `brain.md`. Si rien n'est à changer, dis-le : c'est aussi une bonne nouvelle.
+
 ## Si l'utilisateur est présent
+
+Si un bilan de démarrage vient d'être fait, commence par une question simple, avec des options : « Après deux semaines, est-ce que tu retrouves facilement ce que tu cherches ? » (« Oui », « Pas toujours », « Je n'ouvre pas encore mes notes »). Selon la réponse, présente les ajustements du bilan en premier, ou rappelle comment interroger son second brain.
 
 Après le traitement, présente les propositions de structure en attente, une par une, en langage simple. Si l'utilisateur accepte :
 - applique-la en suivant entièrement le skill `structure` (plan chiffré, sauvegarde, migration des notes, vérification des liens) plutôt que de modifier `schema.md` toi-même ;

@@ -4,6 +4,8 @@ racine: ~/SecondBrain
 langue: fr
 import_initial_jours: 30
 max_elements_par_source: 150
+cree_le: AAAA-MM-JJ
+bilan_demarrage:  # rempli par la consolidation, environ 2 semaines après la création
 historique: git  # git (si installé) ou sauvegardes ; choisi à l'onboarding
 obsidian: oui  # oui / non ; sans Obsidian, on consulte le second brain par Claude
 ---
@@ -13,7 +15,7 @@ obsidian: oui  # oui / non ; sans Obsidian, on consulte le second brain par Clau
 ## Profil
 - Métier : <!-- ex. consultante freelance en stratégie produit -->
 - Au quotidien : <!-- ce que la personne fait concrètement -->
-- À retrouver facilement : <!-- décisions, engagements, historique client… -->
+- À retrouver facilement : <!-- besoins cochés à l'onboarding, ex. préparer mes 1:1, retrouver les décisions, ce que j'ai promis -->
 - Centres d'intérêt / veille : <!-- sujets -->
 
 ## Compartiments

@@ -20,9 +20,9 @@ Granola · Fathom                      2. filtre le bruit                       
 
 | Skill | Rôle |
 |---|---|
-| `onboarding` | Interroge l'utilisateur sur son métier et ses contextes, détecte les connecteurs disponibles, crée les vaults, le schéma de mémoire adapté au métier et les règles de routage, fait un essai à blanc, propose la planification. |
+| `onboarding` | Regarde les 30 derniers jours de mails, d'agenda et de réunions (sans rien enregistrer) pour proposer une hypothèse sur le métier et les contextes, fait cocher les besoins, recommande une organisation illustrée par les propres exemples de l'utilisateur, puis crée les vaults, les règles de routage, fait un essai à blanc et propose la planification. |
 | `ingest` | Récupère les nouveautés de chaque source de façon incrémentale et idempotente, les route vers le bon compartiment et les structure selon le schéma. |
-| `consolidate` | Fusionne les doublons, renforce les liens, écrit la synthèse hebdo, propose des évolutions du schéma. |
+| `consolidate` | Fusionne les doublons, renforce les liens, écrit la synthèse hebdo, propose des évolutions du schéma. Environ deux semaines après la création, fait un bilan de démarrage : ce qui ne sert pas, ce qui manque, les besoins pas encore servis. |
 | `interroger` | Répond aux questions à partir des notes (prep de réunion, historique d'une décision, point sur un projet, actions ouvertes), un compartiment à la fois, en citant ses sources. |
 | `structure` | Change la structure d'un compartiment à la demande (ajouter, renommer, fusionner, scinder un dossier ou un type de note, modifier un modèle) et migre les notes existantes, avec sauvegarde et vérification des liens. |
 | `compartiments` | Après coup : voir, ajouter, renommer, fusionner, scinder ou archiver des compartiments ; modifier leurs règles (labels, agendas, domaines…) en détectant les conflits ; reclasser rétroactivement ce qui avait été mal rangé. |
@@ -41,7 +41,7 @@ Les règles restent aussi éditables à la main : chaque compartiment a un `_bra
    claude plugin install second-brain@second-brain
    ```
    Dans Cowork, ajouter le même marketplace depuis l'interface des plugins.
-3. Lancer `/second-brain:onboarding` et se laisser guider. Il commence par vérifier l'ordinateur et propose d'installer ce qui manque, sans jamais bloquer :
+3. Lancer `/second-brain:onboarding` et se laisser guider. Pas besoin de savoir comment organiser sa mémoire : Claude propose une organisation adaptée au métier, montrée avec ses propres exemples, qu'il suffit de valider. Il commence par vérifier l'ordinateur et propose d'installer ce qui manque, sans jamais bloquer :
    - **Obsidian** (recommandé, pour lire les notes) : Claude ouvre la page officielle de téléchargement, l'utilisateur installe l'application. Sans Obsidian, tout fonctionne et on consulte son second brain en posant ses questions à Claude.
    - **git** (facultatif, pour l'historique complet) : sur Mac, Claude lance la fenêtre d'installation officielle d'Apple (un clic). Sans git, chaque passage garde une copie de ce qu'il modifie dans `.brain/sauvegardes/` (30 jours) : on peut toujours voir et annuler un passage.
 4. À la fin, Claude accompagne l'ouverture de chaque compartiment dans Obsidian : « Ouvrir un dossier comme coffre », pas « Créer un coffre » (qui crée un dossier vide). La racine n'est pas un coffre. Obsidian ne permet pas d'ajouter un coffre automatiquement : ce clic reste à faire soi-même, une fois par compartiment.

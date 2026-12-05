@@ -1,11 +1,13 @@
 ---
 name: onboarding
-description: Configure le second brain Obsidian de l'utilisateur, ou ajoute un compartiment. Interroge l'utilisateur sur son métier et ses contextes, détecte les connecteurs disponibles, crée les vaults, le schéma de mémoire adapté et les règles de routage, fait un essai à blanc et propose la planification. À utiliser au premier lancement, quand l'utilisateur veut ajouter ou modifier un compartiment, ou quand il dit « configurer mon second brain ».
+description: Configure le second brain Obsidian de l'utilisateur, ou ajoute un compartiment. Regarde d'abord ses mails, son agenda et ses réunions pour comprendre son métier et ses contextes, lui propose une organisation adaptée illustrée par ses propres exemples, détecte les connecteurs disponibles, crée les vaults, le schéma de mémoire adapté et les règles de routage, fait un essai à blanc et propose la planification. À utiliser au premier lancement, quand l'utilisateur veut ajouter ou modifier un compartiment, ou quand il dit « configurer mon second brain ».
 ---
 
 # Onboarding du second brain
 
 Tu configures un second brain pour une personne **non technique**. Parle simplement, sans jargon (pas de « YAML », « frontmatter », « MCP », « curseur »). Pose peu de questions à la fois (3 maximum par message) et propose toujours une réponse par défaut.
+
+**Sois force de proposition.** L'utilisateur ne sait pas comment organiser une mémoire, et ne sait souvent pas dire ce qu'il veut retrouver. Ne lui demande jamais de concevoir : regarde ses données, fais une hypothèse, propose, et fais-lui seulement confirmer ou corriger. Quand un outil de question à choix est disponible, utilise-le, avec ta recommandation en premier ; il peut toujours répondre librement.
 
 Les fichiers de référence de ce skill se trouvent à côté de ce SKILL.md :
 - `references/presets-metiers.md` : structures de mémoire selon le métier
@@ -33,25 +35,60 @@ Deux outils rendent le second brain plus confortable, mais aucun n'est indispens
 - S'il ne veut pas d'Obsidian, note `obsidian: non` dans `brain.md` et continue.
 
 **L'historique** permet de voir et d'annuler chaque passage. Il utilise git, un outil gratuit, s'il est là. Sinon, chaque passage garde une copie de ce qu'il modifie : c'est aussi sûr, mais limité aux 30 derniers jours et un peu plus lourd sur le disque.
-- **Sur Mac**, vérifie d'abord `xcode-select -p`. S'il échoue, les outils de développement d'Apple manquent : **n'appelle surtout pas `git`**, ce qui ouvrirait une fenêtre sans explication. Propose plutôt : « Pour garder un historique complet de tes notes, macOS peut installer un petit outil gratuit d'Apple. Une fenêtre va s'ouvrir : clique sur « Installer », cela prend quelques minutes. ». S'il accepte, lance `xcode-select --install` et poursuis l'onboarding pendant l'installation, puis revérifie (`xcode-select -p`, puis `git --version`) juste avant l'étape 5.
+- **Sur Mac**, vérifie d'abord `xcode-select -p`. S'il échoue, les outils de développement d'Apple manquent : **n'appelle surtout pas `git`**, ce qui ouvrirait une fenêtre sans explication. Propose plutôt : « Pour garder un historique complet de tes notes, macOS peut installer un petit outil gratuit d'Apple. Une fenêtre va s'ouvrir : clique sur « Installer », cela prend quelques minutes. ». S'il accepte, lance `xcode-select --install` et poursuis l'onboarding pendant l'installation, puis revérifie (`xcode-select -p`, puis `git --version`) juste avant l'étape 5 (création des fichiers).
 - **Ailleurs** (Windows, Linux, ou environnement isolé de Cowork), vérifie `git --version`. Sur Windows, git est souvent présent (Git for Windows, que Claude Code utilise quand il est installé), mais pas toujours. Dans Cowork, les commandes tournent dans un environnement isolé qui a en général git. S'il manque, ne propose pas d'installation technique : passe aux sauvegardes.
 - Résultat : `historique: git` si git répond, `historique: sauvegardes` sinon (refus, échec, installation pas terminée), dans `brain.md`. Dis-lui qu'il pourra passer à git plus tard en le demandant (« active l'historique complet »).
 
-## 1. Comprendre la personne
+## 1. Faire connaissance, à partir des données
 
-Interroge l'utilisateur pour remplir la section « Profil » de `brain.md` :
-- son métier et ce qu'il fait concrètement au quotidien ;
-- ce qu'il aimerait retrouver facilement plus tard (exemples à proposer : « ce qui a été décidé avec qui », « les engagements que j'ai pris », « l'historique d'un client », « les idées et lectures sur tel sujet ») ;
-- les sujets qui l'intéressent (veille, apprentissage) ;
-- la langue des notes (par défaut, celle de la conversation).
+### 1.1 Repérer les sources
+
+Regarde quels connecteurs sont disponibles dans ta session (Gmail, Google Calendar, Google Drive, Slack, Google Chat, Granola, Fathom) et fais pour chacun un appel de lecture minimal pour vérifier qu'il répond. Le réglage détaillé des sources vient à l'étape 3. Si aucun connecteur ne répond, explique comment activer Gmail et Google Agenda dans les paramètres de Claude (Connecteurs), puis passe directement aux questions de 1.3 sans hypothèse.
+
+### 1.2 Premier aperçu (lecture seule, rien n'est écrit)
+
+Annonce-le en une phrase : « Je regarde rapidement tes 30 derniers jours (sujets de mails, rendez-vous, réunions), sans rien enregistrer, pour te proposer une organisation adaptée. ». Puis parcours, sur 30 jours, **les métadonnées seulement** :
+- mails : expéditeurs, domaines, sujets (hors promotions, réseaux sociaux, notifications automatiques ; mais note quels outils envoient des notifications : CRM, outil de recrutement, logiciel métier) ;
+- agenda : titres, récurrence, nombre de participants, domaines des participants ;
+- réunions Granola ou Fathom, canaux Slack, espaces Chat, fichiers Drive récents : titres et noms.
+
+Dégage-en un **portrait** :
+- les **contextes** : entreprises, clients, associations, vie perso (souvent un domaine email ou un label par contexte) ;
+- le **rythme** : réunions récurrentes, 1:1, comités, rendez-vous externes ;
+- les **interlocuteurs** principaux et leur rôle apparent ;
+- les **objets** qui reviennent : missions, dossiers, candidats, biens, investissements, chantiers… ;
+- le **métier probable**, avec les signaux de `references/presets-metiers.md`.
+
+Ne lis pas le corps des mails à cette étape, et ne garde rien de ce portrait en dehors de la conversation.
+
+### 1.3 Proposer une hypothèse
+
+Présente le portrait en 4 à 6 lignes, concrètes et chiffrées, puis ton hypothèse. Par exemple :
+
+> D'après tes 30 derniers jours :
+> - tu travailles pour deux structures, Acme (62 mails, 14 réunions) et Globex (18 mails) ;
+> - tu as 6 points individuels par semaine et un comité produit le lundi ;
+> - tu échanges souvent avec 3 prestataires et un cabinet de recrutement.
+>
+> J'en déduis que tu diriges une équipe chez Acme et que tu conseilles Globex. C'est bien ça ?
+
+Fais confirmer ou corriger le métier et les contextes (options : « Oui, c'est ça », une ou deux variantes plausibles, réponse libre). Demande aussi la langue des notes seulement si elle n'est pas évidente (par défaut, celle de la conversation).
+
+### 1.4 Ce qu'il veut retrouver : des cases à cocher
+
+Ne demande pas « qu'aimerais-tu retrouver ? ». Propose 4 à 6 **besoins à cocher**, tirés du tableau « Des besoins aux types de notes » et du métier retenu, ceux que les données soutiennent en premier et déjà cochés. Par exemple : « Préparer mes 1:1 et comités », « Retrouver ce qui a été décidé », « Savoir ce que j'ai promis et ce qu'on m'a promis », « Suivre mes projets ». Ajoute une question facultative sur la veille : « Des sujets que tu suis de près (lectures, apprentissages) ? », avec 2 ou 3 sujets repérés en exemple.
+
+Remplis la section « Profil » de `brain.md` avec le métier confirmé, le quotidien (le portrait, sans noms de tiers), les besoins cochés et les sujets de veille.
 
 ## 2. Définir les compartiments
 
 Explique en une phrase : « Un compartiment est un espace de mémoire séparé. Ce qui concerne le client A ne sera jamais écrit dans l'espace du client B. »
 
-Pour chaque compartiment (client, employeur, association, perso…), recueille :
+**Propose les compartiments** à partir des contextes du portrait, au lieu de demander la liste : « Je te propose 3 compartiments : Acme, Globex et Perso. ». Pour chacun, montre en une ligne les signaux déjà repérés (domaine, label, agenda, canaux), puis fais confirmer, renommer, fusionner ou retirer. Les contextes trop petits pour un compartiment (quelques mails) vont dans un compartiment existant ou sont ignorés : propose-le.
+
+Pour chaque compartiment (client, employeur, association, perso…), complète :
 - un nom court (il servira de nom de dossier, sans caractères spéciaux : `Client-Acme`) ;
-- les **signaux qui permettent de le reconnaître**, en les cherchant activement avec l'utilisateur :
+- les **signaux qui permettent de le reconnaître**, pré-remplis à partir de l'aperçu, que l'utilisateur complète ou corrige :
   - labels Gmail (en particulier ceux qui identifient les mails importés d'autres boîtes) ;
   - domaines email (`@acme.com`), adresses précises ;
   - agendas Google, y compris les agendas extérieurs incorporés au compte (nom exact, ou préfixe avec `*` pour regrouper « Acme » et « Acme - Présence ») ;
@@ -62,13 +99,13 @@ Pour chaque compartiment (client, employeur, association, perso…), recueille :
   - mots-clés (nom de projet, de produit).
 - le niveau d'isolation : `normal` (le modèle peut router sur la base du contenu quand les règles ne suffisent pas) ou `strict` (seules les règles explicites routent, le reste va au triage). Propose `strict` dès que l'utilisateur travaille pour des clients concurrents ou sur des sujets confidentiels.
 
-**Toujours vérifier sur les données**, même si l'utilisateur a été précis : les gens oublient une partie de leurs activités. Parcours les sujets et expéditeurs des 30 derniers jours de mails (hors promotions et notifications) et des rendez-vous. Regroupe ce qui ne correspond à aucun compartiment déclaré en **activités candidates** (par exemple : investissement ou business angel, missions de conseil, réseau ou associations). Propose ensuite pour chacune : nouveau compartiment, rattachement à un compartiment existant, ou ignorer.
+**Ne rien oublier** : les gens oublient une partie de leurs activités. Regroupe ce qui, dans l'aperçu, ne correspond à aucun compartiment proposé en **activités candidates** (par exemple : investissement ou business angel, missions de conseil, réseau ou associations). Propose ensuite pour chacune : nouveau compartiment, rattachement à un compartiment existant, ou ignorer.
 
 **Compartiment fourre-tout** (souvent « Perso ») : par défaut, ne lui donne pas de règle « tout ce qui reste », car il aspirerait toutes les activités non déclarées. Le reste va au triage. Si l'utilisateur le veut quand même, après avoir vu les activités candidates, accepte : mets `fourre_tout: true` et la priorité la plus basse dans son `routing.md`, et ajoute à son schéma des dossiers pour ces activités (par exemple `Investissements/`, `Conseil/`).
 
-## 3. Détecter les sources disponibles
+## 3. Régler les sources
 
-Regarde quels connecteurs sont disponibles dans ta session : outils Gmail, Google Calendar, Google Drive, Slack, Google Chat, Granola, Fathom. Pour chacun, fais un appel de lecture minimal (par exemple lister 1 élément) afin de vérifier qu'il répond.
+Les connecteurs disponibles ont été repérés en 1.1. Règle maintenant le détail de chacun.
 
 **Proposer le routage automatiquement** : liste les labels Gmail créés par l'utilisateur (pas ceux du système) et tous ses agendas.
 
@@ -101,16 +138,28 @@ Présente le résultat simplement : « Connectés : Gmail, Agenda, Slack. Non co
 
 Demande ensuite ce qu'il faut ignorer : newsletters, notifications automatiques, certains canaux Slack, labels Gmail. Propose des valeurs par défaut raisonnables (voir `templates/brain.md`).
 
-## 4. Choisir la structure de mémoire
+## 4. Proposer l'organisation des notes
 
-1. Lis `references/presets-metiers.md` et choisis le preset le plus proche du métier, ou combine-en deux.
-2. Pour chaque compartiment, adapte le preset à ce que l'utilisateur veut retrouver (étape 1) : supprime les types de notes inutiles et ajoute ceux qui manquent. Reste sobre : 5 à 8 types de notes maximum au départ. La structure s'enrichira plus tard via `consolidate`.
-3. Montre la structure proposée sous forme d'arborescence courte, avec une phrase par dossier, et fais-la valider.
+Ne fais pas concevoir la structure : **recommande-la**, illustrée par ses propres données. Quand tu viens du skill `compartiments` (ajout d'un compartiment), l'aperçu n'a pas été fait : fais d'abord l'étape 1.2 limitée aux signaux de ce compartiment.
+
+1. Pour chaque compartiment, pars du preset du métier confirmé (`references/presets-metiers.md`, ou une combinaison) et garde seulement les types qui servent un **besoin coché** ; ajoute ceux que l'aperçu rend évidents (des comités chaque semaine : Rituels ; des investissements suivis : Investissements). 5 à 8 types au maximum.
+2. Montre-la **remplie**, avec 2 ou 3 vrais exemples par dossier tirés de l'aperçu, et une phrase qui dit à quoi il lui servira, en reprenant ses besoins. Par exemple :
+
+   > **Acme**
+   > - **Personnes** : une fiche par interlocuteur (Camille Martin, Thomas Durand…) pour préparer tes 1:1.
+   > - **Rituels** : l'historique de tes réunions récurrentes (Comité produit du lundi, Point d'équipe).
+   > - **Initiatives** : où en est chaque sujet (Migration cloud, Recrutement data).
+   > - **Décisions** : ce qui a été décidé, quand et par qui.
+   > - **Journal** : un résumé par jour de ce qui s'est passé.
+
+   Un dossier sans exemple dans l'aperçu se présente comme tel (« vide pour l'instant, se remplira avec… ») ; s'il ne sert aucun besoin coché, retire-le.
+3. Présente-la comme **ta recommandation**, avec au plus une variante quand un vrai choix existe (par exemple, réunions récurrentes regroupées dans Rituels ou une note par réunion). Rassure : « Tu pourras la changer à tout moment, et chaque semaine je te proposerai des ajustements selon l'usage. ». Puis demande : « On part là-dessus ? » (options : « Oui », la variante, « Je veux changer quelque chose »).
+4. S'il veut changer quelque chose, applique sa demande et remontre seulement ce qui a changé.
 
 ## 5. Créer les fichiers
 
 Pour la racine (par exemple `~/SecondBrain`) :
-- `.brain/brain.md` depuis `templates/brain.md`, rempli ;
+- `.brain/brain.md` depuis `templates/brain.md`, rempli, avec `cree_le:` à la date du jour ;
 - `.brain/state.json` depuis `templates/state.json` (curseurs vides) ;
 - `_Triage/` : petit vault pour les éléments non routés, avec un `README.md` d'une ligne qui explique comment trier (déplacer la note, ou dire à Claude « range le triage »).
 
