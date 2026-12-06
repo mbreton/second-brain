@@ -40,7 +40,7 @@ Avant la première question, envoie ce message d'accueil (adapte-le à la langue
 
 > Je vais t'aider à mettre en place ton second brain. Compte 20 à 30 minutes. Voici comment ça va se passer :
 > 1. Je vérifie ton ordinateur (Obsidian, historique).
-> 2. Je regarde tes 30 derniers jours, sans rien enregistrer, et je te dis ce que j'en comprends.
+> 2. Tu coches les outils que tu utilises, je regarde tes 30 derniers jours sans rien enregistrer, et je te dis ce que j'en comprends.
 > 3. Tu coches ce que tu veux retrouver facilement.
 > 4. Je te propose tes espaces et leur organisation, avec tes propres exemples.
 > 5. Je crée tout et je fais un essai sans rien écrire, pour que tu vérifies le classement.
@@ -53,7 +53,7 @@ Puis, au début de chaque étape, donne un repère d'une ligne : « **Étape 3 s
 | Étape annoncée | Sections |
 |---|---|
 | 1. Ton ordinateur | 0 bis |
-| 2. Ce que je comprends de ton activité | 1.1 à 1.3 |
+| 2. Tes outils et ce que je comprends de ton activité | 1.1 à 1.3 |
 | 3. Ce que tu veux retrouver | 1.4 |
 | 4. Tes espaces et leur organisation | 2, 3 et 4 |
 | 5. Création et essai | 5 et 6 |
@@ -92,13 +92,27 @@ Deux outils rendent le second brain plus confortable, mais aucun n'est indispens
 
 ## 1. Faire connaissance, à partir des données
 
-### 1.1 Repérer les sources
+### 1.1 Les outils qu'il utilise, puis les sources
 
-Regarde quels connecteurs sont disponibles dans ta session (Gmail, Google Calendar, Google Drive, Slack, Google Chat, Granola, Fathom, HubSpot) et fais pour chacun un appel de lecture minimal pour vérifier qu'il répond. Le réglage détaillé des sources vient à l'étape 3. Si aucun connecteur ne répond, explique comment activer Gmail et Google Agenda dans les paramètres de Claude (Connecteurs), puis passe directement aux questions de 1.3 sans hypothèse.
+**Demande d'abord quels outils il utilise**, avec des cases à cocher, avant de toucher à un connecteur : il choisit ce qui entre dans son second brain, et il n'a de fenêtres d'autorisation que pour ces outils-là. Une seule question par famille, en choix multiple, dans sa langue ; l'outil de question ajoute un champ libre (« Autre ») où il tape les outils absents de la liste :
+
+| Question | Cases à cocher |
+|---|---|
+| Tes mails, ton agenda, tes fichiers et ton CRM ? | Gmail · Google Agenda · Google Drive · HubSpot |
+| Tes messageries et tes réunions enregistrées ? | Slack · Google Chat · Granola · Fathom |
+
+Ajoute sous chaque question une ligne d'aide : « Coche tout ce que tu utilises, même un peu. Un autre outil ? Tape-le dans « Autre » (Outlook, Teams, Notion, WhatsApp…). » Coche par défaut, si l'outil le permet, les outils dont le connecteur est déjà visible dans ta session (sans l'appeler). Sans outil de question, présente la même liste avec des cases `[ ]` et demande de répondre par les noms.
+
+Puis :
+- **Outils cochés** : fais pour chacun un appel de lecture minimal pour vérifier qu'il répond, en annonçant d'abord les fenêtres d'autorisation, regroupées. Un outil coché dont le connecteur manque : dis comment l'activer dans les paramètres de Claude (Connecteurs) et continue sans attendre ; il sera pris en compte au prochain passage. Google Chat demande une installation avancée : voir l'étape 3.
+- **Outils non cochés** : n'y touche pas, même si le connecteur est là. Ils restent désactivés dans `brain.md`.
+- **Outils tapés dans « Autre »** : le plugin ne lit aujourd'hui que les outils de la liste. Dis-le franchement, en une phrase par outil, avec ce qui reste possible : ses notifications par mail sont lues avec Gmail (Teams, Notion, outil de recrutement…), ses réunions apparaissent via l'agenda, ou un équivalent de la liste couvre le besoin. Note-les dans `brain.md`, section « Outils souhaités », pour qu'ils soient proposés quand le plugin les prendra en charge. Ne cherche pas à les connecter autrement.
+
+Le réglage détaillé des sources vient à l'étape 3. Si aucun outil coché ne répond, explique comment activer Gmail et Google Agenda dans les paramètres de Claude (Connecteurs), puis passe directement aux questions de 1.3 sans hypothèse.
 
 ### 1.2 Premier aperçu (lecture seule, rien n'est écrit)
 
-Annonce-le en une phrase : « Je regarde rapidement tes 30 derniers jours (sujets de mails, rendez-vous, réunions), sans rien enregistrer, pour te proposer une organisation adaptée. ». Puis parcours, sur 30 jours, **les métadonnées seulement** :
+Annonce-le en une phrase : « Je regarde rapidement tes 30 derniers jours (sujets de mails, rendez-vous, réunions), sans rien enregistrer, pour te proposer une organisation adaptée. ». Puis parcours, sur 30 jours et seulement dans les outils cochés en 1.1, **les métadonnées seulement** :
 - mails : expéditeurs, domaines, sujets (hors promotions, réseaux sociaux, notifications automatiques ; mais note quels outils envoient des notifications : CRM, outil de recrutement, logiciel métier) ;
 - agenda : titres, récurrence, nombre de participants, domaines des participants ;
 - réunions Granola ou Fathom, canaux Slack, espaces Chat, fichiers Drive récents : titres et noms ;
@@ -157,7 +171,7 @@ Pour chaque compartiment (client, employeur, association, perso…), complète :
 
 ## 3. Régler les sources
 
-Les connecteurs disponibles ont été repérés en 1.1. Règle maintenant le détail de chacun.
+Les outils cochés et leurs connecteurs ont été vérifiés en 1.1. Règle maintenant le détail de chacun, sans revenir sur ceux qu'il n'a pas cochés.
 
 **Proposer le routage automatiquement** : liste les labels Gmail créés par l'utilisateur (pas ceux du système) et tous ses agendas.
 

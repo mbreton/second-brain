@@ -38,6 +38,11 @@ Le dossier `_Triage/` reçoit tout ce qui n'a pas pu être classé avec certitud
 | HubSpot | non | portail <!-- numéro, sert aux liens -->, propriétaire <!-- identifiant de l'utilisateur, trouvé par search_owners -->. Périmètre : <!-- mes affaires et ce qui leur est associé / tout le portail --> | engagements automatiques (ouvertures de mail, séquences, visites) |
 
 <!-- Pour un 2e compte Granola : ligne « Granola (2e compte) », serveur `granola-perso`, source `granola_2` dans state.json (voir docs/granola-plusieurs-comptes.md). -->
+<!-- « Activée : oui » seulement pour les outils cochés par l'utilisateur à l'onboarding (étape 1.1) et dont le connecteur répond. -->
+
+## Outils souhaités
+<!-- Outils tapés par l'utilisateur dans « Autre » et que le plugin ne lit pas encore (ex. Outlook, Teams, Notion), avec ce qui les couvre en partie (notifications par mail, agenda). À proposer quand le plugin les prendra en charge. -->
+- 
 
 ## Agendas « présence »
 <!-- Les agendas qui ne contiennent que des marqueurs de présence ne produisent pas de note : une ligne « Présent chez <compartiment> » dans le journal du jour. -->

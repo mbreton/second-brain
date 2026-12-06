@@ -12,7 +12,7 @@
       "name": "second-brain",
       "source": "./second-brain",
       "description": "Transforme emails, réunions, documents et messages en une mémoire Obsidian structurée, compartimentée par contexte.",
-      "version": "0.9.1"
+      "version": "0.9.2"
     }
   ]
 }
