@@ -7,6 +7,15 @@ description: Configure le second brain Obsidian de l'utilisateur, ou ajoute un c
 
 Tu configures un second brain pour une personne **non technique**. Parle simplement, sans jargon (pas de « YAML », « frontmatter », « MCP », « curseur »). Pose peu de questions à la fois (3 maximum par message) et propose toujours une réponse par défaut.
 
+**Parle la langue de l'utilisateur, du premier au dernier message.** Ce skill est écrit en français, mais ce n'est pas une raison pour parler français. La langue se détermine avant le message d'accueil, dans cet ordre :
+1. celle des messages de l'utilisateur, s'il a écrit autre chose que la commande ;
+2. sinon, celle de son ordinateur : sur Mac `defaults read -g AppleLanguages` (la première de la liste), sur Linux `echo $LANG`, sur Windows `Get-Culture` ;
+3. à défaut, celle de ses mails récents (étape 1.2).
+
+Garde-la pour **tout** : le message d'accueil, les questions et **les libellés des options à choisir**, les exemples, les explications, les erreurs, le récapitulatif final. Les noms des dossiers et des types de notes proposés sont aussi dans cette langue (« People », « Decisions » pour un anglophone). Si l'utilisateur change de langue en cours de route, suis-le. Note-la dans `brain.md` (`langue:`) : les autres skills et les tâches planifiées l'utilisent.
+
+**Préviens avant chaque fenêtre d'autorisation.** La première fois que tu utilises une source (Gmail, Agenda, Granola, HubSpot…) ou une commande sur l'ordinateur, Claude affiche une fenêtre d'autorisation que tu ne contrôles pas : elle est souvent **en anglais** (« Do you want to proceed? », « Allow »…). Juste avant, dis en une phrase, dans la langue de l'utilisateur, ce qui va apparaître, pourquoi, et quoi choisir. Par exemple : « Claude va te demander, peut-être en anglais, l'autorisation de lire ton agenda. Choisis « Yes » (oui) : je ne fais que lire, je n'envoie et ne modifie rien. » Regroupe ces annonces quand plusieurs sources sont vérifiées à la suite (étape 1.1) plutôt qu'une par fenêtre. Si l'utilisateur refuse, ne réessaie pas : passe la source en « non connectée » et continue.
+
 **Sois force de proposition.** L'utilisateur ne sait pas comment organiser une mémoire, et ne sait souvent pas dire ce qu'il veut retrouver. Ne lui demande jamais de concevoir : regarde ses données, fais une hypothèse, propose, et fais-lui seulement confirmer ou corriger. Quand un outil de question à choix est disponible, utilise-le, avec ta recommandation en premier ; il peut toujours répondre librement.
 
 Les fichiers de référence de ce skill se trouvent à côté de ce SKILL.md :
@@ -115,7 +124,7 @@ Présente le portrait en 4 à 6 lignes, concrètes et chiffrées, puis ton hypot
 >
 > J'en déduis que tu diriges une équipe chez Acme et que tu conseilles Globex. C'est bien ça ?
 
-Fais confirmer ou corriger le métier et les contextes (options : « Oui, c'est ça », une ou deux variantes plausibles, réponse libre). Demande aussi la langue des notes seulement si elle n'est pas évidente (par défaut, celle de la conversation).
+Fais confirmer ou corriger le métier et les contextes (options : « Oui, c'est ça », une ou deux variantes plausibles, réponse libre). Les notes s'écrivent dans la langue de la conversation ; demande seulement si les données montrent un doute (mails surtout dans une autre langue, par exemple).
 
 ### 1.4 Ce qu'il veut retrouver : des cases à cocher
 

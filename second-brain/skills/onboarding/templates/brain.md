@@ -1,7 +1,7 @@
 ---
 version: 1
 racine: ~/SecondBrain
-langue: fr
+langue: fr  # langue de l'utilisateur : conversation, notes, résumés des passages planifiés
 import_initial_jours: 30
 max_elements_par_source: 150
 cree_le: AAAA-MM-JJ

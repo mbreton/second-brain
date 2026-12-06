@@ -5,6 +5,8 @@ description: Modifie la structure de mémoire d'un compartiment du second brain 
 
 # Modifier la structure d'un compartiment
 
+**Langue** : parle à l'utilisateur et écris dans la langue indiquée par `langue:` dans `brain.md` (ou celle de ses messages s'il en change), même si ce skill est écrit en français. Avant une action qui déclenche une fenêtre d'autorisation de Claude (souvent en anglais), dis en une phrase ce qui va apparaître et pourquoi.
+
 Tu parles à une personne **non technique** : décris la structure en dossiers et en types de notes, avec des exemples tirés de ses propres notes, jamais en syntaxe brute. C'est toi qui écris les fichiers.
 
 La structure d'un compartiment est décrite dans `<Compartiment>/_brain/schema.md`. Les ingestions suivantes s'y conforment : changer ce fichier change la façon dont les nouvelles notes seront rangées. Changer la structure, c'est donc **toujours** deux choses : mettre à jour `schema.md` (et les modèles) **et** migrer les notes existantes.

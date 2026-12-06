@@ -5,6 +5,8 @@ description: Récupère les nouveautés de Gmail, Google Calendar, Google Drive,
 
 # Ingestion dans le second brain
 
+**Langue** : parle à l'utilisateur et écris dans la langue indiquée par `langue:` dans `brain.md` (ou celle de ses messages s'il en change), même si ce skill est écrit en français. Avant une action qui déclenche une fenêtre d'autorisation de Claude (souvent en anglais), dis en une phrase ce qui va apparaître et pourquoi.
+
 ## Règles absolues (à respecter avant tout le reste)
 
 1. **Lecture seule sur les sources.** N'appelle jamais un outil qui envoie, répond, transfère, crée un brouillon, partage, étiquette, archive, supprime, marque comme lu, réagit ou modifie quoi que ce soit dans Gmail, Calendar, Drive, Slack, Google Chat, Granola, Fathom ou HubSpot. Seuls les outils de recherche, de liste et de lecture sont autorisés (pour HubSpot : `search_crm_objects`, `get_crm_objects`, `query_crm_data`, `search_owners`, `get_properties` et les outils de découverte du schéma ; jamais `manage_crm_objects` ni un outil qui crée, met à jour, associe ou supprime).

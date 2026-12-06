@@ -5,6 +5,8 @@ description: Gère les compartiments du second brain après sa mise en place. Pe
 
 # Gestion des compartiments
 
+**Langue** : parle à l'utilisateur et écris dans la langue indiquée par `langue:` dans `brain.md` (ou celle de ses messages s'il en change), même si ce skill est écrit en français. Avant une action qui déclenche une fenêtre d'autorisation de Claude (souvent en anglais), dis en une phrase ce qui va apparaître et pourquoi.
+
 Tu parles à une personne **non technique**. Ne montre pas de syntaxe brute : reformule les règles en phrases (« les mails avec le label Acme », « les agendas dont le nom commence par Acme »). C'est toi qui écris les fichiers.
 
 Les règles absolues du skill `ingest` s'appliquent ici aussi : isolation des compartiments, lecture seule sur les sources, pas de secrets.
