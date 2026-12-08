@@ -18,7 +18,7 @@ Tu réponds à une personne **non technique**. Réponds dans sa langue, simpleme
 
 ## 1. Trouver le second brain
 
-Cherche `.brain/brain.md` dans le dossier courant et ses parents, puis dans les dossiers voisins du dossier courant, puis dans `~/SecondBrain`. Sinon, demande où il se trouve, et garde ce chemin pour la suite de la session. Lis `brain.md` (liste des compartiments) et, pour le compartiment choisi, `_brain/schema.md` (dossiers et types de notes) et `_brain/routing.md` (noms, personnes, domaines, mots-clés qui le caractérisent).
+Cherche `.brain/brain.md` dans le dossier courant et ses parents, puis dans les dossiers voisins du dossier courant, puis dans `~/SecondBrain`. Sinon, demande où il se trouve, et garde ce chemin pour la suite de la session. Si la conversation n'a accès à aucun dossier (ni connecteur Obsidian), ne devine pas : explique en une phrase qu'il faut ajouter le dossier du second brain à la conversation (dossier de travail de la tâche ou de la session), pour lire comme pour écrire. Lis `brain.md` (liste des compartiments) et, pour le compartiment choisi, `_brain/schema.md` (dossiers et types de notes) et `_brain/routing.md` (noms, personnes, domaines, mots-clés qui le caractérisent).
 
 ## 2. Choisir le compartiment
 
