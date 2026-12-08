@@ -45,6 +45,8 @@ Commence par `Index.md` du compartiment : une ligne par note avec son état actu
 
 Ne cherche jamais dans `_brain/` (modèles et doublons fusionnés). Lis les notes trouvées avant de répondre ; un nom de fichier ne suffit pas.
 
+**Connecteur Obsidian** (`lecture_obsidian: oui`, ou outils d'un serveur MCP Obsidian visibles dans la session) : préfère ses outils pour la recherche plein texte ou sémantique, les rétroliens, les liens sortants et les propriétés, plus fiables qu'une recherche dans les fichiers. Limite chaque recherche au dossier du compartiment choisi. C'est aussi le seul accès au second brain dans une conversation sans accès au disque : lis alors d'abord `CLAUDE.md` à la racine du coffre et applique ses règles. N'écris **jamais** par ce connecteur, même si un outil d'écriture apparaît : « Garder la réponse » passe par les fichiers, et sans accès au disque, propose de le faire depuis une session où le plugin second-brain est installé. Si Obsidian est fermé, le connecteur ne répond pas : dis-le et propose de l'ouvrir.
+
 **Ce qui est déclassé** (politique d'éviction du skill `consolidate`) n'est pas l'état actuel. Par défaut, ne t'en sers pas pour répondre :
 - texte barré `~~…~~ (remplacé le …)` : seule la version qui le remplace compte ;
 - actions `- [-]` obsolètes ;

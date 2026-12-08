@@ -25,13 +25,13 @@ Les fichiers de référence de ce skill se trouvent à côté de ce SKILL.md :
 - `templates/CLAUDE.md` : consignes pour toute session Claude ouverte dans le second brain
 - `templates/brain.md`, `templates/state.json`, `templates/schema.md`, `templates/routing.md`
 - `templates/notes/*.md` : modèles de notes
-- `../../docs/` : guides pas à pas pour les sources avancées (`google-chat.md`, `granola-plusieurs-comptes.md`)
+- `../../docs/` : guides pas à pas pour les sources avancées (`google-chat.md`, `granola-plusieurs-comptes.md`) et pour la lecture depuis toute conversation (`obsidian-mcp.md`)
 
 ## 0. Situation de départ
 
 1. Cherche un onboarding interrompu : `.brain/onboarding-en-cours.md` dans `~/SecondBrain` (ou le chemin que l'utilisateur te donne). S'il existe, **reprends** (voir « Reprise après une interruption ») au lieu de recommencer.
 2. Cherche un second brain existant : `~/SecondBrain/.brain/brain.md` (ou le chemin que l'utilisateur te donne).
-   - S'il existe, l'onboarding est déjà fait. Pour ajouter, modifier, renommer, fusionner ou archiver un compartiment, ou pour changer ses règles, suis le skill `compartiments`. Pour reconfigurer les sources, va directement à l'étape 3. Pour installer Obsidian ou activer l'historique complet (« active l'historique complet », passage des sauvegardes à git), refais seulement l'étape 0 bis, puis suis « Historique et annulation » du skill `ingest`. Ne refais pas tout l'onboarding.
+   - S'il existe, l'onboarding est déjà fait. Pour ajouter, modifier, renommer, fusionner ou archiver un compartiment, ou pour changer ses règles, suis le skill `compartiments`. Pour reconfigurer les sources, va directement à l'étape 3. Pour brancher le second brain sur Claude Desktop par Obsidian (« branche mon second brain sur Claude »), fais seulement la proposition « Lire le second brain depuis n'importe quelle conversation » de l'étape 7. Pour installer Obsidian ou activer l'historique complet (« active l'historique complet », passage des sauvegardes à git), refais seulement l'étape 0 bis, puis suis « Historique et annulation » du skill `ingest`. Ne refais pas tout l'onboarding.
    - Sinon, c'est un premier onboarding : commence par **annoncer le déroulé** (ci-dessous), puis demande où créer le second brain. Par défaut, `~/SecondBrain`. Si l'utilisateur utilise iCloud Drive ou Obsidian Sync pour ses vaults, propose un dossier synchronisé. Crée aussitôt `<racine>/.brain/onboarding-en-cours.md` (voir « Reprise après une interruption »).
 
 ### Annoncer le déroulé
@@ -281,6 +281,8 @@ Propose ensuite de **lancer tout de suite un run de test** de la tâche d'ingest
 4. pour les compartiments suivants et `_Triage/`, même chose depuis le sélecteur de coffres d'Obsidian (icône en bas à gauche, « Gérer les coffres »).
 
 Une fois les coffres ajoutés, montre-lui le tableau de bord et la page « Actions ouvertes », puis la vue graphe (`Cmd+G` ou `Ctrl+G`) et la légende des couleurs en une ligne. Tu peux aussi ouvrir n'importe quelle note pour lui avec un lien `obsidian://open?path=…`. Si `obsidian: non`, rappelle qu'il peut l'installer plus tard et qu'en attendant il consulte tout en posant ses questions à Claude.
+
+**Lire le second brain depuis n'importe quelle conversation** (proposition facultative, seulement si `obsidian: oui` et si l'utilisateur se sert de Claude Desktop) : explique en deux phrases que le plugin Obsidian « MCP Connector » permet à toute conversation de Claude de chercher dans ses notes avec les liens et la recherche d'Obsidian, en **lecture seule**, et que les mises à jour continuent de passer par le second brain. Précise les limites : Obsidian doit être ouvert, et c'est un plugin d'un développeur indépendant. S'il accepte, accompagne-le pas à pas avec `../../docs/obsidian-mcp.md` : c'est **lui** qui installe le plugin et l'extension (tu ne télécharges et n'exécutes rien, et ne modifies aucun fichier d'Obsidian ni ses préférences Claude). Vérifie avec lui que le jeton n'expose que des outils de lecture. Note `lecture_obsidian: oui` (ou `non`) dans `brain.md`. S'il hésite, dis-lui qu'il pourra le demander plus tard (« branche mon second brain sur Claude »).
 
 Termine en expliquant :
 - que les tâches planifiées ne tournent que si l'ordinateur est allumé et Claude ouvert, et que le run suivant rattrape ce qui a été manqué ;
