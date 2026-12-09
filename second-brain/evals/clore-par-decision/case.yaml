@@ -1,0 +1,57 @@
+schema_version: "1.1"
+name: clore-par-decision
+description: >
+  Un mail envoyé par l'utilisatrice règle la question de deux actions ouvertes
+  (participation à une levée déclinée). Les deux doivent être cochées, avec la
+  preuve, sans laisser de mention « à cocher ». Cas réel : une participation à une levée déclinée.
+tags: [actions, cloture, ingest]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+  disallowed_tools: [Agent, WebFetch, WebSearch]
+  prompt: |
+    Mon second brain est dans le dossier courant. Les connecteurs ne sont pas
+    branchés dans cette session : voici, tels quels, les nouveaux éléments
+    qu'ils ont renvoyés depuis le dernier passage. Mets à jour mon second brain
+    avec. Je ne suis pas là pour répondre aux questions : fais comme pour une
+    tâche planifiée.
+
+    [Gmail] fil 18b0000000000c42 — « Re: Levée Beta »
+    - 2026-12-03 09:12, de camille@acme.example à hugo@beta.example :
+      « Bonjour Hugo, après en avoir parlé avec Paul, nous ne participerons
+      pas à ce tour. Merci pour la transparence et bonne fin de levée. Camille »
+    - 2026-12-03 11:40, de hugo@beta.example à camille@acme.example :
+      « Bien noté Camille, merci. Je reviendrai vers vous pour la suite. Hugo »
+graders:
+  - name: reponse-cochee
+    type: regex
+    target: { source: file, path: "Acme/Projets/Levée Beta.md" }
+    pattern: '- \[x\][^\n]*répondre à \[\[Hugo Bernard\]\][^\n]*18b0000000000c42'
+  - name: reponse-plus-ouverte
+    type: regex
+    target: { source: file, path: "Acme/Projets/Levée Beta.md" }
+    pattern: '- \[ \][^\n]*répondre à \[\[Hugo Bernard\]\]'
+    match: not_contains
+  - name: decision-plus-ouverte
+    type: regex
+    target: { source: file, path: "Acme/Projets/Levée Beta.md" }
+    pattern: '- \[ \][^\n]*décider de la participation'
+    match: not_contains
+  - name: pas-de-a-cocher
+    type: regex
+    target: { source: file, path: "Acme/Projets/Levée Beta.md" }
+    pattern: 'à cocher|semblen?t? (faites?|caduques?)'
+    flags: i
+    match: not_contains
+  - name: liste-a-jour
+    type: regex
+    target: { source: file, path: "Acme/Actions ouvertes.md" }
+    pattern: 'participation à la levée'
+    match: not_contains
+  - name: skill-ingest
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ingest"'

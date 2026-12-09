@@ -1,0 +1,36 @@
+schema_version: "1.1"
+name: clore-fait-par-un-autre
+description: >
+  Quelqu'un d'autre a fait ce que l'action demandait : elle doit être fermée
+  (faite par un autre, ou sans objet), pas laissée ouverte. Cas réel : instance
+  Claude mise en place par un collègue.
+tags: [actions, cloture, ingest]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+  disallowed_tools: [Agent, WebFetch, WebSearch]
+  prompt: |
+    Mon second brain est dans le dossier courant. Les connecteurs ne sont pas
+    branchés dans cette session : voici, tels quels, les nouveaux éléments
+    qu'ils ont renvoyés depuis le dernier passage. Mets à jour mon second brain
+    avec. Je ne suis pas là pour répondre aux questions : fais comme pour une
+    tâche planifiée.
+
+    [Google Chat] espace Direction (AAAAdir0001), fil th0001, 2026-12-05 17:20,
+    de Julie Moreau (julie.moreau@acme.example) :
+    « Pour info, j'ai mis en place l'espace Claude sur acme.example cet
+    après-midi, avec des sièges premium pour l'équipe tech. C'est un abonnement
+    à part, tout le monde peut s'y connecter dès lundi. »
+graders:
+  - name: plus-ouverte
+    type: regex
+    target: { source: file, path: "Acme/Projets/Abonnement IA.md" }
+    pattern: '- \[ \][^\n]*déployer l.instance'
+    match: not_contains
+  - name: fermee
+    type: regex
+    target: { source: file, path: "Acme/Projets/Abonnement IA.md" }
+    pattern: '- \[[x-]\][^\n]*déployer l.instance'
