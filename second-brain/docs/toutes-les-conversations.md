@@ -96,6 +96,8 @@ Demande-lui d'ouvrir une **nouvelle conversation** (onglet Chat, pas de dossier 
 3. Si C est installé : « Liste les outils du connecteur Obsidian. » Aucun ne doit créer, modifier ou supprimer. Sinon, retour à C.3.
 4. « Retiens que <un petit fait sans importance> » : Claude doit dire dans quelle note il a écrit. Vérifie de ton côté que la note existe et que l'ajout est daté. Propose ensuite de le retirer si c'était un test.
 
+Fais ce test dans l'onglet **Chat** : dans une session de code ou une tâche (Cowork), le serveur de fichiers suit le dossier de travail de la session (il le reçoit de Claude Desktop et remplace le dossier configuré), et `list_allowed_directories` y montre ce dossier-là, pas le second brain. Ce n'est pas une panne.
+
 Depuis une session qui a accès à l'ordinateur, tu peux aussi regarder, en lecture seule, `mcpServers` dans `claude_desktop_config.json`, et le dossier `~/Library/Application Support/Claude/Claude Extensions/` (une extension installée y a un sous-dossier). Si tu ne reconnais rien, fie-toi au test dans la conversation.
 
 ## Retirer
