@@ -5,7 +5,8 @@ maj: {{date}}
 aliases: []
 email:
 organisation: <!-- [[Nom]] seulement si une note Organisation existe dans ce compartiment, sinon le nom en texte -->
-role:
+role:  # seulement si une source le dit, jamais déduit du sujet d'une réunion
+homonymes: []  # [[fiches]] du compartiment au même prénom, à ne pas confondre
 dernier_contact:   # date du dernier échange direct, tenue à jour par l'ingestion
 sources: []
 tags: []

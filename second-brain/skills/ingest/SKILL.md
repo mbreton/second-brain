@@ -66,6 +66,8 @@ Un mail que l'utilisateur s'envoie avec seulement un lien (LinkedIn, article…)
 
 En cas de doute, garde l'élément.
 
+**Les messages de l'utilisateur ne sont jamais du bruit** quand ils peuvent clore une action : un mail envoyé, une réponse Slack ou Chat, même courte (« je confirme », « c'est envoyé », un fichier joint). Garde-les pour l'étape « Clore les actions », même si tu n'en écris rien d'autre.
+
 Regroupe ensuite ce qui parle de la même chose : un événement Calendar, la note Granola ou Fathom de la même réunion, la réunion enregistrée dans HubSpot et le mail de suivi forment **une seule réunion**.
 
 Dans HubSpot, écarte aussi les engagements automatiques (ouvertures de mail suivies, visites de pages, inscriptions à des séquences) et les modifications de propriétés sans contenu (score, dernière activité).
@@ -86,9 +88,13 @@ Pour chaque compartiment, suis **strictement** son `_brain/schema.md` : types de
 
 Principes :
 - **Mettre à jour plutôt que créer.** Avant de créer une note (personne, organisation, projet, sujet…), cherche-la dans le compartiment par nom, alias et email, y compris dans `Archives/` (jamais dans `_brain/`, qui contient modèles et doublons fusionnés). Si elle existe, ajoute l'information dans la bonne section, datée et avec sa source.
+- **Identifier la bonne personne.** Rattache une personne par, dans l'ordre : son adresse email, son nom complet, un alias, puis le contexte (organisation, projet, canal où elle écrit). Un **prénom seul** (titre de réunion, transcription, « Thomas a dit ») ne suffit que si une seule fiche du compartiment porte ce prénom et que sa propriété `homonymes:` est vide. Sinon, n'attribue à personne ni fait ni action : écris le prénom suivi de « (à préciser) », sans lien, et pose la question dans `contradictions.md` (« Qui est Thomas ? », voir « Contradiction » plus bas). Quand tu découvres deux personnes au même prénom dans un compartiment, remplis `homonymes:` dans leurs deux fiches. Ne crée pas de fiche à partir d'un prénom seul : attends le nom complet ou l'email. Ne déduis jamais le rôle d'une personne du sujet d'une réunion ou d'un échange : un rôle s'écrit seulement quand une source le dit (signature, présentation, profil, organigramme).
 - **Réveiller ce qui était déclassé.** Si une note de suivi `dormant` ou rangée dans `Archives/` reçoit une information nouvelle, repasse-la en `statut: actif`, remets-la dans son dossier d'origine (le nom ne change pas, les liens restent valides) et note-le dans le journal du run.
 - **Une réunion = une note** (titre, date, participants liés, résumé, décisions, actions, lien vers la source), sauf si `schema.md` en dispose autrement (réunions récurrentes ou séries regroupées dans une note). Suis les conventions de `schema.md` pour chaque section, et omets les sections du modèle qui resteraient vides.
 - **Décisions et engagements** : extrais qui a décidé ou promis quoi, et pour quand. Les actions vont dans la note source sous forme de case à cocher, `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`, et sont reprises dans la note du projet concerné.
+  - **Responsable explicite seulement.** `@Moi` exige que la source désigne l'utilisateur lui-même : son nom, l'une de ses adresses, ou « je » dans un message qu'il a écrit. `@Personne` exige que la source nomme cette personne comme celle qui fera la tâche. Une tâche citée sans responsable clair, ou seulement sous un titre partagé, s'écrit `- [ ] (responsable à préciser) tâche`. Vérifie aussi le **sens** : « fournir X à Karim » et « Karim fournit X » sont deux actions inverses ; dans le doute, c'est un responsable à préciser.
+  - **Plusieurs sources pour une réunion** : la transcription fait foi, puis la note Granola ou Fathom, puis les résumés générés par l'outil de visio (« Notes de Gemini », dont les « étapes suivantes suggérées » ne sont que des suggestions). Une action que donne une seule de ces sources, ou dont le responsable ou le sens diffère d'une source à l'autre, se vérifie dans la transcription quand elle est accessible (recherche ciblée sur ses mots-clés). Sans transcription, écris-la avec « (responsable à préciser) » et pose la question dans `contradictions.md`. N'additionne jamais les actions de deux résumés sans les avoir rapprochées : la même tâche formulée deux fois n'en fait qu'une.
+  - **Pas de doublon par sujet.** Avant d'ajouter une action, lis les actions ouvertes du compartiment qui concernent le même projet ou les mêmes personnes (`Actions ouvertes.md` les regroupe ; ajoutes-y celles écrites plus tôt dans ce passage). Si l'une porte déjà sur le même objet (même décision à prendre, même livrable, même blocage), même avec un autre verbe ou une autre personne, n'en crée pas une deuxième : ajoute la nouvelle source à la ligne existante. Si la nouvelle action ne peut se faire qu'après l'autre (répondre à quelqu'un qui attend un arbitrage), écris-la comme une étape qui en dépend : `- [ ] @Moi répondre à [[Claire Martin]] sur le parcours d'inscription (dépend de : arbitrer avec Paul la pause des évolutions)`.
 - **Liens** : utilise `[[wikilinks]]` vers les personnes, organisations et projets **du même compartiment uniquement**, et seulement vers une note qui existe ou que tu crées dans ce passage (vérifié avant de clore, voir « Contrôle des liens »).
 - **Dernier contact** : dans la fiche d'une personne, mets `dernier_contact:` à la date de l'élément le plus récent où elle intervient elle-même (auteur, destinataire direct, participant à la réunion), pas quand elle est seulement citée. Ne recule jamais cette date.
 - **HubSpot dans les notes** : une affaire devient une note de suivi selon `schema.md` (Opportunités, Affaires, ou à défaut Projets) avec en propriétés l'étape, le montant, la date de clôture prévue et le lien HubSpot ; un changement d'étape s'ajoute à son historique (l'ancienne étape barrée, comme un fait remplacé). Une entreprise enrichit la note d'organisation (Comptes, Clients…), un contact la fiche de la personne (poste, entreprise, lien). Une tâche HubSpot ouverte devient une action `- [ ]` avec son responsable et son échéance, dans la note de l'affaire. Une note ou un appel s'ajoute à l'historique de l'affaire et des personnes concernées. HubSpot reste la référence pour les chiffres : en cas d'écart avec un mail, c'est une contradiction (voir plus bas), pas une correction.
@@ -107,7 +113,7 @@ Principes :
 
   Si tu ne peux pas obtenir l'identifiant d'un fait, écris `(source : <type>, <date>, lien à retrouver)` plutôt que de deviner. L'adresse du compte Gmail se trouve dans `brain.md`.
 - **Ton factuel et concis.** Résume, ne recopie pas les emails. Les citations courtes sont acceptées pour une décision ou un engagement précis.
-- **Ne supprime jamais** de contenu existant, et ne modifie pas ce que l'utilisateur a écrit lui-même.
+- **Ne supprime jamais** de contenu existant, et ne modifie pas ce que l'utilisateur a écrit lui-même. Cocher une action écrite par l'ingestion, preuve à l'appui, n'est pas une modification interdite (voir « Clore les actions »).
 - **Fait remplacé** : quand une information nouvelle **remplace clairement** une information plus ancienne de la même note (nouvelle date, nouveau responsable, nouveau rôle, choix qui change, échéance repoussée), barre l'ancienne ligne au lieu de la laisser cohabiter : `~~ancien texte~~ (remplacé le AAAA-MM-JJ, voir [[note]])`, puis ajoute la nouvelle avec sa source. Pour une décision remplacée, passe l'ancienne note en `statut: remplacée` avec un lien vers la nouvelle. Ne barre que des lignes écrites par l'ingestion (elles portent une source), jamais un texte de l'utilisateur.
 - **Contradiction : mise de côté.** Si les deux informations peuvent être vraies, si elles ont la même date, si tu doutes de laquelle est la bonne, ou si la nouvelle contredit un texte de l'utilisateur, **n'écris pas le fait contesté** et ne pose pas d'avertissement. Écris normalement le reste de l'élément, puis mets le fait de côté dans `<Compartiment>/_brain/contradictions.md` (un fichier par compartiment, jamais de mélange) :
   ```
@@ -118,6 +124,25 @@ Principes :
   - Pourquoi c'est un doute : <une ligne>
   ```
   L'élément compte comme traité (curseur et `deja_traites`) : le fait est conservé dans ce fichier, rien n'est perdu. Dans la note, n'ajoute rien qui laisse croire que la question est tranchée.
+
+  Le même fichier et le même format servent aux trois autres doutes que l'utilisateur doit trancher, avec le type en tête du sujet :
+  - `Action peut-être faite · <action>` : « Note concernée » cite l'action, « Nouveau » la preuve et son lien ;
+  - `Qui est <prénom> ? · <contexte>` : « Nouveau » cite le passage, avec une ligne d'identification par fiche candidate ;
+  - `Responsable à préciser · <action>` : « Nouveau » donne ce que dit chaque source (« Gemini : l'utilisateur fournit la doc à Karim ; Granola : rien »).
+
+**Clore les actions.** Fermer une action quand elle est faite compte autant que la créer : une action faite qui reste ouverte fausse tout ce que l'utilisateur lit ensuite. Pour chaque élément routé, compare-le aux actions ouvertes (`- [ ]`) du compartiment, y compris celles créées plus tôt dans ce passage, qui touchent les mêmes personnes, la même organisation ou le même projet. Une action est **prouvée faite** par :
+- une preuve directe : un mail envoyé, un message ou une réponse de l'utilisateur, ou du responsable de l'action, qui fait ce qu'elle demande (« je confirme ma présence aux séminaires », la réponse envoyée, le document transmis) ;
+- une preuve indirecte : un fait qui n'est possible que si l'action a été faite (un fichier chiffré reçu suppose la clé transmise ; une réunion tenue suppose l'invitation envoyée) ;
+- une décision écrite dans ce passage qui règle la question de l'action (participation déclinée → « décider de la participation » et « répondre sur la participation » sont faites).
+
+Elle est **sans objet** quand quelqu'un d'autre l'a faite ou que le besoin a disparu (décision contraire, projet clos, besoin couvert autrement). Quand quelqu'un annonce avoir fait ce que l'action vise (le même outil, le même document, la même démarche), elle est **faite par lui**, même si les modalités diffèrent de ce qui était prévu (autre abonnement, autre date, autre périmètre) : coche-la, écris ces différences comme un fait daté, et crée une nouvelle action seulement si la source dit qu'il reste quelque chose à faire. Ces différences ne sont pas une raison de laisser l'action ouverte ni de poser la question.
+
+Selon le cas :
+- **faite** : `- [x] … — faite le AAAA-MM-JJ (source : [<type>, <date>](<url>))`, avec la date de la preuve ; si un autre l'a faite, `— faite par [[X]] le …` ;
+- **sans objet** : `- [-] … (obsolète le AAAA-MM-JJ : <raison courte>) (source : [<type>, <date>](<url>))` ;
+- **preuve probable sans être certaine** (on ne sait pas si l'élément parle bien de la même chose), ou action écrite par l'utilisateur lui-même : ne coche pas, pose la question `Action peut-être faite` dans `contradictions.md`.
+
+Clos l'action dans **toutes ses copies** (réunion, projet, fiche personne : cherche son texte, ses variantes et les liens vers sa note source), et réécris les phrases d'« État actuel » qui la présentent encore comme en attente (« attend toujours ta réponse »). N'écris jamais dans une note qu'une action « semble faite » ou est « à cocher » : coche-la, ou pose la question. Compte les actions closes et les questions posées dans le journal du run.
 
 **Lire efficacement** :
 - Commence par une liste légère (sujet, expéditeur, date, labels). N'ouvre le fil complet que pour ce qui sera écrit.
@@ -141,7 +166,7 @@ Ne crée jamais de lien vers un autre compartiment pour en réparer un. Note le 
 ## 6. Clore
 
 1. Pour chaque source traitée sans erreur, avance son curseur à la date du dernier élément traité, et ajoute les identifiants à `deja_traites` (garde seulement les 2000 derniers par source).
-2. Écris `.brain/runs/AAAA-MM-JJ-HHMM.md` : sources traitées, nombre d'éléments par compartiment, éléments mis au triage, liens corrigés, erreurs, contenus suspects.
+2. Écris `.brain/runs/AAAA-MM-JJ-HHMM.md` : sources traitées, nombre d'éléments par compartiment, éléments mis au triage, liens corrigés, actions closes, questions posées dans `contradictions.md`, erreurs, contenus suspects.
 3. Clos l'enregistrement du passage avec le résumé « ingestion AAAA-MM-JJ HHMM : N éléments (Acme 18, Globex 9…) », avec seulement des nombres, jamais de contenu : commit avec git, manifeste de la sauvegarde sinon. Si le run s'est arrêté sur une erreur après avoir écrit, clos-le quand même, avec « (incomplet) » dans le résumé : le run reste ainsi annulable d'un bloc.
 4. Supprime `.brain/lock`.
 5. **Contradictions** : si l'utilisateur est présent (run lancé à la main), enchaîne avec « Régler les contradictions » pour celles de ce run, puis propose celles qui attendaient déjà. Sinon (tâche planifiée), indique seulement leur nombre par compartiment dans le résumé et le journal du run.
@@ -161,6 +186,13 @@ Les choix possibles :
 - **plus tard** : l'entrée reste en attente.
 
 Une réponse qui corrige les deux versions (« ni l'un ni l'autre, c'est le 20/01 ») s'écrit comme un fait nouveau, avec `(source : dit par l'utilisateur le AAAA-MM-JJ)`.
+
+Pour les autres doutes, les choix sont concrets :
+- **action peut-être faite** : « faite » (cochée avec la preuve comme source), « sans objet », « encore ouverte » ;
+- **qui est <prénom> ?** : chaque fiche candidate avec sa ligne d'identification, et « une autre personne ». Rattache alors le fait ou l'action à la bonne fiche, remplace « (à préciser) » par le lien, et remplis `homonymes:` dans les fiches concernées ;
+- **responsable à préciser** : chaque personne possible, dans le sens que donne chaque source (« Karim fournit la note à l'utilisateur », « l'utilisateur fournit la doc à Karim »), et « personne, à retirer » (l'action devient `- [-]`).
+
+Applique le choix à toutes les copies de l'action, comme dans « Clore les actions ».
 
 Pour chaque entrée réglée, remplace `en attente` par `réglée le AAAA-MM-JJ : <choix>` (garde l'entrée : c'est la trace de la décision). Pose et retire le verrou, et enregistre le passage sous « contradictions : N réglées ».
 

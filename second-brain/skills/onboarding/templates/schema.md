@@ -29,7 +29,8 @@ version: 1
 ## Conventions
 - Liens `[[...]]` vers les personnes, organisations et projets à chaque mention.
 - Source : chaque fait se termine par `(source : [<type>, <date>](<url>))`, un lien vers le mail, le message, la réunion ou le fichier d'origine. La propriété `sources` liste ces mêmes liens, cliquables.
-- Actions : `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`. Faite : `- [x]`. Obsolète (abandonnée sans être faite) : `- [-] … (obsolète le AAAA-MM-JJ)`.
+- Actions : `- [ ] @Personne tâche (échéance AAAA-MM-JJ)`, avec le responsable que la source nomme ; sinon `- [ ] (responsable à préciser) tâche`. Étape qui attend une autre action : `(dépend de : …)`. Faite : `- [x] … — faite le AAAA-MM-JJ (source : …)`, la preuve en source. Obsolète (abandonnée sans être faite, ou faite par un autre) : `- [-] … (obsolète le AAAA-MM-JJ : raison)`. Une action se clôt dans toutes ses copies (réunion, projet, fiche).
+- Personnes : fiche `Prénom Nom`, jamais un prénom seul ; deux personnes au même prénom se signalent par `homonymes:` dans leurs fiches.
 - Fait remplacé : `~~ancien texte~~ (remplacé le AAAA-MM-JJ, voir [[note]])`.
 - Notes de suivi (projets et équivalents) : `statut: dormant` après 90 jours sans activité, rangées dans `Archives/` après 180 jours.
 - Tags thématiques : <!-- #produit #pricing … -->

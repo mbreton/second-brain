@@ -1,6 +1,6 @@
 ---
 name: interroger
-description: Répond aux questions de l'utilisateur à partir de son second brain Obsidian, compartiment par compartiment, en citant les notes utilisées. Prépare une réunion, retrace une décision, fait le point sur une personne, un projet ou une période, liste les actions ouvertes. À utiliser quand l'utilisateur pose une question sur son travail ou sa vie passée (« qu'est-ce qui a été décidé sur… », « prépare mon point avec… », « où en est… », « quelles actions m'attendent… », « que s'est-il passé la semaine dernière chez… »), ou dit « demande à mon second brain », « garde ça », « retiens que… ».
+description: Répond aux questions de l'utilisateur à partir de son second brain Obsidian, compartiment par compartiment, en citant les notes utilisées. Prépare une réunion, retrace une décision, fait le point sur une personne, un projet ou une période, liste les actions ouvertes et fait leur revue (ce qui est fait, sans objet, mal attribué). À utiliser quand l'utilisateur pose une question sur son travail ou sa vie passée (« qu'est-ce qui a été décidé sur… », « prépare mon point avec… », « où en est… », « quelles actions m'attendent… », « qu'est-ce que je peux cocher ? », « que s'est-il passé la semaine dernière chez… »), ou dit « demande à mon second brain », « garde ça », « retiens que… ».
 ---
 
 # Interroger le second brain
@@ -40,7 +40,8 @@ Commence par `Index.md` du compartiment : une ligne par note avec son état actu
 - **actions** : lignes `- [ ]` (ouvertes), `- [x]` (faites) et `- [-]` (obsolètes, abandonnées sans être faites). Pour les lire :
   - **responsable** : `@Personne`, ou une ligne qui commence par « Prénom : » ou « Organisation : ». Seules les lignes `@Moi`, ou sans aucun responsable, sont à l'utilisateur ;
   - **échéance** : la date après « échéance », ou une date seule entre parenthèses en fin de ligne, sauf si elle suit « demandé le » (c'est alors une date de demande). « Semaine du X » va du X au X+6 ;
-  - **doublons** : la même action est souvent recopiée dans la réunion, le projet et la fiche personne. Fusionne-les en une ligne avec plusieurs liens ;
+  - **doublons** : la même action est souvent recopiée dans la réunion, le projet et la fiche personne. Fusionne-les en une ligne avec plusieurs liens. Fais de même pour deux actions qui portent sur le même objet (même décision, même livrable, même blocage) sous des formulations différentes, et montre celle qui dépend de l'autre comme une étape (« répondre à Claire, après l'arbitrage avec Paul ») ;
+  - **à préciser** : une action `(responsable à préciser)` n'est ni à l'utilisateur ni à un autre. Liste-la à part et propose de trancher ;
 - **texte libre** : recherche par mots-clés (et leurs variantes) sur tout le compartiment, en dernier recours.
 
 Ne cherche jamais dans `_brain/` (modèles et doublons fusionnés). Lis les notes trouvées avant de répondre ; un nom de fichier ne suffit pas.
@@ -72,6 +73,7 @@ Utilise-les quand la question porte sur le passé (« qu'avait-on décidé avant
   - **en retard** (échéance passée). Au-delà de 10, regroupe-les par projet et donne le total. Si une note plus récente laisse penser qu'une action est faite, écris « probablement faite (voir [[note]]) » ;
   - **sans échéance** : donne seulement leur nombre et propose de les lister.
 - **Période** (« la semaine dernière chez X ») : Journal et Synthèses de la période, regroupés par thème plutôt que jour par jour.
+- **Revue des actions** (« fais le point sur mes actions », « qu'est-ce que je peux cocher ? », « ménage dans mes actions ») : pour chaque action ouverte `@Moi`, sans responsable ou `(responsable à préciser)`, de plus de 7 jours, cherche une preuve qu'elle est faite ou sans objet (critères de « Clore les actions » du skill `ingest`) : d'abord dans les notes plus récentes du compartiment, puis, si l'utilisateur l'accepte, directement dans les sources, **en lecture seule**, depuis la date de l'action : ses mails envoyés, ses messages Slack et Chat, les réunions suivantes. Présente-les par lots de 10 au plus, chacune avec une proposition (« faite le 03/12 : réponse envoyée [lien] », « sans objet : fait par Julie », « toujours ouverte », « mal attribuée ? », « même sujet que … ») et laisse l'utilisateur valider, corriger ou passer. Applique ensuite ce qui est validé comme dans « Garder la réponse », preuve en source. Termine par le nombre d'actions closes. Une correction d'identité (« ce n'est pas ce Thomas-là ») s'applique aussi aux fiches, voir plus bas.
 - **Rédiger** (mail, compte rendu, message) : utilise uniquement le compartiment du destinataire, et montre le brouillon. Tu n'envoies jamais rien toi-même.
 
 ## Garder la réponse
@@ -89,6 +91,8 @@ Si l'utilisateur veut conserver une prep, une synthèse ou un fait (« garde ça
 - écris dans le compartiment interrogé, selon `schema.md` : nouvelle note ou ajout à une note existante, jamais d'écrasement ;
 - ajoute la date, et indique l'origine : `(source : synthèse du AAAA-MM-JJ)`, ou `(source : dit par l'utilisateur le AAAA-MM-JJ)`. Une synthèse reprend les liens de source des faits qu'elle utilise ;
 - mets à jour la ligne de la note dans `Index.md` ;
+- si l'écriture touche une action (faite, abandonnée, mal attribuée, inversée, fusionnée avec une autre) : applique-la à **toutes ses copies** (réunion, projet, fiche personne), réécris les phrases d'« État actuel » qui la présentent encore comme en attente, puis régénère `Actions ouvertes.md` (format dans `references/index-et-tableaux.md` du skill `onboarding`). Une action faite se coche `- [x] … — faite le AAAA-MM-JJ`, avec la preuve en source si l'utilisateur en donne une ;
+- si l'utilisateur corrige l'identité d'une personne (« ce n'est pas le même Thomas ») : rattache les faits et les actions à la bonne fiche et remplis `homonymes:` dans les deux ;
 - enregistre le passage sous « ajout manuel : <note> » (commit git ou sauvegarde, voir « Historique et annulation » du skill `ingest`). Par une extension de fichiers, sans commande possible : avec `historique: git`, n'essaie pas de commiter, la prochaine ingestion enregistrera l'ajout comme « modifications manuelles » ; avec `historique: sauvegardes`, fais la sauvegarde avec ses outils (copie `avant/` lue puis écrite, manifeste), sans empreinte ;
 - **dis toujours où tu as écrit**, avec le compartiment et le lien de la note : « Ajouté à [[Florian Chauviere]], section Historique, dans Lore. »
 

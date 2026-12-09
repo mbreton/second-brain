@@ -18,12 +18,16 @@ Lis `.brain/brain.md`, puis traite **chaque compartiment séparément** : termin
 ## Pour chaque compartiment
 
 1. **Doublons** : repère les notes qui décrivent la même entité (même email, nom proche, alias). Fusionne-les dans la plus ancienne (les `README.md` et `Accueil.md` ne sont jamais des doublons ; l'ancienne note va dans `_brain/archive/`), ajoute l'autre nom en alias, garde tous les liens de source (`sources:` et liens `(source : …)`) des deux notes, remplace les liens vers la note fusionnée, puis déplace celle-ci dans `_brain/archive/` (ne la supprime pas).
+   **Homonymes** : à l'inverse, deux fiches au même prénom sont deux personnes distinctes (adresses ou organisations différentes) : ne les fusionne pas, remplis `homonymes:` dans les deux, et relis les faits et actions rattachés à chacune par un prénom seul. Ceux dont la source ne permet pas de trancher deviennent une question « Qui est <prénom> ? » dans `_brain/contradictions.md` (format du skill `ingest`). Une fiche nommée d'un prénom seul dont le nom complet apparaît maintenant dans les sources est renommée `Prénom Nom`, avec l'ancien nom en alias.
 2. **Liens** :
    - manquants : quand une note mentionne en texte brut une personne, une organisation ou un projet qui a sa propre note, transforme la mention en `[[lien]]` ;
    - cassés : applique à tout le compartiment le « Contrôle des liens » du skill `ingest` ;
    - index : vérifie qu'`Index.md` a une ligne par note (hors Journal et Synthèses) et aucune ligne vers une note disparue, et que les résumés reflètent l'état actuel. Régénère `Actions ouvertes.md`.
 3. **Fiches vivantes** : pour chaque projet et chaque personne-clé modifiés cette semaine, mets à jour la section « État actuel » en 3 à 5 lignes (où on en est, prochaines étapes, points ouverts), à partir des notes datées.
-4. **Actions** : liste les actions ouvertes (`- [ ]`) dont l'échéance est passée ou qui ont plus de 14 jours.
+4. **Actions** :
+   - **clôture rattrapée** : rapproche chaque action ouverte des notes plus récentes du compartiment, avec les critères de « Clore les actions » du skill `ingest` (preuve directe, preuve indirecte, décision qui règle la question, fait par un autre). Clos celles dont la preuve est certaine, sur toutes leurs copies, la preuve en source ; pose les autres en question `Action peut-être faite` dans `_brain/contradictions.md`. Une note qui dit d'une action qu'elle « semble faite » ou est « à cocher » est un cas manqué : traite-la ;
+   - **même sujet** : regroupe les actions ouvertes qui portent sur le même objet sous des formulations différentes (règle « Pas de doublon par sujet » du skill `ingest`) ;
+   - **en retard** : liste celles dont l'échéance est passée ou qui ont plus de 14 jours.
 5. **Déclassement** : applique la politique d'éviction (plus bas) : prépare la liste des déclassements à valider, avant la synthèse qui les compte.
 6. **Synthèse hebdo** : écris `Synthèses/AAAA-Sxx.md` avec :
    - les faits marquants ;

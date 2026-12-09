@@ -118,9 +118,15 @@ Bases ne sait pas lister les cases à cocher : cette note est donc **régénér�
 ## Attendues des autres
 ### Florian Chauviere (2)
 - Communiquer les choix de LLM et d'OCR, échéance 2026-11-27, [[Florian Chauviere]]
+
+## À préciser (1)
+- Fournir la documentation sur la sécurisation du SI : moi ou Karim ?, [[2026-12-04 Point sécurité]]
 ```
 
 - Une action recopiée dans plusieurs notes (réunion, projet, fiche) n'apparaît qu'une fois, avec le lien vers la réunion ou la note la plus précise.
+- Deux actions sur le même objet (même décision, même livrable, même blocage) forment une seule ligne : celle qui dépend de l'autre s'écrit en dessous, en retrait, avec « après : ».
+- Les actions `(responsable à préciser)` vont dans « À préciser », jamais dans « Les miennes ». Omets la section si elle est vide.
+- Avant de régénérer, vérifie qu'aucune action ouverte n'a déjà une copie cochée ailleurs (`- [x]` ou `- [-]` dans une autre note) : si c'est le cas, coche les copies restées ouvertes plutôt que de la lister.
 - Les dates « cette semaine » se calculent au moment de la génération : dis-le dans l'en-tête.
 - Pas d'actions `- [x]` ni `- [-]`.
 

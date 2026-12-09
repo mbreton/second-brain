@@ -15,7 +15,7 @@ tags: []
 <!-- - … -->
 
 ## Actions
-<!-- - [ ] @Personne tâche (échéance AAAA-MM-JJ) -->
+<!-- - [ ] @Personne tâche (échéance AAAA-MM-JJ) ; responsable nommé par la source, sinon - [ ] (responsable à préciser) tâche -->
 
 ## Points ouverts
 
