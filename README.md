@@ -62,8 +62,8 @@ Conseils tirés de la pratique :
 ## Utiliser son second brain
 
 - **Dans Obsidian** : ouvrir un compartiment, partir de `Accueil.md`, qui mène à trois notes tenues à jour par le second brain : l'**Index** (une ligne par note), le **Tableau de bord** (projets en cours, décisions récentes, personnes à relancer, avec le module Bases intégré à Obsidian) et les **Actions ouvertes** (les miennes par échéance, celles attendues des autres). On navigue ensuite par les fiches, les rétroliens et le journal. Dans la vue graphe, chaque type de note a sa couleur (personnes en bleu, projets et initiatives en vert, décisions en orange, réunions en violet, journal en gris…), et ce qui est en sommeil ou archivé apparaît en gris pâle.
-- **Dans une conversation de Claude** : le dossier du second brain doit être ajouté à la conversation (dossier de travail de la tâche ou de la session) pour lire et écrire les notes. L'onboarding le rappelle, surtout quand ni Obsidian ni le connecteur ne sont installés.
-- **Depuis n'importe quelle conversation de Claude Desktop** (facultatif, proposé en fin d'onboarding) : le plugin Obsidian « MCP Connector » expose le coffre à Claude en **lecture seule**, avec la recherche, les rétroliens et les propriétés d'Obsidian ([guide](second-brain/docs/obsidian-mcp.md)). Obsidian lit, le plugin second-brain écrit : le jeton est limité aux outils de lecture. Obsidian doit être ouvert.
+- **Depuis n'importe quelle conversation de Claude Desktop** (proposé en fin d'onboarding, ou plus tard avec « branche mon second brain sur Claude ») : Claude mène l'installation, l'utilisateur fait seulement les clics d'installation ([guide](second-brain/docs/toutes-les-conversations.md)). Le plugin second-brain est ajouté au compte Claude, pour que les conversations suivent ses règles, et l'extension « Filesystem » d'Anthropic, limitée au dossier du second brain, leur permet de **lire et écrire**. En option, le plugin Obsidian « MCP Connector » ajoute la recherche d'Obsidian (rétroliens, propriétés), en **lecture seule** : Obsidian doit être ouvert, et il s'installe dans chaque compartiment.
+- **Sinon** : le dossier du second brain doit être ajouté à la conversation (dossier de travail de la tâche ou de la session) pour lire et écrire les notes.
 - **Avec Claude** : ouvrir une session sur le dossier du second brain et poser ses questions (« prépare mon point avec Thomas », « qu'a-t-on décidé sur la facturation ? », « quelles actions m'attendent cette semaine ? »). Le skill `interroger` répond un compartiment à la fois, en citant les notes, et propose de garder une préparation utile (« garde ça »). Un fichier `CLAUDE.md` à la racine rappelle les règles du second brain à toute session Claude ouverte sur le dossier.
 - **Enregistrer quelque chose** : « garde ça », « retiens que… » écrit dans le second brain, et Claude dit toujours dans quelle note. Les consignes sur sa façon de travailler (« réponds-moi en bref ») vont dans la mémoire de Claude, qui n'est pas dans Obsidian.
 - **Voir ou annuler un passage** : « qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin ». Chaque passage est enregistré en local, annulable sans toucher aux autres : un commit git si git est installé, sinon une sauvegarde des fichiers modifiés (30 jours). « Active l'historique complet » passe des sauvegardes à git une fois git installé.
@@ -96,7 +96,7 @@ second-brain/
   skills/compartiments/SKILL.md
   skills/interroger/SKILL.md
   skills/structure/SKILL.md
-  docs/                               guides des sources avancées (Google Chat, plusieurs comptes Granola) et de la lecture par Obsidian (MCP)
+  docs/                               guides des sources avancées (Google Chat, plusieurs comptes Granola) et du branchement sur toutes les conversations
 ```
 
 ## Limites connues / à faire
@@ -106,7 +106,7 @@ second-brain/
 - Comptes d'équipe (Granola, Fathom) : ils exposent les réunions de toute l'équipe. L'onboarding demande une politique (par défaut : mes réunions en détail, le reste en bref).
 - Agendas : l'API renvoie le nom d'origine, pas celui que l'utilisateur voit ; un agenda en accès « plages occupées » est inutile. Les règles se font par ID.
 - Fathom : non testé en conditions réelles.
-- Lecture par Obsidian (plugin tiers MCP Connector) : non testée en conditions réelles. Toute conversation de Claude Desktop peut alors lire les compartiments exposés ; les règles de `CLAUDE.md` ne s'appliquent que si Claude les lit (le guide propose une préférence Claude pour ça).
+- Branchement sur toutes les conversations (extension Filesystem, plugin dans le compte, MCP Connector) : libellés tirés de la documentation, pas encore vérifiés à l'écran. Toute conversation de Claude Desktop peut alors lire et écrire le second brain ; l'étanchéité des compartiments repose sur `CLAUDE.md` et les skills, pas sur l'extension (le guide propose une préférence Claude pour rappeler les règles).
 - HubSpot (connecteur officiel) : non testé en conditions réelles. Lecture seule : affaires, notes, appels, réunions et tâches, plus les contacts et entreprises associés. Par défaut, seulement les affaires de l'utilisateur ; les mails et réunions enregistrés dans HubSpot sont fusionnés avec ceux de Gmail et de l'agenda.
 - Quota : le premier import est borné (30 jours par défaut, réglable dans `brain.md`).
 

@@ -8,7 +8,8 @@ cree_le: AAAA-MM-JJ
 bilan_demarrage:  # rempli par la consolidation, environ 2 semaines après la création
 historique: git  # git (si installé) ou sauvegardes ; choisi à l'onboarding
 obsidian: oui  # oui / non ; sans Obsidian, on consulte le second brain par Claude
-lecture_obsidian: non  # oui si le plugin Obsidian « MCP Connector » expose le coffre à Claude Desktop, en lecture seule (docs/obsidian-mcp.md)
+acces_conversations: non  # oui si toutes les conversations de Claude Desktop lisent et écrivent le second brain : plugin dans le compte + extension « Filesystem » (docs/toutes-les-conversations.md)
+lecture_obsidian: non  # oui si le plugin Obsidian « MCP Connector » expose les coffres à Claude Desktop, en lecture seule (même guide, partie C)
 ---
 
 # Configuration du second brain
