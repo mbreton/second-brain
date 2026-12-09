@@ -52,7 +52,7 @@ Les compartiments restent étanches : c'est `CLAUDE.md` et les skills qui l'impo
 
 Plugin communautaire d'un développeur indépendant (istefox, licence MIT), non vérifié par Anthropic ni par Obsidian. Il ne sert qu'à **lire**. Les mises à jour passent par B et les skills.
 
-Chaque compartiment est un coffre Obsidian : refais ces étapes **dans chaque compartiment** où il veut la recherche Obsidian. Commence par celui qu'il interroge le plus.
+Chaque compartiment est un coffre Obsidian : le plugin s'installe **dans chaque compartiment** où il veut la recherche Obsidian. Fais les étapes 1 à 7 dans le premier, puis **automatise les suivants** (voir « Compartiments suivants » plus bas). Le connecteur d'un compartiment ne répond que si son coffre est **ouvert** dans une fenêtre d'Obsidian.
 
 1. **Ouvrir la page du plugin dans le bon coffre.** Ouvre d'abord le coffre (`open "obsidian://open?vault=<nom du dossier du compartiment>"`), puis la page du plugin (`open "obsidian://show-plugin?id=mcp-tools-istefox"`). Si Obsidian affiche « Mode restreint » (« Restricted mode »), dis-lui de cliquer sur **« Activer les plugins communautaires »** (« Turn on community plugins »), puis rouvre la page.
 2. Vérifier que l'auteur est **istefox**, puis **« Installer »** (« Install »), puis **« Activer »** (« Enable »).
@@ -69,6 +69,16 @@ Chaque compartiment est un coffre Obsidian : refais ces étapes **dans chaque co
 7. Une fois installé, il peut supprimer le fichier `.mcpb` de Téléchargements.
 
 Si le bouton « .mcpb » reste grisé ou échoue malgré Node.js, ne cherche pas à contourner : arrête C. A et B suffisent.
+
+### Compartiments suivants
+
+Une fois le premier compartiment fait, ne refais pas tout à la main. L'utilisateur n'a que deux clics par compartiment : activer les plugins communautaires, puis « Installer » dans Claude Desktop.
+1. **Quitte Obsidian** (voir l'étape 3). Copie `main.js` et `manifest.json` (et `styles.css` s'il existe) depuis `<premier coffre>/.obsidian/plugins/mcp-tools-istefox/` vers le même chemin dans chaque autre coffre, sans `data.json` (jetons propres à chaque coffre). Ajoute `"mcp-tools-istefox"` à leur `.obsidian/community-plugins.json` (le créer si besoin). Rien n'est téléchargé : c'est la version que l'utilisateur a installée.
+2. **Rouvre Obsidian sur chacun** (`open "obsidian://open?vault=<coffre>"`). Le mode restreint d'Obsidian ne se règle pas par fichier : dans chaque fenêtre, il clique sur Paramètres → **« Plugins communautaires »** → **« Activer les plugins communautaires »**, puis allume MCP Connector s'il est éteint.
+3. **Lecture seule.** Au premier démarrage, le plugin crée le jeton et **remet la liste des outils à zéro** : un réglage écrit avant ne tient pas. Vérifie que `mcpTransport.tokens` existe dans chaque `data.json` (plugin démarré), quitte Obsidian, écris `allowed` et `excludedFolders` comme à l'étape 3 (sauvegarde d'abord), rouvre et relis. Si un coffre n'a pas redémarré (sa ligne « Plugin loaded » de `diagnostic.log` est ancienne), rouvre-le avec `obsidian://open?vault=`.
+4. **Les fichiers `.mcpb`** : génère-les à partir de celui du premier compartiment, sans repasser par le bouton. C'est une archive zip (`manifest.json`, `server/index.js`, `icon.png`) où seules changent la ligne `const vaultPath = "<chemin du coffre>";` de `server/index.js` et, dans `manifest.json`, `name` (`obsidian-mcp-connector-<coffre en minuscules>`) et `display_name`. Vérifie que la ligne `vaultPath` existe une seule fois avant de remplacer. Garde `shimTokenId` tel quel (`"default"`).
+5. **Installer un par un** : ouvre le premier `.mcpb`, attends que son dossier `local.mcpb.…obsidian-mcp-connector-<coffre>` apparaisse dans `~/Library/Application Support/Claude/Claude Extensions/`, puis ouvre le suivant. Plusieurs fenêtres d'installation à la fois se gênent.
+6. Vérifie que `mcpServers` est toujours dans `claude_desktop_config.json` si B est déjà fait, puis propose de supprimer les `.mcpb` de Téléchargements.
 
 ## D. Rappeler les règles aux conversations (si A n'a pas pu se faire)
 
