@@ -36,8 +36,7 @@ claude plugin eval ./second-brain --scaffold --allow-tools Write Edit Bash --no-
 Pour un essai rapide : `--case homonymes --runs 1 --ablation none`.
 
 Par défaut, chaque scénario tourne 3 fois avec le plugin et 3 fois sans
-(comparaison), soit 48 runs : comptez plusieurs dizaines de minutes et un coût
-réel sur votre compte. `--max-cost-usd` fixe un plafond.
+(comparaison), soit 48 runs : comptez plusieurs dizaines de minutes.
 
 Les résultats vont dans `evals/results/` (ignoré par git).
 
@@ -46,8 +45,8 @@ Les résultats vont dans `evals/results/` (ignoré par git).
 Le hook `.githooks/pre-push`, à la racine du dépôt, rejoue les scénarios avant
 chaque `git push` qui modifie `second-brain/skills`, `second-brain/evals` ou le
 manifeste du plugin. Il fait un passage par scénario, sans la comparaison sans
-plugin (environ 3 minutes et 4 $), et bloque le push si l'un d'eux échoue. Un
-push qui ne touche pas le plugin (documentation, README) part sans test.
+plugin (2 à 3 minutes), et bloque le push si l'un d'eux échoue. Un push qui ne
+touche pas le plugin (documentation, ce README) part sans test.
 
 - Activer après un clone (réglage local, non versionné) :
   `git config core.hooksPath .githooks`

@@ -12,7 +12,9 @@ set -uo pipefail
 root=$(git rev-parse --show-toplevel)
 cd "$root" || exit 1
 
-watched=(second-brain/skills second-brain/evals second-brain/.claude-plugin)
+# Le README des scénarios n'en change pas le résultat : il ne déclenche pas les tests.
+watched=(second-brain/skills second-brain/evals second-brain/.claude-plugin ':(exclude)second-brain/evals/README.md')
+
 changed=""
 force=0
 
@@ -45,7 +47,7 @@ fi
 case_args=()
 [[ -n "${SECOND_BRAIN_EVAL_CASE:-}" ]] && case_args=(--case "$SECOND_BRAIN_EVAL_CASE")
 
-echo "pre-push : le plugin a changé, lancement des scénarios de test (quelques minutes, environ 4 \$)…"
+echo "pre-push : le plugin a changé, lancement des scénarios de test (2 à 3 minutes)…"
 claude plugin eval ./second-brain \
   --runs 1 --ablation none -j 4 \
   --scaffold --allow-tools Write Edit Bash \
