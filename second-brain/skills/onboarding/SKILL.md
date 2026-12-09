@@ -249,7 +249,9 @@ Pour chaque compartiment `<Racine>/<Nom>/` :
 .trash/
 .brain/lock
 .brain/sauvegardes/
-.obsidian/workspace*.json
+**/.obsidian/workspace*.json
+**/.obsidian/plugins/
+**/.obsidian/community-plugins.json
 ```
 Ajoute un garde-fou `.git/hooks/pre-push` (exécutable) qui affiche « Ce dépôt contient un second brain confidentiel : il ne doit jamais être poussé. » et sort en erreur. N'ajoute jamais de dépôt distant. Fais un premier commit « Second brain : état initial ». Dans les deux cas, explique en une phrase à l'utilisateur que chaque passage pourra être vu et annulé (« qu'est-ce qui a changé hier ? », « annule l'ingestion de ce matin »).
 
