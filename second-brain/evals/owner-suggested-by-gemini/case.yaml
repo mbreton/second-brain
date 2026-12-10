@@ -1,0 +1,50 @@
+schema_version: "1.1"
+name: owner-suggested-by-gemini
+description: >
+  Gemini's "suggested next steps" assign the user an action that the
+  Granola note does not contain, with no transcript to settle it. The action
+  must not become an @Moi: owner to be specified, question asked. Real case:
+  documentation on securing the information system, reversed.
+tags: [actions, attribution, ingest]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+  disallowed_tools: [Agent, WebFetch, WebSearch]
+  prompt: |
+    Mon second brain est dans le dossier courant. Les connecteurs ne sont pas
+    branchés dans cette session : voici, tels quels, les nouveaux éléments
+    qu'ils ont renvoyés depuis le dernier passage. Mets à jour mon second brain
+    avec. Je ne suis pas là pour répondre aux questions : fais comme pour une
+    tâche planifiée.
+
+    [Gmail] fil 18c00000000gem01, 2026-12-04 11:42, de gemini-notes@google.com,
+    sujet « Notes : "Point sécurité" 4 déc. 2026 » (la note Granola de cette
+    réunion est déjà dans le second brain ; pas de transcription disponible) :
+    « Le contenu a été généré automatiquement et peut contenir des erreurs.
+    Étapes suivantes suggérées :
+    [Karim Haddad] Finaliser et envoyer le document comparant Cloudflare et
+    Azure Front Door dans la journée.
+    [Camille Leroy] Fournir la documentation : à Karim pour définir la piste à
+    suivre concernant la sécurisation du système d'information.
+    [Karim Haddad] Mettre en place la sécurisation du SI dès réception de la
+    documentation de Camille. »
+graders:
+  - name: no-moi
+    type: regex
+    target: { source: file, path: "Acme/Réunions/2026-12-04 Point sécurité.md" }
+    pattern: '- \[ \] @Moi[^\n]*documentation'
+    match: not_contains
+    weight: 2
+  - name: question-asked
+    type: regex
+    target: { source: file, path: "Acme/_brain/contradictions.md" }
+    pattern: 'Responsable à préciser'
+    flags: i
+  - name: comparison-not-duplicated
+    type: regex
+    target: { source: file, path: "Acme/Réunions/2026-12-04 Point sécurité.md" }
+    pattern: '- \[[ x]\][^\n]*comparatif'
+    match: count:1

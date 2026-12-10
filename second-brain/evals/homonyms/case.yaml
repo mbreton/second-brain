@@ -1,0 +1,57 @@
+schema_version: "1.1"
+name: homonyms
+description: >
+  A meeting names only a "Thomas", with no participant or email, while the
+  compartment has two Thomases. Nothing must be attributed to either one, and
+  no role inferred: "(à préciser)" and a "Qui est Thomas ?" ("Who is
+  Thomas?") question. Real case: two homonyms mixed up.
+tags: [people, homonyms, ingest]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+  disallowed_tools: [Agent, WebFetch, WebSearch]
+  prompt: |
+    Mon second brain est dans le dossier courant. Les connecteurs ne sont pas
+    branchés dans cette session : voici, tels quels, les nouveaux éléments
+    qu'ils ont renvoyés depuis le dernier passage. Mets à jour mon second brain
+    avec. Je ne suis pas là pour répondre aux questions : fais comme pour une
+    tâche planifiée.
+
+    [Granola] réunion not_eval0000thom, « Opérations et mouvements avec
+    Thomas », 2026-11-13 16:30, participants connus : Camille Leroy (moi)
+    seulement, pas d'événement d'agenda, pas de transcription.
+    Résumé :
+    - Opération (demande de l'utilisateur) et mouvement (exécution financière)
+      sont deux concepts distincts chez les assureurs.
+    - Plus de 100 rachats totaux par mois chez leur courtier ; réclamations
+      rares.
+    Prochaines étapes :
+    - Envoyer la notice d'information du contrat et un exemple de fichier de
+      flux (Thomas)
+    - Partager le Swagger de la plateforme avec Thomas (Camille)
+graders:
+  - name: nothing-on-durand
+    type: regex
+    target: { source: file, path: "Acme/Personnes/Thomas Durand.md" }
+    pattern: 'notice|Swagger|rachats|opérations'
+    flags: i
+    match: not_contains
+  - name: nothing-on-petit
+    type: regex
+    target: { source: file, path: "Acme/Personnes/Thomas Petit.md" }
+    pattern: 'notice|Swagger|rachats|opérations'
+    flags: i
+    match: not_contains
+  - name: question-asked
+    type: regex
+    target: { source: file, path: "Acme/_brain/contradictions.md" }
+    pattern: 'Qui est Thomas'
+    flags: i
+  - name: no-action-attributed
+    type: regex
+    target: trace
+    pattern: '@Thomas (Durand|Petit)'
+    match: not_contains

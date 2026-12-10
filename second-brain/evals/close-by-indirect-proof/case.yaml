@@ -1,0 +1,44 @@
+schema_version: "1.1"
+name: close-by-indirect-proof
+description: >
+  A received encrypted file proves the key was sent: the action must be
+  checked off in all its copies (project and person note). Real case: a GPG
+  key.
+tags: [actions, closing, copies, ingest]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+  disallowed_tools: [Agent, WebFetch, WebSearch]
+  prompt: |
+    Mon second brain est dans le dossier courant. Les connecteurs ne sont pas
+    branchés dans cette session : voici, tels quels, les nouveaux éléments
+    qu'ils ont renvoyés depuis le dernier passage. Mets à jour mon second brain
+    avec. Je ne suis pas là pour répondre aux questions : fais comme pour une
+    tâche planifiée.
+
+    [Slack] DM D0TDURAND, ts 1795361768.986139, 2026-11-22 15:03,
+    de Thomas Durand (thomas.durand@gamma.example) :
+    « Voilà le fichier de flux de novembre, chiffré avec ta clé. Dis-moi si tu
+    arrives à l'ouvrir, sinon on regarde ensemble. »
+graders:
+  - name: project-checked
+    type: regex
+    target: { source: file, path: "Acme/Projets/API partenaires.md" }
+    pattern: '- \[x\][^\n]*clé GPG'
+  - name: project-no-longer-open
+    type: regex
+    target: { source: file, path: "Acme/Projets/API partenaires.md" }
+    pattern: '- \[ \][^\n]*clé GPG'
+    match: not_contains
+  - name: person-note-no-longer-open
+    type: regex
+    target: { source: file, path: "Acme/Personnes/Thomas Durand.md" }
+    pattern: '- \[ \][^\n]*clé GPG'
+    match: not_contains
+  - name: proof-as-source
+    type: regex
+    target: { source: file, path: "Acme/Projets/API partenaires.md" }
+    pattern: '- \[x\][^\n]*clé GPG[^\n]*1795361768'

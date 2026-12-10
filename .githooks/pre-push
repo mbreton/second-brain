@@ -1,53 +1,72 @@
 #!/usr/bin/env bash
-# Avant chaque push : rejoue les scénarios de test du plugin (second-brain/evals)
-# quand le push modifie ses skills, ses scénarios ou son manifeste.
-# Un scénario qui échoue bloque le push.
+# Before each push:
+# - the setup script tests (tests/onboarding-scripts.sh, a few seconds) when the push changes
+#   those scripts or their tests;
+# - the plugin's eval scenarios (second-brain/evals) when the push changes its skills, its
+#   scenarios or its manifest.
+# A failing test blocks the push.
 #
-# Activer après un clone :   git config core.hooksPath .githooks
-# Passer outre une fois :    git push --no-verify
-# Essai sur un seul scénario : SECOND_BRAIN_EVAL_CASE=homonymes git push
+# Enable after cloning:      git config core.hooksPath .githooks
+# Skip once:                 git push --no-verify
+# Try a single scenario:     SECOND_BRAIN_EVAL_CASE=homonyms git push
 
 set -uo pipefail
 
 root=$(git rev-parse --show-toplevel)
 cd "$root" || exit 1
 
-# Le README des scénarios n'en change pas le résultat : il ne déclenche pas les tests.
-watched=(second-brain/skills second-brain/evals second-brain/.claude-plugin ':(exclude)second-brain/evals/README.md')
-
 changed=""
 force=0
 
-# Git donne une ligne par branche poussée : <ref locale> <sha local> <ref distante> <sha distant>
+# Git gives one line per pushed branch: <local ref> <local sha> <remote ref> <remote sha>
 while read -r _local_ref local_sha _remote_ref remote_sha; do
-  [[ "$local_sha" =~ ^0+$ ]] && continue            # suppression d'une branche distante
-  if [[ "$remote_sha" =~ ^0+$ ]]; then              # nouvelle branche : comparer à main
+  [[ "$local_sha" =~ ^0+$ ]] && continue            # deleting a remote branch
+  if [[ "$remote_sha" =~ ^0+$ ]]; then              # new branch: compare with main
     base=$(git merge-base "$local_sha" origin/main 2>/dev/null) || { force=1; continue; }
   else
     base=$remote_sha
   fi
-  if ! files=$(git diff --name-only "$base" "$local_sha" -- "${watched[@]}" 2>/dev/null); then
-    force=1                                          # commit distant inconnu ici : on teste
+  if ! files=$(git diff --name-only "$base" "$local_sha" 2>/dev/null); then
+    force=1                                          # remote commit unknown here: test everything
     continue
   fi
-  changed+="$files"
+  changed+="$files"$'\n'
 done
 
-if [[ $force -eq 0 && -z "$changed" ]]; then
-  echo "pre-push : rien de modifié dans le plugin, scénarios de test non lancés."
+scripts_re='^(second-brain/skills/onboarding/scripts/|tests/)'
+# The scripts and the scenarios' README do not change how Claude behaves: they do not
+# trigger the scenarios.
+evals_re='^second-brain/(skills|evals|\.claude-plugin)/'
+evals_excluded='^(second-brain/skills/onboarding/scripts/|second-brain/evals/README\.md$)'
+
+scripts=$force
+evals=$force
+grep -Eq "$scripts_re" <<<"$changed" && scripts=1
+[[ -n "$(grep -E "$evals_re" <<<"$changed" | grep -Ev "$evals_excluded")" ]] && evals=1
+
+if [[ $scripts -eq 1 ]]; then
+  echo "pre-push: the setup scripts changed, running their tests…"
+  if ! tests/onboarding-scripts.sh; then
+    echo "pre-push: a setup script test fails, push blocked. To push anyway: git push --no-verify" >&2
+    exit 1
+  fi
+fi
+
+if [[ $evals -eq 0 ]]; then
+  echo "pre-push: skills unchanged, eval scenarios not run."
   exit 0
 fi
 
 if ! command -v claude >/dev/null 2>&1; then
-  echo "pre-push : la commande « claude » est introuvable, impossible de lancer les scénarios de test." >&2
-  echo "Installe Claude Code, ou pousse sans test avec : git push --no-verify" >&2
+  echo "pre-push: the \"claude\" command is not available, cannot run the eval scenarios." >&2
+  echo "Install Claude Code, or push without tests: git push --no-verify" >&2
   exit 1
 fi
 
 case_args=()
 [[ -n "${SECOND_BRAIN_EVAL_CASE:-}" ]] && case_args=(--case "$SECOND_BRAIN_EVAL_CASE")
 
-echo "pre-push : le plugin a changé, lancement des scénarios de test (2 à 3 minutes)…"
+echo "pre-push: the plugin changed, running the eval scenarios (2 to 3 minutes)…"
 claude plugin eval ./second-brain \
   --runs 1 --ablation none -j 4 \
   --scaffold --allow-tools Write Edit Bash \
@@ -57,8 +76,8 @@ status=$?
 
 if [[ $status -ne 0 ]]; then
   echo >&2
-  echo "pre-push : au moins un scénario de test échoue (code $status), push bloqué." >&2
-  echo "Le rapport est dans second-brain/evals/results/. Pour pousser quand même : git push --no-verify" >&2
+  echo "pre-push: at least one eval scenario fails (code $status), push blocked." >&2
+  echo "The report is in second-brain/evals/results/. To push anyway: git push --no-verify" >&2
   exit 1
 fi
-echo "pre-push : tous les scénarios passent."
+echo "pre-push: all eval scenarios pass."

@@ -1,6 +1,6 @@
-# Coffre de test commun aux scénarios : un second brain minimal, un seul
-# compartiment « Acme », données entièrement fictives.
-# Sourcé par le fixture.sh de chaque scénario, dans le dossier de travail du run.
+# Test vault shared by all cases: a minimal second brain with a single
+# compartment "Acme", entirely fictional data.
+# Sourced by each case's fixture.sh, in the run's working directory.
 
 EVAL_LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_DIR="$(cd "$EVAL_LIB/../.." && pwd)"
@@ -95,20 +95,20 @@ EOF
   printf '# Index – Acme\n\n> Tenu à jour par le second brain à chaque passage.\n\n' > Acme/Index.md
 }
 
-# Ajoute une ligne de fiche dans l'index (titre, résumé).
+# Adds a note line to the index (title, summary).
 index_line() {
   printf -- '- [[%s]] : %s *(maj 2026-12-01)*\n' "$1" "$2" >> Acme/Index.md
 }
 
-# Écrit Actions ouvertes.md avec les lignes données (une par argument).
-actions_ouvertes() {
+# Writes Actions ouvertes.md with the given lines (one per argument).
+open_actions() {
   {
     printf '# Actions ouvertes – Acme\n\n> Régénérée par le second brain le 2026-12-01 à 09:00.\n\n## Les miennes\n'
     for l in "$@"; do printf -- '- %s\n' "$l"; done
   } > Acme/Actions\ ouvertes.md
 }
 
-# Prénom Nom, email, rôle, organisation, homonymes (liste YAML), corps éventuel.
+# First Last name, email, role, organization, homonyms (YAML list), optional body.
 person() {
   cat > "Acme/Personnes/$1.md" <<EOF
 ---

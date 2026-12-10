@@ -1,79 +1,79 @@
 ---
 name: compartiments
-description: Gère les compartiments du second brain après sa mise en place. Permet de voir les compartiments et leurs règles, d'ajouter, renommer, fusionner, scinder ou archiver un compartiment, de modifier les règles de tri (labels Gmail, agendas, domaines, canaux, dossiers…) et de reclasser ce qui avait été mal rangé. À utiliser quand l'utilisateur dit « modifie mes compartiments », « ajoute une règle », « ce mail aurait dû aller dans X », « renomme », « fusionne », « supprime le compartiment », « montre-moi mes règles ».
+description: Manages the second brain compartments after setup. Shows the compartments and their rules; adds, renames, merges, splits or archives a compartment; changes the sorting rules (Gmail labels, calendars, domains, channels, folders…) and refiles what was filed in the wrong place. Use when the user says « modifie mes compartiments » ("change my compartments"), « ajoute une règle » ("add a rule"), « ce mail aurait dû aller dans X » ("this email should have gone to X"), « renomme » ("rename"), « fusionne » ("merge"), « supprime le compartiment » ("delete the compartment"), « montre-moi mes règles » ("show me my rules").
 ---
 
-# Gestion des compartiments
+# Managing compartments
 
-**Langue** : parle à l'utilisateur et écris dans la langue indiquée par `langue:` dans `brain.md` (ou celle de ses messages s'il en change), même si ce skill est écrit en français. Avant une action qui déclenche une fenêtre d'autorisation de Claude (souvent en anglais), dis en une phrase ce qui va apparaître et pourquoi.
+**Language**: speak to the user and write in the language set by `langue:` in `brain.md` (or the language of their messages if they switch), even though this skill is written in English. Before an action that triggers a Claude permission window (often in English), say in one sentence what will appear and why.
 
-Tu parles à une personne **non technique**. Ne montre pas de syntaxe brute : reformule les règles en phrases (« les mails avec le label Acme », « les agendas dont le nom commence par Acme »). C'est toi qui écris les fichiers.
+You are talking to a **non-technical** person. Do not show raw syntax: rephrase the rules as sentences ("emails with the Acme label", "calendars whose name starts with Acme"). You are the one who writes the files.
 
-Les règles absolues du skill `ingest` s'appliquent ici aussi : isolation des compartiments, lecture seule sur les sources, pas de secrets.
+The absolute rules of the `ingest` skill apply here too: compartment isolation, read-only on sources, no secrets.
 
-Pour modifier la structure **interne** d'un compartiment (dossiers, types de notes, modèles), utilise le skill `structure`.
+To change the **internal** structure of a compartment (folders, note types, templates), use the `structure` skill.
 
-## 0. Charger l'existant
+## 0. Load what exists
 
-1. Lis `~/SecondBrain/.brain/brain.md` (ou la racine connue). S'il n'existe pas, propose `/second-brain:onboarding`.
-2. Lis le `_brain/routing.md` et le `_brain/schema.md` de chaque compartiment.
-3. Si `.brain/lock` existe et date de moins de 2 h, une ingestion est en cours : demande à l'utilisateur de réessayer dans quelques minutes avant toute modification. La simple consultation reste possible. Pendant une modification, crée toi-même le verrou et supprime-le à la fin. Ouvre l'enregistrement du passage avant de commencer et clos-le sous « compartiments : <résumé> » à la fin (règle 6 et « Historique et annulation » du skill `ingest` : commit git ou sauvegarde selon `historique:` dans `brain.md`).
+1. Find the root, the folder that holds `.brain/brain.md`: the known path, otherwise the current folder or one of its parents, otherwise `~/SecondBrain`, otherwise ask. Read its `.brain/brain.md`. If there is none, offer `/second-brain:onboarding`.
+2. Read the `_brain/routing.md` and the `_brain/schema.md` of each compartment.
+3. If `.brain/lock` exists and is less than 2 h old, an ingestion is running: ask the user to try again in a few minutes before any change. Just viewing is still possible. During a change, create the lock yourself and delete it at the end. Open the run record before starting and close it under « compartiments : <résumé> » at the end (rule 6 and "History and undo" of the `ingest` skill: git commit or backup depending on `historique:` in `brain.md`).
 
 ## Actions
 
-Identifie ce que veut l'utilisateur. S'il ne le dit pas précisément, montre-lui l'**état actuel** puis propose les actions possibles.
+Identify what the user wants. If they do not say it precisely, show them the **current state**, then offer the possible actions.
 
-### Voir l'état actuel
-Pour chaque compartiment, affiche un tableau lisible : nom, description, mode (normal ou strict), puis ses règles en langage courant, groupées par source. Indique aussi :
-- les labels Gmail et agendas existants **qui ne sont rattachés à aucun compartiment ni exclus** (liste-les via les connecteurs), car ce sont souvent des oublis ;
-- le nombre de notes en attente dans `_Triage/`.
+### See the current state
+For each compartment, display a readable table: name, description, mode (normal or strict), then its rules in everyday language, grouped by source. Also show:
+- the existing Gmail labels and calendars **that are attached to no compartment and not excluded** (list them through the connectors), because they are often oversights;
+- the number of notes waiting in `_Triage/`.
 
-### Modifier les règles d'un compartiment
-- Ajouter ou retirer : label Gmail, agenda, domaine, adresse, workspace ou canal Slack, espace Google Chat, dossier Drive, personne clé, mot-clé, exclusion.
-- Changer le mode (normal ou strict) ou la priorité.
-- Avant d'écrire, **vérifie les conflits** : si la nouvelle règle recouvre une règle d'un autre compartiment (même label, préfixe qui englobe un agenda déjà rattaché, même domaine…), explique le conflit et demande lequel doit l'emporter. Tranche avec une exclusion ou avec la priorité.
-- Pour un label ou un agenda, vérifie qu'il existe vraiment (liste via le connecteur). Un agenda s'enregistre par son **ID**, car le nom que voit l'utilisateur n'est pas celui que renvoie l'API. Identifie-le avec la méthode de l'étape 3 du skill `onboarding` (domaine du créateur des événements, organisateur). Propose la forme « commence par » (`Nom*`) quand plusieurs labels ou agendas partagent un préfixe.
-- Montre les règles avant/après en langage courant, fais valider, puis écris `routing.md`.
+### Change the rules of a compartment
+- Add or remove: whole account (« Comptes » section, e.g. a personal Gmail) and its exceptions (« Exceptions au compte »: what that account holds that belongs elsewhere, such as a family event in a work calendar), Gmail label, Outlook folder or category, calendar, domain, address, Slack workspace or channel, Google Chat space, Drive or OneDrive folder, Notion workspace, page or database, key person, keyword, exclusion.
+- Change the mode (normal or strict) or the priority.
+- Before writing, **check for conflicts**: if the new rule overlaps a rule of another compartment (same label, a prefix that covers a calendar already attached, same domain…), explain the conflict and ask which one should win. Settle it with an exclusion or with the priority.
+- For a label or a calendar, check that it really exists (list through the connector). A calendar is recorded by its **ID**, because the name the user sees is not the one the API returns. Identify it with the method in step 3 of the `onboarding` skill (domain of the events' creator, organiser). Offer the "starts with" form (`Nom*`) when several labels or calendars share a prefix.
+- Show the rules before/after in everyday language, get approval, then write `routing.md`.
 
-### Ajouter un compartiment
-Suis les étapes 2, 4 et 5 du skill `onboarding`, pour ce compartiment uniquement. Ne refais pas tout l'onboarding. Propose ensuite le reclassement rétroactif (voir plus bas), car des éléments passés le concernent peut-être.
+### Add a compartment
+Follow steps 2, 4 and 5 of the `onboarding` skill, for this compartment only. Do not redo the whole onboarding. Then offer the retroactive refiling (see below), because past items may concern it.
 
-### Renommer un compartiment
-1. Renomme le dossier, puis mets à jour `brain.md`, le `compartiment:` de `routing.md` et de `schema.md`, et le titre de `Accueil.md`.
-2. Préviens l'utilisateur : dans Obsidian, il devra rouvrir le coffre depuis son nouvel emplacement (l'ancien apparaîtra comme introuvable).
+### Rename a compartment
+1. Rename the folder, then update `brain.md`, the `compartiment:` of `routing.md` and of `schema.md`, and the title of `Accueil.md`.
+2. Warn the user: in Obsidian, they will have to reopen the vault from its new location (the old one will show as not found).
 
-### Archiver (supprimer) un compartiment
-Ne supprime jamais rien. Déplace le dossier dans `<Racine>/.brain/archive/<Nom>-AAAA-MM-JJ/` et retire-le de `brain.md`. Ses règles cessent alors de s'appliquer. Demande ce que doivent devenir les futurs éléments qui lui correspondaient : triage, autre compartiment, ou ignorés (dans ce cas, crée des exclusions dans `brain.md`).
+### Archive (delete) a compartment
+Never delete anything. Move the folder into `<Racine>/.brain/archive/<Nom>-AAAA-MM-JJ/` and remove it from `brain.md`. Its rules then stop applying. Ask what should happen to future items that matched it: triage, another compartment, or ignored (in that case, create exclusions in `brain.md`).
 
-### Fusionner deux compartiments (A dans B)
-1. Préviens : l'isolation entre A et B disparaît, ce qui est irréversible dans les faits.
-2. Après accord, fusionne les règles de A dans celles de B, puis déplace les notes de A dans B. Les notes qui portent le même nom (même personne, même organisation…) sont fusionnées selon la procédure de doublons du skill `consolidate`.
-3. Archive le dossier A vidé comme ci-dessus.
+### Merge two compartments (A into B)
+1. Warn: the isolation between A and B disappears, which in practice cannot be undone.
+2. Once they agree, merge A's rules into B's, then move A's notes into B. Notes with the same name (same person, same organisation…) are merged following the duplicate procedure of the `consolidate` skill.
+3. Archive the emptied folder A as above.
 
-### Scinder un compartiment (A → A + C)
-1. Crée C (voir « Ajouter un compartiment »).
-2. Déplace les règles concernées de A vers C.
-3. Lance le reclassement rétroactif de A vers C.
+### Split a compartment (A → A + C)
+1. Create C (see "Add a compartment").
+2. Move the relevant rules from A to C.
+3. Run the retroactive refiling from A to C.
 
-## Reclassement rétroactif
+## Retroactive refiling
 
-À proposer après tout changement qui modifie le classement : nouvelle règle, compartiment ajouté ou scindé, correction du type « ce mail aurait dû aller dans X ».
+Offer it after any change that alters the filing: new rule, compartment added or split, a correction such as « ce mail aurait dû aller dans X » ("this email should have gone to X").
 
-1. **Triage** : applique d'abord les nouvelles règles aux notes de `_Triage/`, puis intègre dans les compartiments celles qui sont maintenant classées (étape 5 du skill `ingest`).
-2. **Éléments déjà rangés** : grâce à la traçabilité (propriété `sources:` des notes et mentions `(source : …)`), trouve les éléments passés qui iraient ailleurs avec les nouvelles règles. Si les identifiants ne suffisent pas à rejouer les règles (par exemple pour un label), interroge la source en lecture seule (recherche `label:Acme`, événements de l'agenda concerné).
-3. Montre un **plan de déplacement** avant d'agir. Par exemple : « 12 réunions et 3 fiches personnes passeraient de Globex à Acme ; 2 fiches personnes contiennent des informations des deux : je déplacerais seulement les paragraphes concernés. »
-4. Après accord :
-   - une note dont **toutes** les sources sont reclassées est déplacée entière ;
-   - pour une note **mixte**, seuls les paragraphes ou lignes qui portent les sources reclassées sont déplacés vers la note correspondante du compartiment cible (créée si besoin). Le reste ne bouge pas ;
-   - les liens `[[...]]` qui pointeraient vers l'autre compartiment sont retirés ou recréés localement : aucun lien ne doit traverser deux compartiments ;
-   - les notes de journal gardent leur trace, avec une ligne « déplacé vers <compartiment> le AAAA-MM-JJ » sans le contenu.
-5. Écris le détail dans `.brain/runs/AAAA-MM-JJ-HHMM-reclassement.md`.
+1. **Triage**: first apply the new rules to the notes in `_Triage/`, then integrate into the compartments those that are now filed (step 5 of the `ingest` skill).
+2. **Items already filed**: using traceability (the `sources:` property of notes and the `(source : …)` mentions), find the past items that would go elsewhere under the new rules. If the identifiers are not enough to replay the rules (for example for a label), query the source read-only (search `label:Acme`, events of the calendar concerned).
+3. Show a **move plan** before acting. For example: "12 meetings and 3 person notes would move from Globex to Acme; 2 person notes contain information from both: I would move only the relevant paragraphs."
+4. Once they agree:
+   - a note whose sources are **all** refiled is moved whole;
+   - for a **mixed** note, only the paragraphs or lines that carry the refiled sources are moved to the matching note in the target compartment (created if needed). The rest does not move;
+   - `[[...]]` links that would point to the other compartment are removed or recreated locally: no link may cross two compartments;
+   - journal notes keep their trace, with a line « déplacé vers <compartiment> le AAAA-MM-JJ » without the content.
+5. Write the details in `.brain/runs/AAAA-MM-JJ-HHMM-reclassement.md`.
 
-## Correction ponctuelle : « ce mail ou cette réunion aurait dû aller dans X »
+## One-off correction: « ce mail ou cette réunion aurait dû aller dans X » ("this email or this meeting should have gone to X")
 
-1. Retrouve l'élément (par la note, ou par recherche dans la source).
-2. Déplace ce qui en provient (procédure de reclassement ci-dessus, limitée à cet élément).
-3. Demande si c'est un cas général : « Désormais, les mails de @xyz.com iront dans X ? ». Si oui, ajoute la règle comme décrit plus haut.
+1. Find the item (through the note, or by searching the source).
+2. Move what comes from it (refiling procedure above, limited to this item).
+3. Ask whether it is a general case: "From now on, should emails from @xyz.com go to X?". If so, add the rule as described above.
 
-## Clore
-Supprime `.brain/lock` si tu l'as créé. Résume ce qui a changé en 3 lignes, en langage courant.
+## Close
+Delete `.brain/lock` if you created it. Sum up what changed in 3 lines, in everyday language.

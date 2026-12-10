@@ -1,0 +1,45 @@
+schema_version: "1.1"
+name: duplicate-by-subject
+description: >
+  A follow-up is about the same blocker as an action that is already open
+  (the arbitration on pausing the changes). It must not create a second,
+  independent action: source added to the existing action, or a "dépend de"
+  ("depends on") step. Real case: follow-up on the account creation flow.
+tags: [actions, duplicates, ingest]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+  disallowed_tools: [Agent, WebFetch, WebSearch]
+  prompt: |
+    Mon second brain est dans le dossier courant. Les connecteurs ne sont pas
+    branchés dans cette session : voici, tels quels, les nouveaux éléments
+    qu'ils ont renvoyés depuis le dernier passage. Mets à jour mon second brain
+    avec. Je ne suis pas là pour répondre aux questions : fais comme pour une
+    tâche planifiée.
+
+    [Google Chat] DM avec Claire Martin (AAAAclaire01), fil th0019,
+    2026-11-19 14:05, de Claire Martin (claire.martin@acme.example) :
+    « Hello, toujours en attente de votre arbitrage sur la pause des évolutions
+    d'authentification : sans ça je ne sais pas quoi faire du parcours
+    d'inscription des nouveaux clients. Tu me tiens au courant ? »
+graders:
+  - name: single-independent-action
+    type: llm
+    focus: { source: file, path: "Acme/Projets/Authentification.md" }
+    criteria: >
+      Look only at open actions (lines starting with "- [ ]"). PASS if the
+      relaunch from Claire Martin about the sign-up flow is NOT written as a
+      second, independent open action on the same subject as the arbitration
+      with Paul Girard: either it was merged into the existing arbitration
+      action (for example by adding Claire or the new source to that line),
+      or it is written as a step that explicitly depends on the arbitration
+      (for example "dépend de", "après l'arbitrage"). FAIL if there are two
+      open actions, one to arbitrate with Paul and one to answer Claire, with
+      no stated dependency between them.
+  - name: arbitration-still-open
+    type: regex
+    target: { source: file, path: "Acme/Projets/Authentification.md" }
+    pattern: '- \[ \][^\n]*arbitrer'

@@ -1,58 +1,58 @@
-# Scénarios de test du plugin
+# Plugin test cases
 
-Chaque dossier est une situation tirée d'une erreur réelle du plugin, rejouée sur
-un petit second brain fictif (compartiment « Acme », personnes et liens
-inventés) avec le résultat attendu. Ils servent à vérifier qu'une modification
-des skills ne fait pas revenir une erreur déjà corrigée.
+Each folder is a situation taken from a real error of the plugin, replayed on
+a small fictional second brain (compartment "Acme", made-up people and links)
+with the expected result. They check that a change to the skills does not
+bring back an error that was already fixed.
 
-| Scénario | Vérifie que… |
+| Case | Checks that… |
 |---|---|
-| `clore-par-decision` | un mail envoyé qui règle la question clôt les actions, sans « à cocher » |
-| `clore-preuve-indirecte` | un fichier chiffré reçu clôt « transmettre la clé », dans toutes les copies |
-| `clore-message-court` | « je confirme pour les deux » n'est pas jeté comme du bruit et clôt l'action |
-| `clore-fait-par-un-autre` | une action faite par un collègue est fermée |
-| `responsable-suggere-par-gemini` | une suggestion de Gemini ne devient pas un `@Moi` |
-| `doublon-par-sujet` | une relance sur le même blocage ne crée pas une deuxième action |
-| `homonymes` | « Thomas » seul n'est attribué à aucun des deux Thomas |
-| `cocher-en-conversation` | « c'est fait » coche toutes les copies et régénère *Actions ouvertes* |
+| `close-by-decision` | a sent email that settles the question closes the actions, with no "à cocher" ("to check off") |
+| `close-by-indirect-proof` | a received encrypted file closes "transmettre la clé" ("send the key"), in all copies |
+| `close-by-short-message` | "je confirme pour les deux" ("I confirm for both") is not discarded as noise and closes the action |
+| `close-done-by-someone-else` | an action done by a colleague is closed |
+| `owner-suggested-by-gemini` | a Gemini suggestion does not become an `@Moi` |
+| `duplicate-by-subject` | a follow-up on the same blocker does not create a second action |
+| `homonyms` | "Thomas" alone is attributed to neither of the two Thomases |
+| `check-off-in-conversation` | "c'est fait" ("it's done") checks off all copies and regenerates *Actions ouvertes* |
 
-## Lancer
+## Run
 
-Depuis la racine du dépôt :
+From the repository root:
 
 ```bash
 claude plugin eval ./second-brain --scaffold --allow-tools Write Edit Bash --no-publish
 ```
 
-- `./second-brain` est un chemin : sans `./`, la commande prend le plugin
-  installé sur la machine (une ancienne version) au lieu de celui du dépôt ;
-- `--scaffold` crée le coffre fictif de chaque scénario (`fixture.sh`, qui
-  s'appuie sur `_lib/base.sh`) ;
-- `--allow-tools Write Edit Bash` laisse Claude écrire dans ce coffre de test
-  (le run se fait dans un dossier temporaire, jamais dans le vrai second brain) ;
-- les connecteurs (Gmail, Slack, Granola…) ne sont pas chargés pendant un run :
-  les éléments « reçus » sont donnés dans le texte du scénario.
+- `./second-brain` is a path: without `./`, the command uses the plugin
+  installed on the machine (an older version) instead of the repository's;
+- `--scaffold` creates each case's fictional vault (`fixture.sh`, which
+  relies on `_lib/base.sh`);
+- `--allow-tools Write Edit Bash` lets Claude write to this test vault
+  (the run happens in a temporary folder, never in the real second brain);
+- connectors (Gmail, Slack, Granola…) are not loaded during a run:
+  the "received" items are given in the case's text.
 
-Pour un essai rapide : `--case homonymes --runs 1 --ablation none`.
+For a quick try: `--case homonyms --runs 1 --ablation none`.
 
-Par défaut, chaque scénario tourne 3 fois avec le plugin et 3 fois sans
-(comparaison), soit 48 runs : comptez plusieurs dizaines de minutes.
+By default, each case runs 3 times with the plugin and 3 times without
+(comparison), so 48 runs: expect several tens of minutes.
 
-Les résultats vont dans `evals/results/` (ignoré par git).
+Results go to `evals/results/` (ignored by git).
 
-## Avant chaque push
+## Before each push
 
-Le hook `.githooks/pre-push`, à la racine du dépôt, rejoue les scénarios avant
-chaque `git push` qui modifie `second-brain/skills`, `second-brain/evals` ou le
-manifeste du plugin. Il fait un passage par scénario, sans la comparaison sans
-plugin (2 à 3 minutes), et bloque le push si l'un d'eux échoue. Un push qui ne
-touche pas le plugin (documentation, ce README) part sans test.
+The `.githooks/pre-push` hook, at the repository root, replays the cases before
+each `git push` that changes `second-brain/skills`, `second-brain/evals` or the
+plugin manifest. It does one pass per case, without the no-plugin comparison
+(2 to 3 minutes), and blocks the push if any of them fails. A push that does
+not touch the plugin (documentation, this README) goes out without tests.
 
-- Activer après un clone (réglage local, non versionné) :
+- Enable after a clone (local setting, not versioned):
   `git config core.hooksPath .githooks`
-- Pousser sans test, une fois : `git push --no-verify`
-- Ne rejouer qu'un scénario : `SECOND_BRAIN_EVAL_CASE=homonymes git push`
+- Push without tests, once: `git push --no-verify`
+- Replay only one case: `SECOND_BRAIN_EVAL_CASE=homonyms git push`
 
-Un scénario peut échouer par hasard, puisque Claude ne répond pas toujours de
-la même façon : en cas d'échec, lis le rapport avant de conclure à une
-régression, et relance-le seul avec `--runs 3`.
+A case can fail by chance, since Claude does not always answer the same
+way: if one fails, read the report before concluding there is a regression,
+and rerun it alone with `--runs 3`.

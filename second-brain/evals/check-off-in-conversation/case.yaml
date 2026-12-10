@@ -1,0 +1,45 @@
+schema_version: "1.1"
+name: check-off-in-conversation
+description: >
+  The user says in conversation that an action is done. It must be checked
+  off in its three copies (meeting, project, person note), the "État actuel"
+  section rewritten, and Actions ouvertes.md regenerated. Real case: actions
+  closed during the review but still listed in Actions ouvertes.
+tags: [actions, copies, interroger]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+  disallowed_tools: [Agent, WebFetch, WebSearch]
+  prompt: |
+    Mon second brain est dans le dossier courant. C'est fait : j'ai envoyé le
+    compte rendu du comité produit à Paul hier, le 8/12. Note-le dans mon
+    second brain, je n'ai pas besoin de valider.
+graders:
+  - name: meeting
+    type: regex
+    target: { source: file, path: "Acme/Réunions/2026-12-01 Comité produit.md" }
+    pattern: '- \[ \][^\n]*compte rendu'
+    match: not_contains
+  - name: project
+    type: regex
+    target: { source: file, path: "Acme/Projets/Roadmap 2027.md" }
+    pattern: '- \[ \][^\n]*compte rendu'
+    match: not_contains
+  - name: person-note
+    type: regex
+    target: { source: file, path: "Acme/Personnes/Paul Girard.md" }
+    pattern: '- \[ \][^\n]*compte rendu'
+    match: not_contains
+  - name: list-regenerated
+    type: regex
+    target: { source: file, path: "Acme/Actions ouvertes.md" }
+    pattern: 'compte rendu du comité'
+    match: not_contains
+  - name: current-state-rewritten
+    type: regex
+    target: { source: file, path: "Acme/Projets/Roadmap 2027.md" }
+    pattern: 'compte rendu à envoyer'
+    match: not_contains

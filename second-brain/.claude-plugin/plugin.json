@@ -1,6 +1,6 @@
 {
   "name": "second-brain",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Transforme emails, réunions, documents et messages en une mémoire Obsidian structurée, compartimentée par contexte (client, employeur, perso…).",
   "keywords": [
     "obsidian",
